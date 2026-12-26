@@ -1193,6 +1193,41 @@ def get_draconic_chart(
     )
 
 
+@mcp.tool()
+def get_eclipse_contacts(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lat: float | None = None,
+    lng: float | None = None,
+    tz: str | None = None,
+    start_date: str | None = None,
+    end_date: str | None = None,
+    kind: str = "all",
+    contact_aspects: str = "hard",
+    contact_orb: float | None = None,
+) -> str:
+    """
+    Which eclipses touch this birth chart: for each eclipse the time, type, sign, house, and the natal
+    planets, Ascendant and Midheaven in aspect with it, with orbs. For "what does this eclipse mean for me?".
+    Dates are YYYY-MM-DD, UTC (default: the coming year). kind: all, solar or lunar. contact_aspects: hard
+    (conjunction, square, opposition), axis (conjunction, opposition) or major. contact_orb: degrees, default
+    3. Leave an unknown hour out: then there are no houses or angles, and orbs are ranges. An eclipse with
+    contact "none" touches nothing: say so. Relay the warnings, and never frighten anyone with an eclipse.
+    """
+    return _native(
+        "eclipse_contacts",
+        *(year, month, day, hour, minute, lat, lng, tz),
+        start_date=start_date,
+        end_date=end_date,
+        kind=kind,
+        contact_aspects=contact_aspects,
+        contact_orb=contact_orb,
+    )
+
+
 #: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
 #: misspelt date would then give the default period. The other tools keep that behaviour.
 _STRICT_TOOLS = (
@@ -1205,6 +1240,7 @@ _STRICT_TOOLS = (
     "get_zodiacal_releasing",
     "get_davison_chart",
     "get_draconic_chart",
+    "get_eclipse_contacts",
 )
 
 

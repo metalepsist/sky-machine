@@ -10,6 +10,7 @@ progressions are in `synastry-and-timing.md`.
 | "What is this year about?" | `profections`, then `solar_return` | which part of life is in the foreground from this birthday to the next, and which planet to watch |
 | "What kind of period am I in?" | `firdaria` | life is shared out among the planets in blocks of 7 to 13 years; this is the planet of the present block |
 | "Which chapter of my career am I in, when does it turn?" | `zodiacal_releasing` | life runs through the signs in chapters of 8 to 30 years, counted from a point worked out from the birth time |
+| "What does this eclipse mean for me?" | `eclipse_contacts` | where the eclipse falls in the birth chart, and which birth points it touches |
 | "When could something big happen?" | `solar_arc`, then `transit_natal_aspects` for the months it names | the whole birth chart moves about 1° a year; dates are when a moved point meets a birth point |
 | "When does something happen between us?" | `davison`, then transits to it (`synastry-and-timing.md` A.1) | the real sky halfway between the two births, read as the birth chart of the relationship |
 
@@ -179,3 +180,41 @@ personal than `firdaria`, and much more easily upset by a wrong birth time.
 [translation by Mark Riley](https://archive.org/details/vettius-valens-anthologies); the tests repeat his
 worked examples. The word "peak" and the reading of the loosing as a turning point follow present-day practice:
 [The Astrology Podcast 192](https://theastrologypodcast.com/2019/02/11/zodiacal-releasing-an-ancient-timing-technique/).
+
+## 5. Eclipses on the birth chart — `mode:"eclipse_contacts"`
+
+An eclipse falls on one degree of the zodiac, the same for everyone. What makes it personal is the house it
+falls in and the birth points close to that degree, or square or opposite to it.
+
+**How to read it**
+1. `contact` first. With `none`, say so plainly: this eclipse touches nothing in the chart. Do not widen the orb
+   until something fits.
+2. `contacts`, the tightest first. Conjunctions weigh most. Read the natal point and its house: that is what
+   comes up for review.
+3. `falls_at`: the house is the part of life in which it is noticed.
+4. New moon eclipse: something begins or is set up anew. Full moon eclipse: something comes to a head or to its
+   end. Say it as a theme for the months around it, not as an event on the day.
+5. End with something the person can do: check, finish, talk over, put in order.
+6. An eclipse is not a bad sign. Name no loss, illness, death or break-up, not even as a possibility.
+7. `possible` (birth time unknown) means that it depends on the hour of birth. Say so or leave it out; do not
+   count it as a contact.
+8. Whether it can be seen from where the person lives is not computed, so do not say.
+
+**Rules used, and why**
+
+| Question | Default | Other |
+| --- | --- | --- |
+| Orb | 3° for every point. The sources differ: Kerykeion names 2–3° as usual, and up to 5° for conjunctions with the Sun, the Moon and the angles; Cafe Astrology 3–5°; Augurine uses 5° and reports a range of 1–5° among astrologers. 3° is where the first two meet; choosing it is our decision | `"contact_orb"`, up to 10 (the limit is ours) |
+| Aspects | conjunction, square, opposition, as Augurine does. It leaves out the soft ones as too mild | `"contact_aspects"`: `axis` (conjunction and opposition), `major` (sextile and trine too) |
+| Eclipsed degree | the Sun's in a solar eclipse, the Moon's in a lunar one, at the greatest eclipse. The two lights are then up to 0.15° away from an exact conjunction or opposition | – |
+| Birth points | ten planets, Ascendant, Midheaven. The lunar nodes are left out, because every eclipse is near the moving nodes and this says nothing about the person | – |
+| Houses | whole signs, as everywhere in this engine | – |
+
+With these settings, seven eclipses in thirteen months gave four contacts in our example chart. Contacts are common, so one by
+itself says little.
+
+**Sources**, all of them present-day websites, not tested research:
+[Kerykeion, "Eclipses: types and interpretation"](https://kerykeion.net/content/learn-astrology/eclipses-types-and-interpretation);
+[Cafe Astrology, "Eclipse transits to the natal chart"](https://cafeastrology.com/transits-eclipses.html);
+[Augurine, "Eclipses in your chart"](https://www.augurine.com/tools/eclipses-in-your-chart), which calls its orbs its own choice and
+says that those in Bernadette Brady's *Predictive Astrology* differ. We have not seen that book.

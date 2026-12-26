@@ -1,0 +1,388 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-02-29 02:45",
+    "julian_day": 2451603.61458,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 2,
+    "day": 29,
+    "hour": 8,
+    "minute": 15,
+    "lat": 28.6139,
+    "lng": 77.209,
+    "tz": "Asia/Kolkata",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Kolkata",
+    "utc_offset_applied": 5.5
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "eclipse_contacts",
+  "eclipse_contacts": {
+    "rules": {
+      "contact_aspects": "major",
+      "aspects": [
+        "conjunction",
+        "sextile",
+        "square",
+        "trine",
+        "opposition"
+      ],
+      "contact_orb": 5.0,
+      "orb_is": "how far from exact a contact may be, in degrees, the same for every point. Practitioners differ, from 1 to 5",
+      "natal_points": "the ten planets, the Ascendant and the Midheaven. An opposition to the Ascendant is a conjunction with the Descendant, one to the Midheaven a conjunction with the lower heaven (IC)",
+      "houses": "whole signs from the Ascendant",
+      "eclipse_point": "the Sun's degree in a solar eclipse, the Moon's in a lunar one, both at the greatest eclipse"
+    },
+    "range": {
+      "start_date": "2030-01-01",
+      "end_date": "2032-12-31"
+    },
+    "kind": "lunar",
+    "count": 7,
+    "count_by_contact": {
+      "yes": 6,
+      "possible": 0,
+      "none": 1
+    },
+    "eclipses": [
+      {
+        "kind": "lunar",
+        "type": "partial",
+        "greatest_utc": "2030-06-15 18:33",
+        "sun": {
+          "sign": "Gemini",
+          "deg": 24.71
+        },
+        "moon": {
+          "sign": "Sagittarius",
+          "deg": 24.63
+        },
+        "saros": 140,
+        "gamma": 0.754,
+        "magnitude": 0.502,
+        "penumbral_magnitude": 1.448,
+        "falls_at": {
+          "sign": "Sagittarius",
+          "deg": 24.63,
+          "house": 9,
+          "topics": "Philosophy, higher study, long travel, religion, meaning, the foreign"
+        },
+        "contact": "none",
+        "contacts": []
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2030-12-09 22:28",
+        "sun": {
+          "sign": "Sagittarius",
+          "deg": 17.89
+        },
+        "moon": {
+          "sign": "Gemini",
+          "deg": 17.79
+        },
+        "saros": 145,
+        "gamma": -1.073,
+        "magnitude": -0.164,
+        "penumbral_magnitude": 0.941,
+        "falls_at": {
+          "sign": "Gemini",
+          "deg": 17.79,
+          "house": 3,
+          "topics": "Communication, siblings, short trips, local life, early learning, the mind"
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Uranus",
+            "aspect": "trine",
+            "orb": 0.31
+          },
+          {
+            "point": "Venus",
+            "aspect": "trine",
+            "orb": 4.31
+          },
+          {
+            "point": "Mars",
+            "aspect": "sextile",
+            "orb": 4.86
+          },
+          {
+            "point": "Mercury",
+            "aspect": "square",
+            "orb": 4.9
+          },
+          {
+            "point": "Pluto",
+            "aspect": "opposition",
+            "orb": 4.96
+          }
+        ]
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2031-05-07 03:51",
+        "sun": {
+          "sign": "Taurus",
+          "deg": 16.42
+        },
+        "moon": {
+          "sign": "Scorpio",
+          "deg": 16.52
+        },
+        "saros": 112,
+        "gamma": -1.07,
+        "magnitude": -0.091,
+        "penumbral_magnitude": 0.881,
+        "falls_at": {
+          "sign": "Scorpio",
+          "deg": 16.52,
+          "house": 8,
+          "topics": "Death/rebirth, shared resources, intimacy, the occult, others' money, crisis"
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Uranus",
+            "aspect": "square",
+            "orb": 1.58
+          },
+          {
+            "point": "Venus",
+            "aspect": "square",
+            "orb": 3.05
+          },
+          {
+            "point": "Mercury",
+            "aspect": "trine",
+            "orb": 3.64
+          },
+          {
+            "point": "Saturn",
+            "aspect": "opposition",
+            "orb": 4.19
+          }
+        ]
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2031-06-05 11:44",
+        "sun": {
+          "sign": "Gemini",
+          "deg": 14.64
+        },
+        "moon": {
+          "sign": "Sagittarius",
+          "deg": 14.5
+        },
+        "saros": 150,
+        "gamma": 1.473,
+        "magnitude": -0.82,
+        "penumbral_magnitude": 0.129,
+        "falls_at": {
+          "sign": "Sagittarius",
+          "deg": 14.5,
+          "house": 9,
+          "topics": "Philosophy, higher study, long travel, religion, meaning, the foreign"
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Venus",
+            "aspect": "sextile",
+            "orb": 1.03
+          },
+          {
+            "point": "Mars",
+            "aspect": "trine",
+            "orb": 1.58
+          },
+          {
+            "point": "Mercury",
+            "aspect": "square",
+            "orb": 1.62
+          },
+          {
+            "point": "Pluto",
+            "aspect": "conjunction",
+            "orb": 1.67
+          },
+          {
+            "point": "Uranus",
+            "aspect": "sextile",
+            "orb": 3.59
+          },
+          {
+            "point": "Sun",
+            "aspect": "square",
+            "orb": 4.69
+          },
+          {
+            "point": "Ascendant",
+            "aspect": "trine",
+            "orb": 4.98,
+            "degrees_per_minute_of_birth_time": 0.355
+          }
+        ]
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2031-10-30 07:45",
+        "sun": {
+          "sign": "Scorpio",
+          "deg": 6.68
+        },
+        "moon": {
+          "sign": "Taurus",
+          "deg": 6.79
+        },
+        "saros": 117,
+        "gamma": 1.177,
+        "magnitude": -0.32,
+        "penumbral_magnitude": 0.717,
+        "falls_at": {
+          "sign": "Taurus",
+          "deg": 6.79,
+          "house": 2,
+          "topics": "Money, possessions, values, self-worth, material security, talents"
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Midheaven",
+            "aspect": "trine",
+            "orb": 0.65,
+            "degrees_per_minute_of_birth_time": 0.231
+          },
+          {
+            "point": "Neptune",
+            "aspect": "square",
+            "orb": 1.46
+          },
+          {
+            "point": "Sun",
+            "aspect": "sextile",
+            "orb": 3.03
+          },
+          {
+            "point": "Jupiter",
+            "aspect": "conjunction",
+            "orb": 4.29
+          }
+        ]
+      },
+      {
+        "kind": "lunar",
+        "type": "total",
+        "greatest_utc": "2032-04-25 15:14",
+        "sun": {
+          "sign": "Taurus",
+          "deg": 5.97
+        },
+        "moon": {
+          "sign": "Scorpio",
+          "deg": 6.0
+        },
+        "saros": 122,
+        "gamma": -0.356,
+        "magnitude": 1.191,
+        "penumbral_magnitude": 2.219,
+        "falls_at": {
+          "sign": "Scorpio",
+          "deg": 6.0,
+          "house": 8,
+          "topics": "Death/rebirth, shared resources, intimacy, the occult, others' money, crisis"
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Midheaven",
+            "aspect": "sextile",
+            "orb": 0.14,
+            "degrees_per_minute_of_birth_time": 0.231
+          },
+          {
+            "point": "Neptune",
+            "aspect": "square",
+            "orb": 0.67
+          },
+          {
+            "point": "Jupiter",
+            "aspect": "opposition",
+            "orb": 3.5
+          },
+          {
+            "point": "Sun",
+            "aspect": "trine",
+            "orb": 3.82
+          }
+        ]
+      },
+      {
+        "kind": "lunar",
+        "type": "total",
+        "greatest_utc": "2032-10-18 19:03",
+        "sun": {
+          "sign": "Libra",
+          "deg": 25.95
+        },
+        "moon": {
+          "sign": "Aries",
+          "deg": 25.99
+        },
+        "saros": 127,
+        "gamma": 0.417,
+        "magnitude": 1.103,
+        "penumbral_magnitude": 2.083,
+        "falls_at": {
+          "sign": "Aries",
+          "deg": 25.99,
+          "house": 1,
+          "topics": "Self, body, identity, vitality, first impressions, how the world sees you"
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Moon",
+            "aspect": "trine",
+            "orb": 4.99,
+            "degrees_per_minute_of_birth_time": 0.008
+          }
+        ]
+      }
+    ],
+    "birth_time_margin": {
+      "minutes_earlier": 27,
+      "minutes_later": 60,
+      "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+    },
+    "warnings": [
+      "a contact with the Ascendant or the Midheaven is only as good as the birth time: degrees_per_minute_of_birth_time says how far the orb moves for each minute"
+    ],
+    "precision_note": "times are UTC, within half a minute of NASA's list; orbs are good to about 0.01\u00b0 if the birth time is exact",
+    "eclipse_note": "For the Earth as a whole: whether an eclipse can be seen from a given place is not computed. Solar magnitude: share of the Sun's diameter covered where the eclipse is greatest, or, if the central line crosses the Earth, the Moon's diameter divided by the Sun's. Lunar magnitude: share of the Moon's diameter in the umbra, below 0 if it stays outside",
+    "note": "An eclipse with contact none touches no natal point within the orb: say so, and do not look for another link. A contact names a part of life to look at in the months around the eclipse. It does not announce an event, and an eclipse is not a bad sign."
+  }
+}

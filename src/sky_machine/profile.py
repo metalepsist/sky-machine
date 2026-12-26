@@ -30,6 +30,8 @@ from .western.davison import FIELDS as DAVISON_FIELDS
 from .western.davison import davison
 from .western.draconic import FIELDS as DRACONIC_FIELDS
 from .western.draconic import draconic
+from .western.eclipse_contacts import FIELDS as ECLIPSE_CONTACT_FIELDS
+from .western.eclipse_contacts import eclipse_contacts
 from .western.firdaria import FIELDS as FIRDARIA_FIELDS
 from .western.firdaria import firdaria
 from .western.native import Native
@@ -421,6 +423,7 @@ NATIVE_MODES: dict[str, Callable[[BirthData], dict[str, Any]]] = {
     "zodiacal_releasing": zodiacal_releasing,
     "davison": davison,
     "draconic": draconic,
+    "eclipse_contacts": eclipse_contacts,
 }
 
 
@@ -482,6 +485,7 @@ MODE_FIELDS: dict[str, tuple[str, ...]] = {
     "zodiacal_releasing": RELEASING_FIELDS,
     "davison": DAVISON_FIELDS,
     "draconic": DRACONIC_FIELDS,
+    "eclipse_contacts": ECLIPSE_CONTACT_FIELDS,
 }
 _ANY_MODE_FIELDS = ("mode", "systems", "name")
 #: The birth itself, with the aliases that ``normalize_birth`` reads.

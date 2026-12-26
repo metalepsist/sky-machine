@@ -1,0 +1,253 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown: what depends on it is left out or refused",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": null
+    }
+  },
+  "mode": "eclipse_contacts",
+  "eclipse_contacts": {
+    "rules": {
+      "contact_aspects": "hard",
+      "aspects": [
+        "conjunction",
+        "square",
+        "opposition"
+      ],
+      "contact_orb": 3.0,
+      "orb_is": "how far from exact a contact may be, in degrees, the same for every point. Practitioners differ, from 1 to 5",
+      "natal_points": "the ten planets, the Ascendant and the Midheaven. An opposition to the Ascendant is a conjunction with the Descendant, one to the Midheaven a conjunction with the lower heaven (IC)",
+      "houses": "whole signs from the Ascendant",
+      "eclipse_point": "the Sun's degree in a solar eclipse, the Moon's in a lunar one, both at the greatest eclipse"
+    },
+    "range": {
+      "start_date": "2026-11-25",
+      "end_date": "2027-11-25"
+    },
+    "kind": "all",
+    "count": 5,
+    "count_by_contact": {
+      "yes": 4,
+      "possible": 0,
+      "none": 1
+    },
+    "eclipses": [
+      {
+        "kind": "solar",
+        "type": "annular",
+        "greatest_utc": "2027-02-06 16:00",
+        "sun": {
+          "sign": "Aquarius",
+          "deg": 17.62
+        },
+        "moon": {
+          "sign": "Aquarius",
+          "deg": 17.65
+        },
+        "saros": 131,
+        "gamma": -0.295,
+        "magnitude": 0.928,
+        "falls_at": {
+          "sign": "Aquarius",
+          "deg": 17.62
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Moon",
+            "aspect": "square",
+            "orb": {
+              "least": 2.8,
+              "greatest": 14.89
+            },
+            "certain": false
+          },
+          {
+            "point": "Uranus",
+            "aspect": "conjunction",
+            "orb": {
+              "least": 2.81,
+              "greatest": 2.86
+            },
+            "certain": true
+          }
+        ]
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2027-02-20 23:13",
+        "sun": {
+          "sign": "Pisces",
+          "deg": 2.08
+        },
+        "moon": {
+          "sign": "Virgo",
+          "deg": 1.98
+        },
+        "saros": 143,
+        "gamma": -1.049,
+        "magnitude": -0.059,
+        "penumbral_magnitude": 0.925,
+        "falls_at": {
+          "sign": "Virgo",
+          "deg": 1.98
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Venus",
+            "aspect": "square",
+            "orb": {
+              "least": 0.27,
+              "greatest": 1.47
+            },
+            "certain": true
+          }
+        ]
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2027-07-18 16:03",
+        "sun": {
+          "sign": "Cancer",
+          "deg": 25.82
+        },
+        "moon": {
+          "sign": "Capricorn",
+          "deg": 25.96
+        },
+        "saros": 110,
+        "gamma": -1.576,
+        "magnitude": -1.068,
+        "penumbral_magnitude": 0.001,
+        "falls_at": {
+          "sign": "Capricorn",
+          "deg": 25.96
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Jupiter",
+            "aspect": "square",
+            "orb": {
+              "least": 0.7,
+              "greatest": 0.74
+            },
+            "certain": true
+          }
+        ]
+      },
+      {
+        "kind": "solar",
+        "type": "total",
+        "greatest_utc": "2027-08-02 10:07",
+        "sun": {
+          "sign": "Leo",
+          "deg": 9.91
+        },
+        "moon": {
+          "sign": "Leo",
+          "deg": 9.93
+        },
+        "saros": 136,
+        "gamma": 0.142,
+        "magnitude": 1.079,
+        "falls_at": {
+          "sign": "Leo",
+          "deg": 9.91
+        },
+        "contact": "yes",
+        "contacts": [
+          {
+            "point": "Moon",
+            "aspect": "square",
+            "orb": {
+              "least": 0.0,
+              "greatest": 7.18
+            },
+            "certain": false
+          },
+          {
+            "point": "Saturn",
+            "aspect": "square",
+            "orb": {
+              "least": 0.47,
+              "greatest": 0.5
+            },
+            "certain": true
+          }
+        ]
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2027-08-17 07:14",
+        "sun": {
+          "sign": "Leo",
+          "deg": 24.18
+        },
+        "moon": {
+          "sign": "Aquarius",
+          "deg": 24.07
+        },
+        "saros": 148,
+        "gamma": 1.28,
+        "magnitude": -0.525,
+        "penumbral_magnitude": 0.546,
+        "falls_at": {
+          "sign": "Aquarius",
+          "deg": 24.07
+        },
+        "contact": "none",
+        "contacts": []
+      }
+    ],
+    "left_out": [
+      {
+        "what": "Ascendant and Midheaven",
+        "why": "they move 1\u00b0 in about 4 minutes, so they need the birth time and place"
+      },
+      {
+        "what": "houses",
+        "why": "they are counted from the Ascendant"
+      }
+    ],
+    "warnings": [
+      "the birth time is not known: there are no houses and no contacts with the Ascendant and the Midheaven, and each orb is given from its least to its greatest during the day of birth. A contact with certain false holds only for part of that day; for the Moon, which moves about 13\u00b0 in a day, that is the rule"
+    ],
+    "precision_note": "times are UTC, within half a minute of NASA's list; orbs are good to about 0.01\u00b0 if the birth time is exact",
+    "eclipse_note": "For the Earth as a whole: whether an eclipse can be seen from a given place is not computed. Solar magnitude: share of the Sun's diameter covered where the eclipse is greatest, or, if the central line crosses the Earth, the Moon's diameter divided by the Sun's. Lunar magnitude: share of the Moon's diameter in the umbra, below 0 if it stays outside",
+    "note": "An eclipse with contact none touches no natal point within the orb: say so, and do not look for another link. A contact names a part of life to look at in the months around the eclipse. It does not announce an event, and an eclipse is not a bad sign."
+  }
+}

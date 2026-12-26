@@ -13,7 +13,7 @@ from ..ephemeris import jd_to_datetime, julian_day
 from ..inputs import InputError, parse_datetime
 from ..western.data import ASPECTS
 from ..zodiac import SIGNS
-from .eclipses import eclipses
+from .eclipses import Eclipse, eclipses
 from .positions import BODIES, FIRST_YEAR, LAST_YEAR, longitude, tt_to_ut, ut_to_tt
 from .search import SLOW_STEP, STEPS, Period, Track, lowest, overlap
 
@@ -302,7 +302,7 @@ def date_search(data: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-_ECLIPSE_NOTE = (
+ECLIPSE_NOTE = (
     "For the Earth as a whole: whether an eclipse can be seen from a given place is not computed. "
     "Solar magnitude: share of the Sun's diameter covered where the eclipse is greatest, or, "
     "if the central line crosses the Earth, the Moon's diameter divided by the Sun's. Lunar magnitude: share "
@@ -310,28 +310,37 @@ _ECLIPSE_NOTE = (
 )
 
 
-def eclipse_list(data: dict[str, Any]) -> dict[str, Any]:
-    """Solar and lunar eclipses from ``start_date`` (default today) to ``end_date`` (default a year later)."""
+def eclipse_row(e: Eclipse) -> dict[str, Any]:
+    row = {
+        "kind": e.kind,
+        "type": e.type,
+        "greatest_utc": _utc(e.tt),
+        "sun": _place(e.sun),
+        "moon": _place(e.moon),
+        "saros": e.saros,
+        "gamma": round(e.gamma, 3),
+        "magnitude": round(e.magnitude, 3),
+    }
+    if e.penumbral_magnitude is not None:
+        row["penumbral_magnitude"] = round(e.penumbral_magnitude, 3)
+    return row
+
+
+def find_eclipses(data: dict[str, Any]) -> tuple[dict[str, str], str, list[Eclipse]]:
+    """The period, the kind and the eclipses that ``start_date``, ``end_date`` and ``kind`` ask for."""
     kind = _text("kind", data.get("kind") or "all", ("all", "solar", "lunar"))
     span = _Range(data, defaults=True)
     span.limit(MAX_ECLIPSE_YEARS, "eclipses")
-    rows = []
-    for e in eclipses(span.start, span.end, ("solar", "lunar") if kind == "all" else (kind,)):
-        row = {
-            "kind": e.kind,
-            "type": e.type,
-            "greatest_utc": _utc(e.tt),
-            "sun": _place(e.sun),
-            "moon": _place(e.moon),
-            "saros": e.saros,
-            "gamma": round(e.gamma, 3),
-            "magnitude": round(e.magnitude, 3),
-        }
-        if e.penumbral_magnitude is not None:
-            row["penumbral_magnitude"] = round(e.penumbral_magnitude, 3)
-        rows.append(row)
-    _count(len(rows), 'shorten the period or ask for one "kind"')
-    return {"range": span.shown, "kind": kind, "count": len(rows), "eclipses": rows, "note": _ECLIPSE_NOTE}
+    found = list(eclipses(span.start, span.end, ("solar", "lunar") if kind == "all" else (kind,)))
+    _count(len(found), 'shorten the period or ask for one "kind"')
+    return span.shown, kind, found
+
+
+def eclipse_list(data: dict[str, Any]) -> dict[str, Any]:
+    """Solar and lunar eclipses from ``start_date`` (default today) to ``end_date`` (default a year later)."""
+    shown, kind, found = find_eclipses(data)
+    rows = [eclipse_row(e) for e in found]
+    return {"range": shown, "kind": kind, "count": len(rows), "eclipses": rows, "note": ECLIPSE_NOTE}
 
 
 #: Days that a whole cycle, shadows included, can reach beyond the searched period.

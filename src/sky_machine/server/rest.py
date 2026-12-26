@@ -53,12 +53,12 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "37 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "38 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
         "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
         "bazhai, flying_stars, purple_white, qimen, profections, solar_arc, firdaria, "
-        "zodiacal_releasing, davison, draconic, "
+        "zodiacal_releasing, davison, draconic, eclipse_contacts, "
         "date_search, eclipses, retrogrades. "
         "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
         "feng shui, Qimen Dunjia. "
@@ -287,8 +287,15 @@ class NativeRequest(BirthData):
         None, description="ascendant (default), sun, moon, fortune or midheaven"
     )
     profection_houses: Optional[str] = Field(None, description="whole_sign (default) or equal")
-    start_date: Optional[str] = Field(None, description="Solar arc: YYYY-MM-DD. Default: today")
-    end_date: Optional[str] = Field(None, description="Solar arc: YYYY-MM-DD. Default: three years later")
+    start_date: Optional[str] = Field(
+        None, description="Solar arc, eclipse contacts: YYYY-MM-DD. Default: today"
+    )
+    end_date: Optional[str] = Field(
+        None,
+        description="YYYY-MM-DD. Default: three years later (solar arc), a year later (eclipse contacts)",
+    )
+    contact_aspects: Optional[str] = Field(None, description="hard (default), axis or major")
+    contact_orb: Optional[float] = Field(None, description="Degrees, up to 10. Default: 3")
     solar_arc_rate: Optional[str] = Field(None, description="true (default), naibod or degree")
     solar_arc_aspects: Optional[str] = Field(None, description="hard (default) or major")
     birth_sect: Optional[str] = Field(None, description="Firdaria: day or night, if the time is unknown")
@@ -414,6 +421,7 @@ TOOL_PRICING = {
     "zodiacal_releasing": "$0.03",
     "davison": "$0.03",
     "draconic": "$0.02",
+    "eclipse_contacts": "$0.02",
     "date_search": "$0.03",
     "eclipses": "$0.01",
     "retrogrades": "$0.01",
@@ -526,8 +534,8 @@ async def health():
         "status": "ok",
         "version": VERSION,
         "modes": len(MODES),
-        "tools": 36,
-        "endpoints": 45,
+        "tools": 37,
+        "endpoints": 46,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit_per_window": RATE_LIMIT or "unlimited",
         "billing": "active" if BILLING_ENABLED else "disabled",
@@ -791,6 +799,12 @@ async def draconic_chart(request: NativeRequest, response: Response):
     return _chart("draconic", request, response)
 
 
+@app.post("/chart/eclipse-contacts", dependencies=[Depends(get_api_key)])
+async def eclipse_contacts_chart(request: NativeRequest, response: Response):
+    """Eclipses on the birth chart: house and aspects. Without a birth time, no houses and no angles."""
+    return _chart("eclipse_contacts", request, response)
+
+
 @app.post("/astrocartography", dependencies=[Depends(get_api_key)])
 async def astrocartography_chart(request: BirthData, response: Response):
     """Planet lines on the globe for relocation analysis."""
@@ -939,6 +953,7 @@ INTENT_KEYWORDS = {
     "zodiacal_releasing": ["zodiacal releasing", "aphesis", "조디아컬 릴리징"],
     "davison": ["davison", "데이비슨"],
     "draconic": ["draconic", "드라코닉"],
+    "eclipse_contacts": ["eclipse", "일식", "월식"],
     # first, so that "my Tibetan birth chart" or "my Zi Wei chart" is not taken for a natal chart
     "tibetan_year": ["tibetan year", "lungta", "wind horse", "windhorse", "obstacle year"],
     "tibetan": ["tibetan", "byung-rtsis", "mewa", "parkha"],

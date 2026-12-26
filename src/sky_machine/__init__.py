@@ -44,6 +44,7 @@ from .vedic.vargas import navamsa_chart, varga_chart
 from .western.chart import anatomy_chart, compute_aspects, equal_houses, western_chart
 from .western.davison import davison
 from .western.draconic import draconic
+from .western.eclipse_contacts import eclipse_contacts
 from .western.firdaria import firdaria
 from .western.patterns import detect_aspect_patterns
 from .western.points import (
@@ -103,6 +104,7 @@ __all__ = [
     "date_search",
     "detect_aspect_patterns",
     "dignity_western",
+    "eclipse_contacts",
     "eclipse_list",
     "equal_houses",
     "event_chart",

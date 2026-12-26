@@ -627,6 +627,18 @@ def _build_cases() -> dict[str, dict[str, Any]]:
         cases[f"draconic__{pid}"] = _with(pid, mode="draconic")
     cases["draconic__true_node"] = _with("nyc_1990_male", mode="draconic", draconic_node="true")
 
+    for pid in ["nyc_1990_male", "sydney_1985_female", "seoul_2000_unknown"]:
+        cases[f"eclipse_contacts__{pid}"] = _with(pid, mode="eclipse_contacts")
+    cases["eclipse_contacts__major_lunar_wide"] = _with(
+        "delhi_2000_leap_day",
+        mode="eclipse_contacts",
+        start_date="2030-01-01",
+        end_date="2032-12-31",
+        kind="lunar",
+        contact_aspects="major",
+        contact_orb=5,
+    )
+
     # unknown mode falls through to natal
     cases["unknown_mode_falls_back_to_natal"] = _with("nyc_1990_male", mode="nonsense")
     return cases
@@ -791,6 +803,10 @@ MCP_CASES: dict[str, tuple[str, dict[str, Any]]] = {
         dict(_NYC, target_date="2026-07-01", profection_houses="equal"),
     ),
     "solar_arc": ("get_solar_arc", dict(_NYC, start_date="2027-01-01", end_date="2027-12-31")),
+    "eclipse_contacts": (
+        "get_eclipse_contacts",
+        dict(_NYC, start_date="2026-08-01", end_date="2026-08-31", kind="solar"),
+    ),
     "firdaria": ("get_firdaria", {"year": 2000, "month": 1, "day": 1, "birth_sect": "night"}),
     "profections_unknown_time": ("get_profections", {"year": 2000, "month": 1, "day": 1}),
     "tibetan_error": ("get_tibetan_year", {"year": 1990, "month": 8, "day": 2, "target_year": 1980}),
@@ -869,6 +885,11 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
         dict(_REST_BODY, start_date="2027-01-01", end_date="2027-12-31"),
     ),
     "chart_draconic": ("POST", "/chart/draconic", dict(_REST_BODY)),
+    "chart_eclipse_contacts": (
+        "POST",
+        "/chart/eclipse-contacts",
+        {**_SEOUL, "start_date": "2026-01-01", "end_date": "2026-12-31", "contact_orb": 5, "house": 7},
+    ),
     "chart_davison": (
         "POST",
         "/chart/davison",
