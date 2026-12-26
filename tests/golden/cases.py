@@ -639,6 +639,19 @@ def _build_cases() -> dict[str, dict[str, Any]]:
         contact_orb=5,
     )
 
+    for pid in ["nyc_1990_male", "seoul_2000_unknown"]:
+        cases[f"month_highlights__{pid}"] = _with(
+            pid, mode="month_highlights", target_year=2026, target_month=8
+        )
+    cases["month_highlights__default_month"] = _with("sydney_1985_female", mode="month_highlights")
+    cases["month_highlights__few_dates_other_zone"] = _with(
+        "nyc_1990_male",
+        mode="month_highlights",
+        target_year=2029,
+        target_month=4,
+        reading_tz="Asia/Seoul",
+    )
+
     # unknown mode falls through to natal
     cases["unknown_mode_falls_back_to_natal"] = _with("nyc_1990_male", mode="nonsense")
     return cases
@@ -807,6 +820,10 @@ MCP_CASES: dict[str, tuple[str, dict[str, Any]]] = {
         "get_eclipse_contacts",
         dict(_NYC, start_date="2026-08-01", end_date="2026-08-31", kind="solar"),
     ),
+    "month_highlights": (
+        "get_month_highlights",
+        dict(_NYC, target_year=2027, target_month=2, reading_tz="Asia/Seoul"),
+    ),
     "firdaria": ("get_firdaria", {"year": 2000, "month": 1, "day": 1, "birth_sect": "night"}),
     "profections_unknown_time": ("get_profections", {"year": 2000, "month": 1, "day": 1}),
     "tibetan_error": ("get_tibetan_year", {"year": 1990, "month": 8, "day": 2, "target_year": 1980}),
@@ -889,6 +906,11 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
         "POST",
         "/chart/eclipse-contacts",
         {**_SEOUL, "start_date": "2026-01-01", "end_date": "2026-12-31", "contact_orb": 5, "house": 7},
+    ),
+    "chart_month_highlights": (
+        "POST",
+        "/chart/month-highlights",
+        dict(_REST_BODY, target_year=2027, target_month=2, reading_tz="Europe/Paris"),
     ),
     "chart_davison": (
         "POST",

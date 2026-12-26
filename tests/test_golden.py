@@ -93,5 +93,6 @@ def test_every_mode_is_covered() -> None:
         "davison",
         "draconic",
         "eclipse_contacts",
-    }  # the 38 modes of SKILL.md
+        "month_highlights",
+    }  # the 39 modes of SKILL.md
     assert documented <= modes

@@ -46,6 +46,7 @@ from .western.davison import davison
 from .western.draconic import draconic
 from .western.eclipse_contacts import eclipse_contacts
 from .western.firdaria import firdaria
+from .western.month_highlights import month_highlights
 from .western.patterns import detect_aspect_patterns
 from .western.points import (
     black_moon_lilith,
@@ -123,6 +124,7 @@ __all__ = [
     "lunar_to_solar",
     "mangal_dosha",
     "midpoint_lon",
+    "month_highlights",
     "moon_phase",
     "namakaran",
     "navamsa_chart",

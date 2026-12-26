@@ -11110,6 +11110,277 @@
       }
     }
   },
+  "chart_month_highlights": {
+    "status": 200,
+    "price": "$0.03",
+    "tool": "month_highlights",
+    "body": {
+      "_meta": {
+        "engine_backend": "builtin",
+        "birth_utc": "1990-06-15 18:30",
+        "julian_day": 2448058.27083,
+        "computed_on": "2026-11-25",
+        "house_system": "whole-sign",
+        "node_type": "mean",
+        "position_method": "precise",
+        "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+      },
+      "input": {
+        "name": null,
+        "year": 1990,
+        "month": 6,
+        "day": 15,
+        "hour": 14,
+        "minute": 30,
+        "lat": 40.7128,
+        "lng": -74.006,
+        "tz": "America/New_York",
+        "gender": "male"
+      },
+      "time_info": {
+        "time_known": true,
+        "tz_used": "America/New_York",
+        "utc_offset_applied": -4.0
+      },
+      "summary": {
+        "big_three": {
+          "sun": "Gemini",
+          "moon": "Pisces",
+          "ascendant": "Libra"
+        }
+      },
+      "mode": "month_highlights",
+      "month_highlights": {
+        "rules": {
+          "contact_aspects": "hard",
+          "aspects": [
+            "conjunction",
+            "square",
+            "opposition"
+          ],
+          "contact_orb": 3.0,
+          "orb_is": "how far from exact a contact may be, in degrees, the same for every point. Practitioners differ, from 1 to 5",
+          "natal_points": "the ten planets, the Ascendant and the Midheaven. An opposition to the Ascendant is a conjunction with the Descendant, one to the Midheaven a conjunction with the lower heaven (IC)",
+          "houses": "whole signs from the Ascendant",
+          "order": [
+            {
+              "rule": "eclipse_on_chart",
+              "means": "an eclipse in aspect with a natal point"
+            },
+            {
+              "rule": "slow_transit_to_personal_point",
+              "means": "Jupiter to Pluto exactly in conjunction, square or opposition with the natal Sun, Moon, Ascendant or Midheaven"
+            },
+            {
+              "rule": "eclipse",
+              "means": "an eclipse that touches no natal point"
+            },
+            {
+              "rule": "moon_on_chart",
+              "means": "a new or full moon in aspect with a natal point"
+            },
+            {
+              "rule": "station_on_chart",
+              "means": "a planet turning retrograde or direct in aspect with a natal point"
+            },
+            {
+              "rule": "slow_transit",
+              "means": "Jupiter to Pluto exactly in conjunction, square or opposition with another natal planet, or in sextile or trine with the natal Sun, Moon, Ascendant or Midheaven"
+            },
+            {
+              "rule": "mars_transit",
+              "means": "Mars exactly in conjunction, square or opposition with the natal Sun, Moon, Ascendant or Midheaven"
+            },
+            {
+              "rule": "station",
+              "means": "a planet turning retrograde or direct away from the natal points"
+            },
+            {
+              "rule": "slow_sign_change",
+              "means": "Jupiter to Pluto entering a sign"
+            }
+          ],
+          "order_is": "a fixed order of kinds of event, made for this engine from what astrologers commonly stress. It is not a score, a probability or a strength",
+          "ties": "the smaller orb, then the slower planet, then the earlier date",
+          "one_day": "events on one local date make one entry; at most 5 dates are chosen",
+          "transits": "Mars to Pluto, exact conjunction, sextile, square, trine, opposition. Left out if one minute of birth time, or the unknown birth time, moves the date by more than 3 days"
+        },
+        "time_zone": {
+          "name": "Europe/Paris",
+          "from": "reading_tz"
+        },
+        "month": {
+          "target_year": 2027,
+          "target_month": 2,
+          "starts_utc": "2027-01-31 23:00",
+          "ends_utc": "2027-02-28 23:00"
+        },
+        "count": 5,
+        "dates": [
+          {
+            "date": "2027-02-06",
+            "place_in_order": 1,
+            "chosen_for": {
+              "event": "solar_eclipse",
+              "local": "2027-02-06 17:00",
+              "utc": "2027-02-06 16:00",
+              "type": "annular",
+              "falls_at": {
+                "sign": "Aquarius",
+                "deg": 17.62,
+                "house": 5,
+                "topics": "Creativity, romance, children, pleasure, play, self-expression"
+              },
+              "contacts": [
+                {
+                  "point": "Venus",
+                  "aspect": "square",
+                  "orb": 1.47
+                },
+                {
+                  "point": "Pluto",
+                  "aspect": "square",
+                  "orb": 2.23
+                }
+              ],
+              "reason": {
+                "rule": "eclipse_on_chart",
+                "means": "an eclipse in aspect with a natal point"
+              }
+            },
+            "also_that_day": []
+          },
+          {
+            "date": "2027-02-08",
+            "place_in_order": 5,
+            "chosen_for": {
+              "event": "retrograde_end",
+              "local": "2027-02-08 13:29",
+              "utc": "2027-02-08 12:29",
+              "planet": "Uranus",
+              "falls_at": {
+                "sign": "Gemini",
+                "deg": 1.68,
+                "house": 9,
+                "topics": "Philosophy, higher study, long travel, religion, meaning, the foreign"
+              },
+              "reason": {
+                "rule": "station",
+                "means": "a planet turning retrograde or direct away from the natal points"
+              }
+            },
+            "also_that_day": []
+          },
+          {
+            "date": "2027-02-09",
+            "place_in_order": 3,
+            "chosen_for": {
+              "event": "retrograde_start",
+              "local": "2027-02-09 18:36",
+              "utc": "2027-02-09 17:36",
+              "planet": "Mercury",
+              "falls_at": {
+                "sign": "Pisces",
+                "deg": 5.98,
+                "house": 6,
+                "topics": "Health, daily work, routine, service, habits, the body's maintenance"
+              },
+              "contacts": [
+                {
+                  "point": "Mercury",
+                  "aspect": "square",
+                  "orb": 0.18
+                }
+              ],
+              "reason": {
+                "rule": "station_on_chart",
+                "means": "a planet turning retrograde or direct in aspect with a natal point"
+              }
+            },
+            "also_that_day": []
+          },
+          {
+            "date": "2027-02-11",
+            "place_in_order": 4,
+            "chosen_for": {
+              "event": "transit",
+              "local": "2027-02-11 14:30",
+              "utc": "2027-02-11 13:30",
+              "planet": "Saturn",
+              "aspect": "conjunction",
+              "natal": "Mars",
+              "falls_at": {
+                "sign": "Aries",
+                "deg": 11.23,
+                "house": 7,
+                "topics": "Partnership, marriage, open enemies, contracts, the significant other"
+              },
+              "reason": {
+                "rule": "slow_transit",
+                "means": "Jupiter to Pluto exactly in conjunction, square or opposition with another natal planet, or in sextile or trine with the natal Sun, Moon, Ascendant or Midheaven"
+              }
+            },
+            "also_that_day": []
+          },
+          {
+            "date": "2027-02-21",
+            "place_in_order": 2,
+            "chosen_for": {
+              "event": "lunar_eclipse",
+              "local": "2027-02-21 00:13",
+              "utc": "2027-02-20 23:13",
+              "type": "penumbral",
+              "falls_at": {
+                "sign": "Virgo",
+                "deg": 1.98,
+                "house": 12,
+                "topics": "The unconscious, solitude, spirituality, self-undoing, institutions, the hidden"
+              },
+              "reason": {
+                "rule": "eclipse",
+                "means": "an eclipse that touches no natal point"
+              }
+            },
+            "also_that_day": [
+              {
+                "event": "sign_change",
+                "local": "2027-02-21 15:13",
+                "utc": "2027-02-21 14:13",
+                "planet": "Mars",
+                "enters": "Leo",
+                "motion": "retrograde",
+                "falls_at": {
+                  "sign": "Leo",
+                  "deg": 29.99,
+                  "house": 11,
+                  "topics": "Friends, groups, networks, hopes, causes, the collective, gains"
+                },
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "events_found": 11,
+        "not_chosen": {
+          "count": 5,
+          "by_kind": {
+            "sign_change": 4,
+            "transit": 1
+          },
+          "fit_a_rule_but_came_later": 0,
+          "fit_no_rule": 5
+        },
+        "birth_time_margin": {
+          "minutes_earlier": null,
+          "minutes_later": null,
+          "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+        },
+        "warnings": [],
+        "precision_note": "dates and local times are in time_zone. With an exact birth time, events are good to 2 minutes for the Moon to Mars, 20 for Jupiter and Saturn, and an hour for Uranus, Neptune and Pluto, or more where a planet almost stands still: close to midnight the date can be the one next to it",
+        "note": "These are dates to look at, not events that will happen, and the order says nothing about how good or bad a day is. For each date give one sentence of grounds and one thing to do."
+      }
+    }
+  },
   "chart_davison": {
     "status": 200,
     "price": "$0.03",
@@ -13406,6 +13677,7 @@
         "davison": "$0.03",
         "draconic": "$0.02",
         "eclipse_contacts": "$0.02",
+        "month_highlights": "$0.03",
         "date_search": "$0.03",
         "eclipses": "$0.01",
         "retrogrades": "$0.01",

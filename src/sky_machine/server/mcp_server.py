@@ -1228,6 +1228,42 @@ def get_eclipse_contacts(
     )
 
 
+@mcp.tool()
+def get_month_highlights(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lat: float | None = None,
+    lng: float | None = None,
+    tz: str | None = None,
+    target_year: int | None = None,
+    target_month: int | None = None,
+    reading_tz: str | None = None,
+    contact_aspects: str = "hard",
+    contact_orb: float | None = None,
+) -> str:
+    """
+    The dates of one month that stand out for a birth chart, at most five, each with the reason it was chosen:
+    eclipses, new and full moons, stations, exact transits, sign changes. For "how is this month for me?".
+    year, month and day are the birth; target_year and target_month the month to read (default: the present
+    one). reading_tz is the time zone the person lives in now (default: tz of the birth). Leave an unknown
+    hour out. contact_aspects: hard, axis or major; contact_orb: degrees, default 3. For each date write one
+    sentence of grounds and one thing to do. The order is not a score or a probability, and a month with fewer
+    than three dates stays that way. Relay the warnings.
+    """
+    return _native(
+        "month_highlights",
+        *(year, month, day, hour, minute, lat, lng, tz),
+        target_year=target_year,
+        target_month=target_month,
+        reading_tz=reading_tz,
+        contact_aspects=contact_aspects,
+        contact_orb=contact_orb,
+    )
+
+
 #: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
 #: misspelt date would then give the default period. The other tools keep that behaviour.
 _STRICT_TOOLS = (
@@ -1241,6 +1277,7 @@ _STRICT_TOOLS = (
     "get_davison_chart",
     "get_draconic_chart",
     "get_eclipse_contacts",
+    "get_month_highlights",
 )
 
 

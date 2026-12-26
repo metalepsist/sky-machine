@@ -145,8 +145,13 @@ the reference; `rules` in the output says which was used.
 - `"davison"` + `"partner":{…same fields…}` — a real chart of the relationship, cast for the moment and place halfway between the two births. Use it when they ask **when** something happens between them: transits to it can be timed. For what the two are like together, `"synastry"` first.
 - `"draconic"` — the birth chart counted from the Moon's north node, said to show deeper motives. Only when asked for, or as an extra. Always say that it is a modern interpretation with a weak historical basis.
 
-This one reads the birth in the same way, and never uses noon either:
+These two read the birth in the same way, and never use noon either:
 - `"eclipse_contacts"` + optional `"start_date"`, `"end_date"`, `"kind"` — which eclipses touch the birth chart: house, and natal planets and angles in aspect, with orbs (default: the coming year). Use it whenever someone asks what an eclipse means **for them**. If `contact` is `none`, say that it touches nothing in their chart. Without a birth time, `possible` means that the contact holds for part of the day of birth only. Never announce an event or frighten anyone.
+- `"month_highlights"` + `"target_year":2027` + `"target_month":2` + `"reading_tz":"Asia/Seoul"` — at most five dates of a month that stand out for this person, each with the reason it was chosen. `reading_tz` is where they live **now**: ask if it may differ from the birthplace, and say which zone the dates are in. Write it up as follows:
+  - Dates in order. For each, **one sentence of grounds** ("because Saturn meets your Moon that day") and **one sentence with something to do** ("read the contract once more before you sign"). Plain words, no more than that.
+  - Use only the dates given. If `few_dates` is there, say that it is a quiet month and stop; do not fill up.
+  - `place_in_order` and `rules.order` say why a date was chosen. They are not a score, a chance or a measure of good and bad: do not give them as numbers.
+  - No events foretold as certain, no fear of eclipses or retrogrades, no "best month of your life".
 
 Three modes are about the sky alone and need **no birth data**. Use them whenever the question is *when*
 something happens in the sky; never work such dates out yourself or quote them from memory:
@@ -198,6 +203,7 @@ the second only if it helps:
 | "What period am I in?" 지금 어떤 시기야? | `firdaria`; `zodiacal_releasing` for career if the birth time is exact | the current Vedic dasha or BaZi luck pillar; `progressions` for the inner side | "I looked at which planet your present years belong to, and when that changes." |
 | "When will it happen?" 언제쯤? | `solar_arc` | `transit_natal_aspects` in the months it names | "I looked for the times at which your chart, moved on with your age, touches its starting points." |
 | "Does this eclipse affect me?" 이번 일식은 나한테 어때? | `eclipse_contacts` | `transit_natal_aspects` around its date | "I looked at where the eclipse falls in your chart, and whether it touches anything there." |
+| "How is this month?" 이번 달 어때? | `month_highlights` | `lunar_return` for its mood | "I picked the few days of the month on which the sky touches your birth chart." |
 | "What about the two of us?" 우리 관계는? | `synastry` | `davison` for *when*; `composite` for the relationship as a theme | "I compared your two birth charts"; for `davison`, "I made one chart from the moment halfway between your births." |
 
 - Open the reading with that one plain sentence: what you used and why. Name the technique only if they use
@@ -240,6 +246,7 @@ Read the chart through the **reference rulesets**, not from vibes. Use the `get_
 | "When is…": exact aspects, sign changes, several conditions at once, world cycles | `specialty-systems.md §7` + use mode `"date_search"` |
 | Eclipses / 일식·월식 | `synastry-and-timing.md` + use mode `"eclipses"` |
 | "What does this eclipse mean for me?" / 식이 내 차트에 닿는지 | `western-timing.md §5` + use mode `"eclipse_contacts"` |
+| "What are my dates this month?" / 이번 달 중요한 날 | `western-timing.md §6` + use mode `"month_highlights"` |
 | Retrograde dates and shadows | `synastry-and-timing.md` + use mode `"retrogrades"` |
 | Lunar return / monthly forecast | `synastry-and-timing.md` + use mode `"lunar_return"` |
 | Navamsa / D9 / soul chart / marriage potential | `vedic.md` + use mode `"navamsa"` |

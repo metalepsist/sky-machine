@@ -11,6 +11,7 @@ progressions are in `synastry-and-timing.md`.
 | "What kind of period am I in?" | `firdaria` | life is shared out among the planets in blocks of 7 to 13 years; this is the planet of the present block |
 | "Which chapter of my career am I in, when does it turn?" | `zodiacal_releasing` | life runs through the signs in chapters of 8 to 30 years, counted from a point worked out from the birth time |
 | "What does this eclipse mean for me?" | `eclipse_contacts` | where the eclipse falls in the birth chart, and which birth points it touches |
+| "How is this month?" | `month_highlights` | the few days of the month on which something in the sky touches the birth chart |
 | "When could something big happen?" | `solar_arc`, then `transit_natal_aspects` for the months it names | the whole birth chart moves about 1° a year; dates are when a moved point meets a birth point |
 | "When does something happen between us?" | `davison`, then transits to it (`synastry-and-timing.md` A.1) | the real sky halfway between the two births, read as the birth chart of the relationship |
 
@@ -218,3 +219,38 @@ itself says little.
 [Cafe Astrology, "Eclipse transits to the natal chart"](https://cafeastrology.com/transits-eclipses.html);
 [Augurine, "Eclipses in your chart"](https://www.augurine.com/tools/eclipses-in-your-chart), which calls its orbs its own choice and
 says that those in Bernadette Brady's *Predictive Astrology* differ. We have not seen that book.
+
+## 6. The dates of a month — `mode:"month_highlights"`
+
+The engine collects what happens in the sky in one month and gives at most five days, in order of date, with
+the reason for each. It gives data; the sentences are yours.
+
+**How to write it**
+1. Say first which month and time zone, and in one sentence what was looked at.
+2. Two sentences for each date: why this day (from `chosen_for`), and one thing to do. Plain words: "Saturn stands
+   opposite your Moon" is enough, without orbs or rule names.
+3. Something to do is small and in the person's hands: read the contract again, make the call, keep the evening
+   free, finish what is open. It must also make sense if nothing happens.
+4. `also_that_day` is for you. Mention it only if it changes the advice.
+5. Foretell no events. No fear of eclipses or retrogrades, and no "best month of the year".
+6. Fewer than three dates (`few_dates`): a quiet month. Say so, and add none.
+7. A date with `days_per_minute_of_birth_time` or `uncertain_by_days` of a day or more: "around the 12th".
+
+Example, for an invented person: "**12 August.** The solar eclipse falls in the part of your chart that stands for friends and
+groups, square to your Venus. Write to the friend you have been meaning to answer."
+
+**Rules used, and why**
+
+| Question | Choice |
+| --- | --- |
+| Which month | local midnight to local midnight in `reading_tz`; default is the zone of the birthplace |
+| Order | see `rules.order`. What touches the birth chart goes before what does not, slow planets before fast ones, the natal Sun, Moon and angles before other points, conjunction, square and opposition before sextile and trine. Astrologers commonly stress these things, but **the order itself is ours**, and so are the limit of five dates and the 3 days below |
+| Eclipses, new and full moons | in aspect with the birth chart by the orb and aspects of section 5. For new and full moons, A. Bell also names 3°, and conjunction, square and opposition |
+| Not enough by themselves | a new or full moon that touches nothing, sign changes of the Sun to Mars, soft aspects of slow planets to other planets, Mars to those. They are counted in `not_chosen` |
+| Transits | exact only. Dropped if one minute of birth time, or the unknown birth time, moves the date by more than 3 days: that is no longer a day |
+| Not included | transits of the Sun, Moon, Mercury and Venus, the lunar nodes, Chiron, void-of-course Moon |
+
+**Sources**: the weight of eclipses, new and full moons, retrogrades and slow planets is common to present-day monthly
+forecasts; for lunations close to natal points see
+[A. Bell, "How the New and Full Moons Determine Your Year"](https://alicebell.substack.com/p/how-the-new-and-full-moons-determine).
+We found no source for an order among them.

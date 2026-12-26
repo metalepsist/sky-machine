@@ -21,7 +21,7 @@ from ..zodiac import SIGNS
 from .data import HOUSE_MEANINGS
 from .native import Native, choice, close, margin, place, shifted, sign_index
 
-#: What decides which contacts count.
+#: What decides which contacts count; ``month_highlights`` reads these too.
 CONTACT_FIELDS = ("contact_aspects", "contact_orb")
 FIELDS = ("start_date", "end_date", "kind", *CONTACT_FIELDS)
 ASPECT_SETS = {

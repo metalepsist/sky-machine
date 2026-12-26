@@ -1,0 +1,272 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "month_highlights",
+  "month_highlights": {
+    "rules": {
+      "contact_aspects": "hard",
+      "aspects": [
+        "conjunction",
+        "square",
+        "opposition"
+      ],
+      "contact_orb": 3.0,
+      "orb_is": "how far from exact a contact may be, in degrees, the same for every point. Practitioners differ, from 1 to 5",
+      "natal_points": "the ten planets, the Ascendant and the Midheaven. An opposition to the Ascendant is a conjunction with the Descendant, one to the Midheaven a conjunction with the lower heaven (IC)",
+      "houses": "whole signs from the Ascendant",
+      "order": [
+        {
+          "rule": "eclipse_on_chart",
+          "means": "an eclipse in aspect with a natal point"
+        },
+        {
+          "rule": "slow_transit_to_personal_point",
+          "means": "Jupiter to Pluto exactly in conjunction, square or opposition with the natal Sun, Moon, Ascendant or Midheaven"
+        },
+        {
+          "rule": "eclipse",
+          "means": "an eclipse that touches no natal point"
+        },
+        {
+          "rule": "moon_on_chart",
+          "means": "a new or full moon in aspect with a natal point"
+        },
+        {
+          "rule": "station_on_chart",
+          "means": "a planet turning retrograde or direct in aspect with a natal point"
+        },
+        {
+          "rule": "slow_transit",
+          "means": "Jupiter to Pluto exactly in conjunction, square or opposition with another natal planet, or in sextile or trine with the natal Sun, Moon, Ascendant or Midheaven"
+        },
+        {
+          "rule": "mars_transit",
+          "means": "Mars exactly in conjunction, square or opposition with the natal Sun, Moon, Ascendant or Midheaven"
+        },
+        {
+          "rule": "station",
+          "means": "a planet turning retrograde or direct away from the natal points"
+        },
+        {
+          "rule": "slow_sign_change",
+          "means": "Jupiter to Pluto entering a sign"
+        }
+      ],
+      "order_is": "a fixed order of kinds of event, made for this engine from what astrologers commonly stress. It is not a score, a probability or a strength",
+      "ties": "the smaller orb, then the slower planet, then the earlier date",
+      "one_day": "events on one local date make one entry; at most 5 dates are chosen",
+      "transits": "Mars to Pluto, exact conjunction, sextile, square, trine, opposition. Left out if one minute of birth time, or the unknown birth time, moves the date by more than 3 days"
+    },
+    "time_zone": {
+      "name": "America/New_York",
+      "from": "the birthplace (tz), the default",
+      "note": "the person may live elsewhere now: ask, and pass reading_tz"
+    },
+    "month": {
+      "target_year": 2026,
+      "target_month": 8,
+      "starts_utc": "2026-08-01 04:00",
+      "ends_utc": "2026-09-01 04:00"
+    },
+    "count": 4,
+    "dates": [
+      {
+        "date": "2026-08-02",
+        "place_in_order": 4,
+        "chosen_for": {
+          "event": "transit",
+          "local": "2026-08-02 18:57",
+          "utc": "2026-08-02 22:57",
+          "planet": "Mars",
+          "aspect": "conjunction",
+          "natal": "Sun",
+          "falls_at": {
+            "sign": "Gemini",
+            "deg": 24.38,
+            "house": 9,
+            "topics": "Philosophy, higher study, long travel, religion, meaning, the foreign"
+          },
+          "reason": {
+            "rule": "mars_transit",
+            "means": "Mars exactly in conjunction, square or opposition with the natal Sun, Moon, Ascendant or Midheaven"
+          }
+        },
+        "also_that_day": []
+      },
+      {
+        "date": "2026-08-12",
+        "place_in_order": 1,
+        "chosen_for": {
+          "event": "solar_eclipse",
+          "local": "2026-08-12 13:46",
+          "utc": "2026-08-12 17:46",
+          "type": "total",
+          "falls_at": {
+            "sign": "Leo",
+            "deg": 20.03,
+            "house": 11,
+            "topics": "Friends, groups, networks, hopes, causes, the collective, gains"
+          },
+          "contacts": [
+            {
+              "point": "Venus",
+              "aspect": "square",
+              "orb": 0.94
+            }
+          ],
+          "reason": {
+            "rule": "eclipse_on_chart",
+            "means": "an eclipse in aspect with a natal point"
+          }
+        },
+        "also_that_day": []
+      },
+      {
+        "date": "2026-08-28",
+        "place_in_order": 2,
+        "chosen_for": {
+          "event": "lunar_eclipse",
+          "local": "2026-08-28 00:13",
+          "utc": "2026-08-28 04:13",
+          "type": "partial",
+          "falls_at": {
+            "sign": "Pisces",
+            "deg": 4.85,
+            "house": 6,
+            "topics": "Health, daily work, routine, service, habits, the body's maintenance"
+          },
+          "contacts": [
+            {
+              "point": "Mercury",
+              "aspect": "square",
+              "orb": 1.3
+            }
+          ],
+          "reason": {
+            "rule": "eclipse_on_chart",
+            "means": "an eclipse in aspect with a natal point"
+          }
+        },
+        "also_that_day": [
+          {
+            "event": "transit",
+            "local": "2026-08-28 10:40",
+            "utc": "2026-08-28 14:40",
+            "planet": "Mars",
+            "aspect": "square",
+            "natal": "Mars",
+            "falls_at": {
+              "sign": "Cancer",
+              "deg": 11.23,
+              "house": 10,
+              "topics": "Career, public role, reputation, authority, legacy, one parent"
+            },
+            "reason": null
+          }
+        ]
+      },
+      {
+        "date": "2026-08-31",
+        "place_in_order": 3,
+        "chosen_for": {
+          "event": "transit",
+          "local": "2026-08-31 07:12",
+          "utc": "2026-08-31 11:12",
+          "planet": "Saturn",
+          "aspect": "square",
+          "natal": "Neptune",
+          "falls_at": {
+            "sign": "Aries",
+            "deg": 13.71,
+            "house": 7,
+            "topics": "Partnership, marriage, open enemies, contracts, the significant other"
+          },
+          "reason": {
+            "rule": "slow_transit",
+            "means": "Jupiter to Pluto exactly in conjunction, square or opposition with another natal planet, or in sextile or trine with the natal Sun, Moon, Ascendant or Midheaven"
+          }
+        },
+        "also_that_day": [
+          {
+            "event": "transit",
+            "local": "2026-08-31 19:30",
+            "utc": "2026-08-31 23:30",
+            "planet": "Jupiter",
+            "aspect": "sextile",
+            "natal": "Ascendant",
+            "days_per_minute_of_birth_time": 1.0,
+            "falls_at": {
+              "sign": "Leo",
+              "deg": 13.69,
+              "house": 11,
+              "topics": "Friends, groups, networks, hopes, causes, the collective, gains"
+            },
+            "reason": {
+              "rule": "slow_transit",
+              "means": "Jupiter to Pluto exactly in conjunction, square or opposition with another natal planet, or in sextile or trine with the natal Sun, Moon, Ascendant or Midheaven"
+            }
+          }
+        ]
+      }
+    ],
+    "events_found": 13,
+    "not_chosen": {
+      "count": 7,
+      "by_kind": {
+        "sign_change": 5,
+        "transit": 2
+      },
+      "fit_a_rule_but_came_later": 0,
+      "fit_no_rule": 7
+    },
+    "transits_left_out": {
+      "count": 1,
+      "which": [
+        "Saturn opposition natal Ascendant"
+      ],
+      "why": "their day depends on the exact birth time"
+    },
+    "birth_time_margin": {
+      "minutes_earlier": null,
+      "minutes_later": null,
+      "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+    },
+    "warnings": [
+      "days_per_minute_of_birth_time says how many days a transit moves for each minute the birth time is off: with a rounded birth time, give such a date as a period"
+    ],
+    "precision_note": "dates and local times are in time_zone. With an exact birth time, events are good to 2 minutes for the Moon to Mars, 20 for Jupiter and Saturn, and an hour for Uranus, Neptune and Pluto, or more where a planet almost stands still: close to midnight the date can be the one next to it",
+    "note": "These are dates to look at, not events that will happen, and the order says nothing about how good or bad a day is. For each date give one sentence of grounds and one thing to do."
+  }
+}

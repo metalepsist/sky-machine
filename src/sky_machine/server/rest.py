@@ -53,12 +53,13 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "38 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "39 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
         "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
         "bazhai, flying_stars, purple_white, qimen, profections, solar_arc, firdaria, "
         "zodiacal_releasing, davison, draconic, eclipse_contacts, "
+        "month_highlights, "
         "date_search, eclipses, retrogrades. "
         "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
         "feng shui, Qimen Dunjia. "
@@ -294,6 +295,9 @@ class NativeRequest(BirthData):
         None,
         description="YYYY-MM-DD. Default: three years later (solar arc), a year later (eclipse contacts)",
     )
+    reading_tz: Optional[str] = Field(
+        None, description="Month highlights: time zone of the reader. Default: tz of the birth"
+    )
     contact_aspects: Optional[str] = Field(None, description="hard (default), axis or major")
     contact_orb: Optional[float] = Field(None, description="Degrees, up to 10. Default: 3")
     solar_arc_rate: Optional[str] = Field(None, description="true (default), naibod or degree")
@@ -422,6 +426,7 @@ TOOL_PRICING = {
     "davison": "$0.03",
     "draconic": "$0.02",
     "eclipse_contacts": "$0.02",
+    "month_highlights": "$0.03",
     "date_search": "$0.03",
     "eclipses": "$0.01",
     "retrogrades": "$0.01",
@@ -534,8 +539,8 @@ async def health():
         "status": "ok",
         "version": VERSION,
         "modes": len(MODES),
-        "tools": 37,
-        "endpoints": 46,
+        "tools": 38,
+        "endpoints": 47,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit_per_window": RATE_LIMIT or "unlimited",
         "billing": "active" if BILLING_ENABLED else "disabled",
@@ -805,6 +810,12 @@ async def eclipse_contacts_chart(request: NativeRequest, response: Response):
     return _chart("eclipse_contacts", request, response)
 
 
+@app.post("/chart/month-highlights", dependencies=[Depends(get_api_key)])
+async def month_highlights_dates(request: NativeRequest, response: Response):
+    """Up to five dates of `target_year`-`target_month` that stand out for the birth chart, with reasons."""
+    return _chart("month_highlights", request, response)
+
+
 @app.post("/astrocartography", dependencies=[Depends(get_api_key)])
 async def astrocartography_chart(request: BirthData, response: Response):
     """Planet lines on the globe for relocation analysis."""
@@ -954,6 +965,7 @@ INTENT_KEYWORDS = {
     "davison": ["davison", "데이비슨"],
     "draconic": ["draconic", "드라코닉"],
     "eclipse_contacts": ["eclipse", "일식", "월식"],
+    "month_highlights": ["key dates", "important dates", "month highlights", "이번 달", "다음 달"],
     # first, so that "my Tibetan birth chart" or "my Zi Wei chart" is not taken for a natal chart
     "tibetan_year": ["tibetan year", "lungta", "wind horse", "windhorse", "obstacle year"],
     "tibetan": ["tibetan", "byung-rtsis", "mewa", "parkha"],

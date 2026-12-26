@@ -34,6 +34,8 @@ from .western.eclipse_contacts import FIELDS as ECLIPSE_CONTACT_FIELDS
 from .western.eclipse_contacts import eclipse_contacts
 from .western.firdaria import FIELDS as FIRDARIA_FIELDS
 from .western.firdaria import firdaria
+from .western.month_highlights import FIELDS as MONTH_FIELDS
+from .western.month_highlights import month_highlights
 from .western.native import Native
 from .western.patterns import detect_aspect_patterns
 from .western.points import (
@@ -424,6 +426,7 @@ NATIVE_MODES: dict[str, Callable[[BirthData], dict[str, Any]]] = {
     "davison": davison,
     "draconic": draconic,
     "eclipse_contacts": eclipse_contacts,
+    "month_highlights": month_highlights,
 }
 
 
@@ -486,6 +489,7 @@ MODE_FIELDS: dict[str, tuple[str, ...]] = {
     "davison": DAVISON_FIELDS,
     "draconic": DRACONIC_FIELDS,
     "eclipse_contacts": ECLIPSE_CONTACT_FIELDS,
+    "month_highlights": MONTH_FIELDS,
 }
 _ANY_MODE_FIELDS = ("mode", "systems", "name")
 #: The birth itself, with the aliases that ``normalize_birth`` reads.

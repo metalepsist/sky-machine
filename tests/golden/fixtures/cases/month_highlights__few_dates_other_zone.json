@@ -1,0 +1,169 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "month_highlights",
+  "month_highlights": {
+    "rules": {
+      "contact_aspects": "hard",
+      "aspects": [
+        "conjunction",
+        "square",
+        "opposition"
+      ],
+      "contact_orb": 3.0,
+      "orb_is": "how far from exact a contact may be, in degrees, the same for every point. Practitioners differ, from 1 to 5",
+      "natal_points": "the ten planets, the Ascendant and the Midheaven. An opposition to the Ascendant is a conjunction with the Descendant, one to the Midheaven a conjunction with the lower heaven (IC)",
+      "houses": "whole signs from the Ascendant",
+      "order": [
+        {
+          "rule": "eclipse_on_chart",
+          "means": "an eclipse in aspect with a natal point"
+        },
+        {
+          "rule": "slow_transit_to_personal_point",
+          "means": "Jupiter to Pluto exactly in conjunction, square or opposition with the natal Sun, Moon, Ascendant or Midheaven"
+        },
+        {
+          "rule": "eclipse",
+          "means": "an eclipse that touches no natal point"
+        },
+        {
+          "rule": "moon_on_chart",
+          "means": "a new or full moon in aspect with a natal point"
+        },
+        {
+          "rule": "station_on_chart",
+          "means": "a planet turning retrograde or direct in aspect with a natal point"
+        },
+        {
+          "rule": "slow_transit",
+          "means": "Jupiter to Pluto exactly in conjunction, square or opposition with another natal planet, or in sextile or trine with the natal Sun, Moon, Ascendant or Midheaven"
+        },
+        {
+          "rule": "mars_transit",
+          "means": "Mars exactly in conjunction, square or opposition with the natal Sun, Moon, Ascendant or Midheaven"
+        },
+        {
+          "rule": "station",
+          "means": "a planet turning retrograde or direct away from the natal points"
+        },
+        {
+          "rule": "slow_sign_change",
+          "means": "Jupiter to Pluto entering a sign"
+        }
+      ],
+      "order_is": "a fixed order of kinds of event, made for this engine from what astrologers commonly stress. It is not a score, a probability or a strength",
+      "ties": "the smaller orb, then the slower planet, then the earlier date",
+      "one_day": "events on one local date make one entry; at most 5 dates are chosen",
+      "transits": "Mars to Pluto, exact conjunction, sextile, square, trine, opposition. Left out if one minute of birth time, or the unknown birth time, moves the date by more than 3 days"
+    },
+    "time_zone": {
+      "name": "Asia/Seoul",
+      "from": "reading_tz"
+    },
+    "month": {
+      "target_year": 2029,
+      "target_month": 4,
+      "starts_utc": "2029-03-31 15:00",
+      "ends_utc": "2029-04-30 15:00"
+    },
+    "count": 1,
+    "dates": [
+      {
+        "date": "2029-04-14",
+        "place_in_order": 1,
+        "chosen_for": {
+          "event": "new_moon",
+          "local": "2029-04-14 06:40",
+          "utc": "2029-04-13 21:40",
+          "falls_at": {
+            "sign": "Aries",
+            "deg": 24.24,
+            "house": 7,
+            "topics": "Partnership, marriage, open enemies, contracts, the significant other"
+          },
+          "contacts": [
+            {
+              "point": "Saturn",
+              "aspect": "square",
+              "orb": 0.22
+            }
+          ],
+          "reason": {
+            "rule": "moon_on_chart",
+            "means": "a new or full moon in aspect with a natal point"
+          }
+        },
+        "also_that_day": [
+          {
+            "event": "sign_change",
+            "local": "2029-04-14 14:06",
+            "utc": "2029-04-14 05:06",
+            "planet": "Venus",
+            "enters": "Taurus",
+            "motion": "direct",
+            "falls_at": {
+              "sign": "Taurus",
+              "deg": 0.0,
+              "house": 8,
+              "topics": "Death/rebirth, shared resources, intimacy, the occult, others' money, crisis"
+            },
+            "reason": null
+          }
+        ]
+      }
+    ],
+    "events_found": 8,
+    "not_chosen": {
+      "count": 6,
+      "by_kind": {
+        "full_moon": 1,
+        "sign_change": 3,
+        "transit": 2
+      },
+      "fit_a_rule_but_came_later": 0,
+      "fit_no_rule": 6
+    },
+    "birth_time_margin": {
+      "minutes_earlier": null,
+      "minutes_later": null,
+      "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+    },
+    "warnings": [],
+    "few_dates": "only 1 of this month's days fit a rule. That is the result: do not add others",
+    "precision_note": "dates and local times are in time_zone. With an exact birth time, events are good to 2 minutes for the Moon to Mars, 20 for Jupiter and Saturn, and an hour for Uranus, Neptune and Pluto, or more where a planet almost stands still: close to midnight the date can be the one next to it",
+    "note": "These are dates to look at, not events that will happen, and the order says nothing about how good or bad a day is. For each date give one sentence of grounds and one thing to do."
+  }
+}
