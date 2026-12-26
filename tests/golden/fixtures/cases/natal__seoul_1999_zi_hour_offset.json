@@ -872,7 +872,7 @@
         "start_age_rounded": 8,
         "start_date": "2008-01-05",
         "rule": "3 days = 1 year, 1 day = 4 months, 1 hour = 5 days",
-        "note": "the solar term is good to about 10 minutes, which moves the start by about a day",
+        "note": "the solar term is good to about 2 minutes, which is 4 hours of the start date",
         "direction_assumed": false
       },
       "luck_pillars": [

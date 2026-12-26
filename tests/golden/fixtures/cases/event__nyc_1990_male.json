@@ -898,7 +898,7 @@
           "han": "\u5c0f\u6691",
           "ko": "\uc18c\uc11c"
         },
-        "days_to_term": 21.61,
+        "days_to_term": 21.6,
         "start_age": {
           "years": 7,
           "months": 2,
@@ -907,7 +907,7 @@
         "start_age_rounded": 7,
         "start_date": "1997-08-28",
         "rule": "3 days = 1 year, 1 day = 4 months, 1 hour = 5 days",
-        "note": "the solar term is good to about 10 minutes, which moves the start by about a day",
+        "note": "the solar term is good to about 2 minutes, which is 4 hours of the start date",
         "direction_assumed": false
       },
       "luck_pillars": [

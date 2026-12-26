@@ -47,7 +47,7 @@
     },
     "year_boundary": {
       "rule": "the year changes at Li Chun (\u7acb\u6625), not on 1 January or at the lunar new year",
-      "li_chun": "2010-02-04 07:40",
+      "li_chun": "2010-02-04 07:47",
       "days_from_li_chun": 86.18,
       "uncertain": false
     },

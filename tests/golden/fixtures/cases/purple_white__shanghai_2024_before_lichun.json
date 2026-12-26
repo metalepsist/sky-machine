@@ -39,7 +39,7 @@
     "year_used": 2023,
     "year_boundary": {
       "rule": "the year changes at Li Chun (\u7acb\u6625), not on 1 January or at the lunar new year",
-      "li_chun": "2024-02-04 16:22",
+      "li_chun": "2024-02-04 16:27",
       "days_from_li_chun": -0.06,
       "uncertain": false
     },
@@ -170,7 +170,7 @@
           "han": "\u5c0f\u5bd2",
           "ko": "\uc18c\ud55c"
         },
-        "local": "2024-01-06 04:45"
+        "local": "2024-01-06 04:49"
       },
       "ends": {
         "solar_term": {
@@ -178,7 +178,7 @@
           "han": "\u7acb\u6625",
           "ko": "\uc785\ucd98"
         },
-        "local": "2024-02-04 16:22"
+        "local": "2024-02-04 16:27"
       },
       "centre": {
         "number": 6,

@@ -1,8 +1,8 @@
 """The 24 solar terms (節氣): names, the term in force and the instants at which terms begin.
 
-A term begins when the Sun's apparent longitude reaches a multiple of 15°. The built-in Sun gives a
-geometric longitude, so aberration and the main nutation term are added here. Against the times
-published by the Hong Kong Observatory for 2015, 2024 and 2026 the instants are within 10 minutes.
+A term begins when the Sun's apparent longitude reaches a multiple of 15°. From 1600 to 2200 that is the
+Sun of the charts and the date search. In other years a simpler formula for the geometric longitude is
+used, to which aberration and the main nutation term are added here.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from .angles import norm180, sind
-from .ephemeris import _SCHLYTER_EPOCH, _sun
+from .ephemeris import _SCHLYTER_EPOCH, _sun, body_longitude, is_precise, julian_day
 
 #: ``(pinyin, han, Korean)``. Li Chun (Sun at 315°) comes first; even indexes are the twelve 節 that open
 #: the months of the stem-branch calendar, odd indexes the twelve 中氣.
@@ -42,18 +42,31 @@ SOLAR_TERMS: list[tuple[str, str, str]] = [
     ("Da Han", "大寒", "대한"),
 ]
 LI_CHUN_LON = 315.0
-#: Largest difference from the published times, rounded up.
-TERM_ERROR_MINUTES = 10
+_YEAR_2101 = julian_day(datetime(2101, 1, 1))
 _DEGREES_PER_DAY = 360 / 365.2422
 
 
 def sun_longitude(jd: float) -> float:
     """Apparent longitude of the Sun in degrees (not reduced to 0-360) at ``jd`` (UT)."""
+    if is_precise(jd):
+        return body_longitude("Sun", jd)
     d = jd - _SCHLYTER_EPOCH
     sun = _sun(d)
     aberration = -0.00569 / sun["r"]
     nutation = -0.00478 * sind(125.12 - 0.0529538 * d)
     return sun["lon"] + aberration + nutation
+
+
+def term_error_minutes(jd: float) -> int:
+    """How far the beginning of a term around ``jd`` can be from the time in an almanac.
+
+    Up to 2100 the published times are met to the minute, give or take the rounding. After that the
+    rotation of the Earth, and so the clock, cannot be foretold any better. The simpler formula was
+    measured against JPL Horizons for 1500-1599 and 2201-2600; before 1500 it is further off.
+    """
+    if not is_precise(jd):
+        return 30
+    return 2 if jd < _YEAR_2101 else 5
 
 
 @dataclass(frozen=True)

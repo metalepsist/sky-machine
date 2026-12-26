@@ -816,19 +816,19 @@
         "start_age": {
           "years": 0,
           "months": 1,
-          "days": 10
+          "days": 9
         },
         "start_age_rounded": 0,
-        "start_date": "2021-04-15",
+        "start_date": "2021-04-14",
         "rule": "3 days = 1 year, 1 day = 4 months, 1 hour = 5 days",
-        "note": "the solar term is good to about 10 minutes, which moves the start by about a day",
+        "note": "the solar term is good to about 2 minutes, which is 4 hours of the start date",
         "direction_assumed": false
       },
       "luck_pillars": [
         {
           "age": "0\u20139",
           "approx_years": "2021\u20132030",
-          "start_date": "2021-04-15",
+          "start_date": "2021-04-14",
           "stem": "X\u012bn",
           "stem_element": "Metal",
           "branch": "Rabbit",
@@ -839,7 +839,7 @@
         {
           "age": "10\u201319",
           "approx_years": "2031\u20132040",
-          "start_date": "2031-04-15",
+          "start_date": "2031-04-14",
           "stem": "R\u00e9n",
           "stem_element": "Water",
           "branch": "Dragon",
@@ -850,7 +850,7 @@
         {
           "age": "20\u201329",
           "approx_years": "2041\u20132050",
-          "start_date": "2041-04-15",
+          "start_date": "2041-04-14",
           "stem": "Gu\u01d0",
           "stem_element": "Water",
           "branch": "Snake",
@@ -861,7 +861,7 @@
         {
           "age": "30\u201339",
           "approx_years": "2051\u20132060",
-          "start_date": "2051-04-15",
+          "start_date": "2051-04-14",
           "stem": "Ji\u01ce",
           "stem_element": "Wood",
           "branch": "Horse",
@@ -872,7 +872,7 @@
         {
           "age": "40\u201349",
           "approx_years": "2061\u20132070",
-          "start_date": "2061-04-15",
+          "start_date": "2061-04-14",
           "stem": "Y\u01d0",
           "stem_element": "Wood",
           "branch": "Goat",
@@ -883,7 +883,7 @@
         {
           "age": "50\u201359",
           "approx_years": "2071\u20132080",
-          "start_date": "2071-04-15",
+          "start_date": "2071-04-14",
           "stem": "B\u01d0ng",
           "stem_element": "Fire",
           "branch": "Monkey",
@@ -894,7 +894,7 @@
         {
           "age": "60\u201369",
           "approx_years": "2081\u20132090",
-          "start_date": "2081-04-15",
+          "start_date": "2081-04-14",
           "stem": "D\u012bng",
           "stem_element": "Fire",
           "branch": "Rooster",
@@ -905,7 +905,7 @@
         {
           "age": "70\u201379",
           "approx_years": "2091\u20132100",
-          "start_date": "2091-04-15",
+          "start_date": "2091-04-14",
           "stem": "W\u00f9",
           "stem_element": "Earth",
           "branch": "Dog",

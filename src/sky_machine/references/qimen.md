@@ -25,7 +25,7 @@ and never help anyone harm, pursue or deceive a person because a chart "favours"
 be checked with any almanac. It is widely used today, but not undisputed: 遁甲演義 (Ming dynasty) argues for 置閏. The two
 agree on many days and differ near the change of a term. If a user compares with another site, ask which method it uses.
 
-`warnings` tells you when a solar term begins within 10 minutes, when the time is close to the next two-hour period, and
+`warnings` tells you when a solar term begins within 2 minutes (5 after 2100, 30 outside 1600–2200), when the time is close to the next two-hour period, and
 when the day has already changed. In these cases run the neighbouring moment too, and say so.
 
 ## 2. How the chart is built
@@ -101,7 +101,7 @@ read 青龍返首 with the current leader instead of 戊. The many other named p
 | Plates | Two worked hours of 遁甲演義 (yang 2, yin 3), its lists of chiefs for yang 1 and yin 9, and its deity positions |
 | Chart numbers | The songs in 協紀辨方書, vol. 35. 易學象數論 prints 處暑 as 1-7-4 instead of 1-4-7; its other terms agree |
 | Patterns | 煙波釣叟歌 and 奇門遁甲統宗 (Wikisource) |
-| Solar terms | Hong Kong Observatory, within 10 minutes |
+| Solar terms | Hong Kong Observatory, within a minute |
 
 Not checked against a classical source: the readings in sections 3 and 4, which summarise common modern usage.
 

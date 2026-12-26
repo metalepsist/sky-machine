@@ -850,23 +850,23 @@
           "han": "\u7acb\u51ac",
           "ko": "\uc785\ub3d9"
         },
-        "days_to_term": 4.65,
+        "days_to_term": 4.66,
         "start_age": {
           "years": 1,
           "months": 6,
-          "days": 18
+          "days": 19
         },
         "start_age_rounded": 2,
-        "start_date": "1987-05-21",
+        "start_date": "1987-05-22",
         "rule": "3 days = 1 year, 1 day = 4 months, 1 hour = 5 days",
-        "note": "the solar term is good to about 10 minutes, which moves the start by about a day",
+        "note": "the solar term is good to about 2 minutes, which is 4 hours of the start date",
         "direction_assumed": false
       },
       "luck_pillars": [
         {
           "age": "1\u201310",
           "approx_years": "1987\u20131996",
-          "start_date": "1987-05-21",
+          "start_date": "1987-05-22",
           "stem": "D\u012bng",
           "stem_element": "Fire",
           "branch": "Pig",
@@ -877,7 +877,7 @@
         {
           "age": "11\u201320",
           "approx_years": "1997\u20132006",
-          "start_date": "1997-05-21",
+          "start_date": "1997-05-22",
           "stem": "W\u00f9",
           "stem_element": "Earth",
           "branch": "Rat",
@@ -888,7 +888,7 @@
         {
           "age": "21\u201330",
           "approx_years": "2007\u20132016",
-          "start_date": "2007-05-21",
+          "start_date": "2007-05-22",
           "stem": "J\u01d0",
           "stem_element": "Earth",
           "branch": "Ox",
@@ -899,7 +899,7 @@
         {
           "age": "31\u201340",
           "approx_years": "2017\u20132026",
-          "start_date": "2017-05-21",
+          "start_date": "2017-05-22",
           "stem": "G\u0113ng",
           "stem_element": "Metal",
           "branch": "Tiger",
@@ -910,7 +910,7 @@
         {
           "age": "41\u201350",
           "approx_years": "2027\u20132036",
-          "start_date": "2027-05-21",
+          "start_date": "2027-05-22",
           "stem": "X\u012bn",
           "stem_element": "Metal",
           "branch": "Rabbit",
@@ -921,7 +921,7 @@
         {
           "age": "51\u201360",
           "approx_years": "2037\u20132046",
-          "start_date": "2037-05-21",
+          "start_date": "2037-05-22",
           "stem": "R\u00e9n",
           "stem_element": "Water",
           "branch": "Dragon",
@@ -932,7 +932,7 @@
         {
           "age": "61\u201370",
           "approx_years": "2047\u20132056",
-          "start_date": "2047-05-21",
+          "start_date": "2047-05-22",
           "stem": "Gu\u01d0",
           "stem_element": "Water",
           "branch": "Snake",
@@ -943,7 +943,7 @@
         {
           "age": "71\u201380",
           "approx_years": "2057\u20132066",
-          "start_date": "2057-05-21",
+          "start_date": "2057-05-22",
           "stem": "Ji\u01ce",
           "stem_element": "Wood",
           "branch": "Horse",

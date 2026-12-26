@@ -47,8 +47,8 @@
     },
     "year_boundary": {
       "rule": "the year changes at Li Chun (\u7acb\u6625), not on 1 January or at the lunar new year",
-      "li_chun": "2024-02-04 17:22",
-      "days_from_li_chun": -0.22,
+      "li_chun": "2024-02-04 17:27",
+      "days_from_li_chun": -0.23,
       "uncertain": true
     },
     "facing": {

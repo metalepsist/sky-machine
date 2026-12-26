@@ -9,7 +9,7 @@ from typing import Any
 from ..clock import now
 from ..ephemeris import julian_day
 from ..inputs import InputError
-from ..solar_terms import LI_CHUN_LON, TERM_ERROR_MINUTES, current_term, next_term, solar_year, sun_longitude
+from ..solar_terms import LI_CHUN_LON, current_term, next_term, solar_year, sun_longitude, term_error_minutes
 from .data import (
     BRANCHES,
     CONTROLLED_BY,
@@ -124,9 +124,8 @@ def luck_start(jd: float, birth: date, forward: bool, time_known: bool = True) -
     term = next_term(jd, months_only=True) if forward else current_term(jd, months_only=True)
     distance = abs(term.jd - jd)
     months, days = divmod(round(distance * 120), 30)
-    note = (
-        f"the solar term is good to about {TERM_ERROR_MINUTES} minutes, which moves the start by about a day"
-    )
+    error = term_error_minutes(jd)
+    note = f"the solar term is good to about {error} minutes, which is {error * 2} hours of the start date"
     if not time_known:
         note = "birth time unknown: counted from noon, so the start can be up to two months off"
     return {

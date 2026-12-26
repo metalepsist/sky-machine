@@ -40,7 +40,7 @@
     "year_used": 1999,
     "year_boundary": {
       "rule": "the year changes at Li Chun (\u7acb\u6625), not on 1 January or at the lunar new year",
-      "li_chun": "2000-02-04 21:38",
+      "li_chun": "2000-02-04 21:40",
       "days_from_li_chun": -34.4,
       "uncertain": false
     },

@@ -2,22 +2,25 @@
 
 Solar term times are those published by the Hong Kong Observatory (UTC+8): all 24 terms of 2015
 (https://www.hko.gov.hk/en/gts/astron2015/Solar_Term_2015.htm) and the 中氣 of 2024 and 2026
-(24 Solar Terms leaflets of the almanac). Pillars and luck starts were worked by hand from the rules in
+(24 Solar Terms leaflets of the almanac). Equinoxes and solstices are from the US Naval Observatory (UT,
+https://aa.usno.navy.mil/api/seasons). Pillars and luck starts were worked by hand from the rules in
 ``references/bazi.md``; the two births of 1945 and 1950 are examples from a Korean wiki article.
 """
 
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+from itertools import pairwise
 from typing import Any
 
 import pytest
 
 from sky_machine import calculate_full_profile, clock
+from sky_machine.angles import norm180
 from sky_machine.bazi.chart import bazi_chart, luck_start
-from sky_machine.ephemeris import jd_to_datetime, julian_day
+from sky_machine.ephemeris import body_longitude, jd_to_datetime, julian_day
 from sky_machine.inputs import InputError
-from sky_machine.solar_terms import SOLAR_TERMS, TERM_ERROR_MINUTES, current_term, next_term
+from sky_machine.solar_terms import SOLAR_TERMS, current_term, next_term, sun_longitude, term_error_minutes
 
 HKT = timedelta(hours=8)
 #: (longitude 285° first) month/day hour:minute of the 24 terms of 2015.
@@ -31,6 +34,19 @@ MAJOR_TERMS = {
     "09-22 20:44,10-23 06:15,11-22 03:56,12-21 17:21",
     2026: "01-20 09:45,02-18 23:52,03-20 22:46,04-20 09:39,05-21 08:37,06-21 16:25,07-23 03:13,08-23 10:19,"
     "09-23 08:05,10-23 17:38,11-22 15:23,12-22 04:50",
+}
+
+#: March equinox, June solstice, September equinox, December solstice.
+SEASONS = {
+    1700: "03-20 14:26,06-21 13:52,09-23 02:28,12-21 17:37",
+    1750: "03-20 17:11,06-21 15:44,09-23 04:49,12-21 20:50",
+    1800: "03-20 20:12,06-21 17:52,09-23 07:26,12-22 00:16",
+    1850: "03-20 23:02,06-21 19:59,09-23 10:00,12-22 03:37",
+    1900: "03-21 01:39,06-21 21:40,09-23 12:20,12-22 06:41",
+    1950: "03-21 04:35,06-21 23:36,09-23 14:43,12-22 10:13",
+    2000: "03-20 07:35,06-21 01:48,09-22 17:28,12-21 13:37",
+    2050: "03-20 10:19,06-21 03:33,09-22 19:28,12-21 16:38",
+    2100: "03-20 13:05,06-21 05:33,09-22 22:02,12-21 19:52",
 }
 
 
@@ -61,11 +77,42 @@ def _pillars(chart: dict[str, Any]) -> str:
 @pytest.mark.parametrize(("index", "local"), _published())
 def test_terms_match_the_observatory(index: int, local: datetime) -> None:
     jd = julian_day(local - HKT)
-    limit = TERM_ERROR_MINUTES / 1440
+    limit = 1 / 1440
     before, after = next_term(jd - 1), current_term(jd + 1)
     assert before.index == after.index == index
     assert before.jd == pytest.approx(after.jd, abs=1e-5)
     assert abs(before.jd - jd) < limit
+
+
+@pytest.mark.parametrize("year", SEASONS)
+def test_seasons_match_the_naval_observatory(year: int) -> None:
+    for i, text in enumerate(SEASONS[year].split(",")):
+        jd = julian_day(datetime.strptime(f"{year}-{text}", "%Y-%m-%d %H:%M"))
+        term = next_term(jd - 1)
+        assert term.index == 3 + 6 * i
+        assert abs(term.jd - jd) * 1440 < term_error_minutes(jd)
+
+
+def test_terms_use_the_sun_of_the_charts() -> None:
+    for year in (1600, 1999, 2200):
+        jd = julian_day(datetime(year, 6, 1))
+        assert sun_longitude(jd) == body_longitude("Sun", jd)
+        assert norm180(body_longitude("Sun", next_term(jd).jd) * 24) == pytest.approx(0, abs=1e-5)
+
+
+@pytest.mark.parametrize(
+    ("year", "minutes"), [(1599, 30), (1600, 2), (2100, 2), (2101, 5), (2200, 5), (2201, 30)]
+)
+def test_every_year_has_terms_and_states_their_error(year: int, minutes: int) -> None:
+    first = julian_day(datetime(year, 1, 1))
+    assert term_error_minutes(first) == minutes
+    assert f"about {minutes} minutes" in luck_start(first + 40, date(year, 2, 10), True)["note"]
+    terms = [current_term(first - 20)]  # across the border between the two formulas
+    while terms[-1].jd < first + 370:
+        terms.append(next_term(terms[-1].jd + 0.01))
+    for a, b in pairwise(terms):
+        assert b.index == (a.index + 1) % 24
+        assert 14.5 < b.jd - a.jd < 16
 
 
 def test_months_only_skips_the_middle_terms() -> None:
@@ -77,7 +124,7 @@ def test_months_only_skips_the_middle_terms() -> None:
 
 def test_months_change_at_the_published_times() -> None:
     branches = "丑寅卯辰巳午未申酉戌亥子"
-    limit = timedelta(minutes=TERM_ERROR_MINUTES)
+    limit = timedelta(minutes=1)
     for i, text in enumerate(TERMS_2015.split(",")[::2]):
         at = datetime.strptime(f"2015-{text}", "%Y-%m-%d %H:%M")
         for moment, branch in ((at - limit, branches[i - 1]), (at + limit, branches[i])):
@@ -143,15 +190,15 @@ def _start(local: str, forward: bool) -> dict[str, Any]:
         # 8 days 6 hours after it: 8 days = 2 years 8 months, 6 hours = 1 month.
         ("2015-02-12 17:58", False, "立春", 33, date(2017, 11, 12)),
         # Jing Zhe on 2015-03-06 at 05:56, 21 days 11 hours 58 minutes later: 7 years, 59 days
-        # 20 hours, that is 1 month to 12 March 2022 and nearly 30 days more.
-        ("2015-02-12 17:58", True, "驚蟄", 86, date(2022, 4, 10)),
+        # 20 hours, to the day 60 days or 2 months of 30.
+        ("2015-02-12 17:58", True, "驚蟄", 86, date(2022, 4, 12)),
     ],
 )
 def test_luck_start_by_hand(local: str, forward: bool, term: str, months: int, start: date) -> None:
     got = _start(local, forward)
     assert got["solar_term"]["han"] == term
     age = got["start_age"]
-    # The solar term may be off by up to 10 minutes, 5/6 of a day of age.
+    # A minute of the solar term is two hours of age, so rounding can move the day.
     assert abs((age["years"] * 12 + age["months"]) * 30 + age["days"] - months * 30) <= 1
     assert abs((date.fromisoformat(got["start_date"]) - start).days) <= 1
 

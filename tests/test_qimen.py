@@ -199,8 +199,8 @@ def test_chart_number_changes_with_the_solar_term() -> None:
     before, after = _chart("2015-06-22 00:10"), _chart("2015-06-22 00:55")
     assert before["pillars"]["day"] == after["pillars"]["day"]
     assert (before["chart_number"]["polarity"], after["chart_number"]["polarity"]) == ("yang", "yin")
-    close = _chart("2015-06-22 00:38")
-    assert any("solar term" in w for w in close["warnings"])
+    for text, warned in (("00:37", True), ("00:39", True), ("00:34", False), ("00:42", False)):
+        assert any("solar term" in w for w in _chart(f"2015-06-22 {text}")["warnings"]) is warned
 
 
 def test_day_changes_at_23() -> None:

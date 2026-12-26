@@ -11,7 +11,7 @@ from ..bazi.data import CONTROLS
 from ..ephemeris import jd_to_datetime
 from ..fengshui.data import PALACES
 from ..inputs import InputError
-from ..solar_terms import TERM_ERROR_MINUTES, SolarTerm, current_term, next_term, solar_year
+from ..solar_terms import SolarTerm, current_term, next_term, solar_year, term_error_minutes
 from .data import (
     BRANCH_PALACES,
     BRANCHES,
@@ -219,12 +219,13 @@ def qimen_chart(jd: float, local: datetime, time_known: bool = True) -> dict[str
         return (jd_to_datetime(t.jd) + (local - jd_to_datetime(jd))).strftime("%Y-%m-%d %H:%M")
 
     warnings = []
+    error = term_error_minutes(jd)
     for t, side in ((term, "after"), (following, "before")):
         minutes = abs(t.jd - jd) * 1440
-        if minutes <= TERM_ERROR_MINUTES:
+        if minutes <= error:
             warnings.append(
                 f"{minutes:.0f} minutes {side} a solar term, within the engine's error of "
-                f"{TERM_ERROR_MINUTES}: check an almanac, the chart number may be another"
+                f"{error}: check an almanac, the chart number may be another"
             )
     if local.hour == 23:
         warnings.append(

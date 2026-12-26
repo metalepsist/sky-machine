@@ -39,7 +39,7 @@
     "year_used": 1985,
     "year_boundary": {
       "rule": "the year changes at Li Chun (\u7acb\u6625), not on 1 January or at the lunar new year",
-      "li_chun": "1985-02-04 08:15",
+      "li_chun": "1985-02-04 08:11",
       "days_from_li_chun": 271.94,
       "uncertain": false
     },

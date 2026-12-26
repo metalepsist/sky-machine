@@ -835,7 +835,7 @@
           "han": "\u6e05\u660e",
           "ko": "\uccad\uba85"
         },
-        "days_to_term": 14.32,
+        "days_to_term": 14.33,
         "start_age": {
           "years": 4,
           "months": 9,
@@ -844,7 +844,7 @@
         "start_age_rounded": 5,
         "start_date": "1981-12-30",
         "rule": "3 days = 1 year, 1 day = 4 months, 1 hour = 5 days",
-        "note": "the solar term is good to about 10 minutes, which moves the start by about a day",
+        "note": "the solar term is good to about 2 minutes, which is 4 hours of the start date",
         "direction_assumed": true
       },
       "luck_pillars": [

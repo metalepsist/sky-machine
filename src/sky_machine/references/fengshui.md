@@ -92,7 +92,7 @@ count as helpful, 5 and 2 as unfavourable; 9 is the current star of period 9. Th
 | Eight directions | The 遊年歌 in 玉匣記 (Wikisource) |
 | Yearly star | 古今圖書集成, 藝術典 713: the 60-year cycles start at 1, 4 and 7 |
 | Monthly star | The table in 選擇要略 and the rule in 選擇紀要 (Wikisource) |
-| Li Chun and months | Hong Kong Observatory, within 10 minutes |
+| Li Chun and months | Hong Kong Observatory, within a minute |
 
 Not checked against a primary source, common modern usage only: the replacement limit of 4.5°, the meanings of the
 patterns and stars above, and which date fixes the period.
