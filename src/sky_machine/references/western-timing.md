@@ -13,6 +13,8 @@ progressions are in `synastry-and-timing.md`.
 | "When could something big happen?" | `solar_arc`, then `transit_natal_aspects` for the months it names | the whole birth chart moves about 1° a year; dates are when a moved point meets a birth point |
 | "When does something happen between us?" | `davison`, then transits to it (`synastry-and-timing.md` A.1) | the real sky halfway between the two births, read as the birth chart of the relationship |
 
+- **Helping with a decision** (work, a move, a conflict, a choice)? Then `firdaria` leads whatever the wording, and the
+  rest only supports it: see "Counselling mode" in `consultation.md`.
 - **No technique here has a tested hit rate.** We know of no controlled study that confirms one. Give no
   percentages, and do not say that several techniques agreeing makes an event more likely: the more
   techniques, the easier it is for one of them to fit.
@@ -110,6 +112,8 @@ with the Sun, a birth by night with the Moon; then the planets follow in descend
 2. The sub-period lord colours a shorter stretch. If the two are in aspect at birth, that theme comes up.
 3. Name when the period ends and which planet comes next.
 4. It is a backdrop. For a single year use `profections`.
+5. Two people: run it for each and compare the dates on which their periods change ("Counselling mode" in
+   `consultation.md`).
 
 **Beside other systems.** The Vedic dasha has 120 years, starts from the Moon's nakshatra and divides
 its periods by their length. BaZi luck pillars last ten years each and start from a solar term. All three

@@ -172,6 +172,20 @@ Chinese-tradition questions. When unsure or asked for "everything", run all thre
 note where they *agree* — convergence across independent systems is your most
 persuasive, honest signal.
 
+**Helping with a decision** (work, a move, a conflict, a choice)? Follow "Counselling mode" in
+`consultation.md` before the table below:
+1. **Ask first, then wait**: one message with questions only, no reading yet, about what you do not know: the
+   situation, the options and deadline, the other person's birth date, time and place, the source of the birth
+   time, two or three dated past events.
+2. **Compare those events with the `firdaria` dates** and say which do not fit. A fit is no proof and does not
+   confirm the birth time.
+3. **Read from `firdaria`**, the other person's too, and show both sets of dates side by side. Other techniques
+   only support it.
+4. **Answer in this order**: conclusion, by when, what to do, what to avoid, what would prove it wrong.
+5. If the birth time could change the conclusion (day or night birth), **say so before the answer**.
+
+A light question ("How is this year?") gets a direct answer from the table; ask only for missing birth data.
+
 **Which timing technique?** People rarely know the names. Go by the question, take the first one, and add
 the second only if it helps:
 

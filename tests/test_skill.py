@@ -3,7 +3,9 @@
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
+from typing import Any
 
 from sky_machine import MODES, __version__, calculate_full_profile
 
@@ -52,3 +54,48 @@ def test_unknown_mode_is_named() -> None:
     assert result["supported_modes"] == list(MODES)
     assert "western" in result["charts"]
     assert "mode_error" not in calculate_full_profile({**BIRTH, "mode": "natal"})
+
+
+def test_counselling_mode_is_in_the_skill_and_its_reference() -> None:
+    assert '"Counselling mode" in\n`consultation.md`' in TEXT
+    parts = ("conclusion", "by when", "what to do", "what to avoid", "what would prove it wrong")
+    assert ", ".join(parts) in TEXT
+    guide = (SKILL_DIR / "references/consultation.md").read_text(encoding="utf-8")
+    assert "\n## Counselling mode" in guide
+
+
+def test_dates_of_the_counselling_example() -> None:
+    """The invented reading in consultation.md quotes what the engine returns."""
+    guide = (SKILL_DIR / "references/consultation.md").read_text(encoding="utf-8")
+    example = guide.split("### Example (invented people)")[1].split("\n## ")[0]
+
+    def firdaria(**birth: Any) -> dict[str, Any]:
+        data = {**birth, "tz": "Europe/Lisbon", "mode": "firdaria", "target_date": "2026-09-01"}
+        found: dict[str, Any] = calculate_full_profile(data)["firdaria"]
+        assert found["warnings"] == []
+        return found
+
+    def written(day: str) -> str:
+        there = date.fromisoformat(day)
+        return f"{there.day} {there:%B %Y}"
+
+    mina = firdaria(year=1987, month=5, day=20, hour=13, minute=30, lat=38.72, lng=-9.14)
+    rui = firdaria(year=1979, month=11, day=8, hour=10, minute=15, lat=41.15, lng=-8.61)
+    rows = []
+    for who in (mina, rui):
+        now, sub = who["current"], who["current"]["sub_period"]
+        rows.append(
+            (
+                f"{now['lord']}, to {written(now['end'])}",
+                f"{sub['lord']}, {written(sub['start'])} to {written(sub['end'])}",
+            )
+        )
+    for ours, theirs in zip(*rows, strict=True):
+        assert f"{ours} | {theirs} |" in example
+    assert f"{mina['next']['lord']}, to {written(mina['next']['end'])}" in example
+    assert (mina["current"]["natal_lord"]["house"], rui["current"]["sub_periods"][5]["lord"]) == (
+        7,
+        "Mercury",
+    )
+    starts = {written(s["start"]) for s in mina["current"]["sub_periods"]}
+    assert {"1 September 2019", "28 March 2022"} <= starts
