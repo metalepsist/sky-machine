@@ -1,6 +1,9 @@
 # sky-machine
 
-sky-machine calculates Western (tropical), Vedic (Jyotisha, Lahiri sidereal) and BaZi charts, Tibetan elemental astrology ('byung-rtsis), Zi Wei Dou Shu (紫微斗數, Purple Star), feng shui (Eight Mansions, flying stars), Qimen Dunjia (奇門遁甲) and Japanese sukuyo (宿曜).
+The purpose of sky-machine is to implement mundane astrology, the branch of astrology that reads the fortunes of nations and the course of eras rather than the life of one person.
+Today it calculates the sky events such readings start from: planetary cycles, sign changes, eclipses and retrogrades ([Sky events](#sky-events)). It does not yet have a dedicated mode for the chart of a nation or for a nation's fortunes in a given year.
+
+sky-machine also calculates Western (tropical), Vedic (Jyotisha, Lahiri sidereal) and BaZi charts, Tibetan elemental astrology ('byung-rtsis), Zi Wei Dou Shu (紫微斗數, Purple Star), feng shui (Eight Mansions, flying stars), Qimen Dunjia (奇門遁甲) and Japanese sukuyo (宿曜).
 It works out planetary positions from astronomical formulas. The engine uses **only the Python standard library**, so there is nothing to install beyond Python 3.10 or later.
 The MCP and REST servers are optional.
 
