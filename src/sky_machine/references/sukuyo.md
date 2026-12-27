@@ -153,6 +153,8 @@ If `if_a_lodge_is_the_other_one` is not empty, say which pair they would be then
 
 ## 7. How the engine calculates
 
+This explains the engine's results. Never work out a lunar date or a lodge from it yourself, with or without the engine.
+
 1. The Gregorian date **where the person was born** is turned into a date of the Japanese old calendar.
 2. Day 1 of each month has a fixed lodge, months 1-12: 室 奎 胃 畢 参 鬼 張 角 氐 心 斗 虚. Each day moves on by one,
    and the next month starts again from its own lodge. Example of the old text: day 5 of month 2 is 畢.
