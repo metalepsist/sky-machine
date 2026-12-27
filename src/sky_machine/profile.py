@@ -127,7 +127,12 @@ def _systems_charts(
         (
             "bazi",
             lambda: bazi_chart(
-                jd, birth_local, data.get("gender", "unknown"), lat, data.get("bazi_late_zi"), time_known
+                jd,
+                birth_local,
+                data.get("gender", "unknown"),
+                lat,
+                data.get("bazi_late_zi"),
+                time_known and data.get("hour") is not None,
             ),
         ),
         ("tibetan", lambda: tibetan_chart(TibetanBirth.from_data(data), _tibetan_basis(data))),

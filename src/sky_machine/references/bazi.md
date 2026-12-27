@@ -12,6 +12,13 @@ stays on the calendar day (`bazi_late_zi: "same_day"`); `"next_day"` changes it 
 `late_zi.other_day_pillar`. The local clock is used as given, with no true solar time or daylight
 saving correction.
 
+**Births near a change of month (절입, 節入).** The month pillar changes at the 節, and at Li Chun
+(立春) the year pillar too. If the birth is within 10 minutes of one (30 outside 1600–2200), or on the
+same day with the time unknown, `warnings` names the other pillar. Tell the user before you interpret,
+ask how sure the birth time is, and read both charts if it stays open: the luck pillars change as well.
+The calculated 節 is good to about 2 minutes (5 after 2100). The 10 allow for a birth time that was
+recorded a few minutes off. Without a warning there is no `warnings` field.
+
 ## 1. The Day Master (日主) — the self
 The **Day Stem** is *you*. The engine gives its element, polarity (Yin/Yang), poetic
 nature, and a **strength** rating (Strong / Balanced / Weak) with a ratio. Everything is

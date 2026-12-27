@@ -142,6 +142,46 @@ def test_months_change_at_the_published_times() -> None:
             assert _pillars(bazi_chart(julian_day(moment - HKT), moment)).split()[1][1] == branch
 
 
+# ── births next to a change of month ─────────────────────────────────────────
+@pytest.mark.parametrize(
+    ("term", "year_changes"),
+    [("2015-02-04 11:58", True), ("2015-03-06 05:56", False), ("2015-12-07 18:53", False)],
+)
+def test_warning_near_a_change_of_month(term: str, year_changes: bool) -> None:
+    """The warning names the pillars that the chart on the other side of the 節 has."""
+    at = datetime.strptime(term, "%Y-%m-%d %H:%M")
+    before, after = (_chart(f"{at + timedelta(minutes=m):%Y-%m-%d %H:%M}") for m in (-8, 8))
+    for chart, other, side in ((before, after, "before"), (after, before, "after")):
+        (warning,) = chart["warnings"]
+        year, month = _pillars(other).split()[:2]
+        assert side in warning and f"month pillar may also be {month}" in warning
+        assert (f"year pillar {year}" in warning) is year_changes
+        assert "luck pillars" in warning and "good to about 2 minutes" in warning
+    for m in (-12, 12):
+        assert "warnings" not in _chart(f"{at + timedelta(minutes=m):%Y-%m-%d %H:%M}")
+
+
+def test_no_warning_at_a_term_that_opens_no_month() -> None:
+    assert "warnings" not in _chart("2015-06-22 00:38")  # Xia Zhi
+    assert "warnings" not in _chart("2015-06-22 12:00", time_known=False)
+
+
+def test_unknown_time_warns_on_the_whole_day_of_the_change() -> None:
+    """Jing Zhe 2015 began at 05:56, six hours from the noon that stands for an unknown time."""
+    (warning,) = _chart("2015-03-06 12:00", time_known=False)["warnings"]
+    assert "begins on this day at 05:5" in warning and "month pillar may also be 戊寅" in warning
+    assert "minutes" not in warning
+    assert "warnings" not in _chart("2015-03-06 12:00")
+    for day in ("2015-03-05", "2015-03-07"):
+        assert "warnings" not in _chart(f"{day} 12:00", time_known=False)
+
+
+def test_warning_reaches_the_profile() -> None:
+    data = {"year": 2015, "month": 2, "day": 4, "tz": "Etc/GMT-8", "systems": ["bazi"]}
+    (warning,) = calculate_full_profile(data)["charts"]["bazi"]["warnings"]
+    assert "Li Chun" in warning and "time of day unknown" in warning
+
+
 # ── births from 23:00 to 23:59 ───────────────────────────────────────────────
 def test_late_zi_takes_the_hour_stem_of_the_next_day() -> None:
     """25 May 1990 is 庚寅 and the 26th 辛卯; the Zi hour of a 辛 day is 戊子 (丙辛從戊起)."""

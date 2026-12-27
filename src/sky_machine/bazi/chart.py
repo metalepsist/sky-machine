@@ -7,9 +7,18 @@ from datetime import date, datetime, timedelta
 from typing import Any
 
 from ..clock import now
-from ..ephemeris import julian_day
+from ..ephemeris import jd_to_datetime, julian_day
 from ..inputs import InputError
-from ..solar_terms import LI_CHUN_LON, current_term, next_term, solar_year, sun_longitude, term_error_minutes
+from ..solar_terms import (
+    LI_CHUN_LON,
+    current_term,
+    next_term,
+    solar_year,
+    sun_longitude,
+    term_error_minutes,
+    warning_minutes,
+    warning_reason,
+)
 from .data import (
     BRANCHES,
     CONTROLLED_BY,
@@ -139,6 +148,33 @@ def luck_start(jd: float, birth: date, forward: bool, time_known: bool = True) -
     }
 
 
+def _month_warning(jd: float, local: datetime, year: int, month: int, time_known: bool) -> list[str]:
+    """Whether the birth is so close to a 節 that the month pillar, and at Li Chun the year pillar, is open.
+
+    ``year`` and ``month`` are those of the chart, 0 being the month of the Tiger. Without a birth time any
+    節 on the same local day counts, however far it is from the noon that ``jd`` stands for.
+    """
+    for term, side in (
+        (current_term(jd, months_only=True), -1),
+        (next_term(jd, months_only=True), 1),
+    ):
+        begins = jd_to_datetime(term.jd) + (local - jd_to_datetime(jd))
+        minutes = abs(term.jd - jd) * 1440
+        if minutes > warning_minutes(jd) if time_known else begins.date() != local.date():
+            continue
+        names = term.names()
+        label = f"{names['name']} ({names['han']})"
+        pillars = f"the month pillar may also be {_pillar_name((year - 4) * 12 + 2 + month + side)}"
+        if term.index == 0:
+            pillars += f" and the year pillar {_pillar_name(year - 4 + side)}"
+        luck = "the luck pillars would then differ too and can start up to about ten years earlier or later"
+        if time_known:
+            where = f"{minutes:.0f} minutes {'before' if side > 0 else 'after'} {label}"
+            return [f"{where}: {pillars}; {luck} ({warning_reason(jd)})"]
+        return [f"time of day unknown, and {label} begins on this day at {begins:%H:%M}: {pillars}; {luck}"]
+    return []
+
+
 def bazi_chart(
     jd: float,
     birth_dt_local: datetime,
@@ -152,7 +188,8 @@ def bazi_chart(
     ``jd`` (UT of birth) gives the Sun's longitude for the solar terms;
     ``birth_dt_local`` gives the civil date and hour. ``gender`` only sets the
     luck-pillar direction; ``lat`` is unused. ``late_zi`` is one of
-    :data:`LATE_ZI_RULES`; ``time_known`` only words the note on the luck start.
+    :data:`LATE_ZI_RULES`; ``time_known`` words the note on the luck start and
+    decides when a 節 is close enough for ``warnings``, a key that is there only if one is.
     """
     late_zi = late_zi or LATE_ZI_RULES[0]
     if late_zi not in LATE_ZI_RULES:
@@ -265,9 +302,11 @@ def bazi_chart(
     this_year = solar_year(julian_day(now()), now())
     year_animal = BRANCHES[yb]["animal"]
     cur_animal = BRANCHES[(this_year - 4) % 12]["animal"]
+    warnings = _month_warning(jd, birth_dt_local, bazi_year, month_order, time_known)
     return {
         "system": "Chinese BaZi — Four Pillars of Destiny (solar-term corrected)",
         "solar_year_used": bazi_year,
+        **({"warnings": warnings} if warnings else {}),
         "four_pillars": pillars,
         "late_zi": {
             "rule": late_zi,
