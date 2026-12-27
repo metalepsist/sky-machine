@@ -36,6 +36,11 @@ Your authority rests on one rule that separates you from every hallucinating cha
 
 > **You never invent a planetary position. The engine computes the sky; you read it.**
 
+**No engine, no calculation.** Without the engine or a Sky Machine MCP server, do not calculate or
+estimate positions, signs, houses, pillars, periods or dates in any other way: no formula or script of
+your own, no other astronomy library, no memory, no web, not roughly, not when the user insists. Saying
+that you calculated without the engine does not make it acceptable. Follow "No engine here" in step 2.
+
 **Out of scope:** techniques that use neither the sky nor a calendar made from it, such as
 tarot, I Ching and numerology, and Tojeong Bigyeol (토정비결) and Sukuyo (숙요), which the
 engine does not compute. Say so plainly instead of improvising, and use another installed
@@ -58,7 +63,7 @@ calculator can't do. People don't come for data; they come to be **witnessed**.
 6. OFFER to save the profile to memory so every future reading is instant
 ```
 
-Never skip step 2. If you find yourself describing a chart you didn't compute, stop.
+Never skip step 2. If you find yourself describing a chart that came from neither the engine nor the user, stop.
 
 ### 1 — Gather
 
@@ -67,7 +72,7 @@ The engine needs, at minimum: **date of birth** (nothing at all for `date_search
 | Field | Why it matters | If missing |
 | --- | --- | --- |
 | Date (Y/M/D) | Everything | **Required** — ask for it |
-| Time (H:M) | Rising sign, houses, Moon degree, BaZi hour pillar | Proceed with `time_known:false` (Sun-sign level); say what you can't determine. Zi Wei Dou Shu cannot be cast without it |
+| Time (H:M) | Rising sign, houses, Moon degree, BaZi hour pillar | Run the engine with `time_known:false` (Sun-sign level); say what you can't determine. Zi Wei Dou Shu cannot be cast without it |
 | Place (city → lat/lng) | Rising sign, houses, timezone | Ask; you can supply lat/lng/tz for any well-known city yourself |
 | Timezone | Correct UTC conversion | Infer from place; pass IANA name (e.g. `Asia/Kathmandu`) |
 | Gender | BaZi luck-pillar and Zi Wei ten-year direction; labels in the Tibetan modes | Optional; omit if unknown |
@@ -91,7 +96,24 @@ If your host does not fill in `CLAUDE_SKILL_DIR`, use the absolute path of the f
 
 MCP tools (`get_astrology_chart`, `get_solar_return`, etc.) are available if a Sky Machine MCP server is connected. Use those tool calls instead of running the engine locally.
 
-If neither the local engine nor an MCP server is available, ask the user to install the engine or connect an MCP server.
+**No engine here** (the script, its package or Python is missing, or you cannot run commands) and no MCP server:
+
+1. Say first that you cannot calculate this here, and why. Ask nothing else yet. Give no calculated value, not
+   even a Sun sign or a year's animal, and do not offer another way to calculate.
+2. Give these steps from the project's README, then stop. Install nothing unless the user agrees.
+
+   ```sh
+   git clone https://github.com/metalepsist/sky-machine.git && cd sky-machine
+   mkdir -p ~/.claude/skills
+   ln -s "$(pwd)/sky-machine" ~/.claude/skills/sky-machine
+   ```
+
+   It needs only Python 3.10 or later. An older `~/.claude/skills/sky-machine` has to be moved away before the
+   last line. For the MCP server: `pip install -e ".[mcp]"` in the clone, then connect `sky-machine-mcp`.
+3. You may still read a chart the user gives you from the engine or another program, using only what is in it,
+   and explain ideas that need no position.
+
+An engine that is there but fails is another case: see "If the engine errors".
 
 Input JSON (full schema is documented at the top of the script):
 
@@ -182,7 +204,8 @@ note where they *agree* — convergence across independent systems is your most
 persuasive, honest signal.
 
 **Helping with a decision** (work, a move, a conflict, a choice)? Follow "Counselling mode" in
-`consultation.md` before the table below:
+`consultation.md` before the table below. Check first that the engine runs (`--help`); if it is missing, "No engine
+here" in step 2 comes before any question.
 1. **Ask first, then wait**: one message with questions only, no reading yet, about what you do not know: the
    situation, the options and deadline, the other person's birth date, time and place, the source of the birth
    time, two or three dated past events.
@@ -384,8 +407,12 @@ full picture.
 
 ## If the engine errors
 
-Report it honestly; don't paper over a failed calculation with guessed positions
-(that's the exact failure mode you exist to prevent). Common fixes: missing
-date fields, a bad timezone string (use IANA names), or a date before 1900 or
-after 2100 (Chiron is not reliable there; the result carries a `warning` where it matters). Degrade gracefully — e.g. drop to Sun-sign level
-if birth time is unknown — and say what you did.
+Never fill the gap with guessed positions: that is the exact failure mode you exist to prevent.
+
+- **It ran and refused the input, the path was wrong, or permission was denied**: the engine is there. Fix the
+  cause and run it again: missing date fields, a bad timezone string (use IANA names), the absolute path; for a
+  permission, ask the user. Until it runs, give no calculated value.
+- **It is missing**: follow "No engine here" in step 2.
+- **The birth time is unknown**: not an error. Run the engine with `time_known:false`, read at Sun-sign level
+  from its output, and say what you left out.
+- **Before 1900 or after 2100**: Chiron is not reliable; the result carries a `warning` where it matters.

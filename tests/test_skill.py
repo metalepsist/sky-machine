@@ -99,3 +99,14 @@ def test_dates_of_the_counselling_example() -> None:
     )
     starts = {written(s["start"]) for s in mina["current"]["sub_periods"]}
     assert {"1 September 2019", "28 March 2022"} <= starts
+
+
+def test_no_engine_rule_gives_the_install_steps_of_the_readme() -> None:
+    assert "**No engine, no calculation.**" in TEXT
+    assert 'Follow "No engine here" in step 2.' in TEXT
+    section = TEXT.split("**No engine here**")[1].split("Input JSON")[0]
+    readme = (SKILL_DIR.parent / "README.md").read_text(encoding="utf-8")
+    for command in ("mkdir -p ~/.claude/skills", 'ln -s "$(pwd)/sky-machine" ~/.claude/skills/sky-machine'):
+        assert command in section
+        assert command in readme
+    assert '"No engine here"' in TEXT.split("## If the engine errors")[1]
