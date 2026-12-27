@@ -30,6 +30,10 @@ if asked, and do not work them out yourself.
   separate reading. Nor is it the Chinese 28-lodge day count, which has the ox lodge 牛 and gives other names.
 - Another site shows another lodge? The usual reasons: it uses the Chinese calendar, the real Moon, 28 lodges, or
   another rule for leap months. Compare two people only by the same method.
+- Some tools take the time of birth and find the lodge from the Moon's angle at that moment. One user describes such
+  a tool as cutting the tropical zodiac into 27 equal parts, starting with 婁 at 0°, and does not know why it is
+  tropical (a personal post, not a scholarly source). This engine uses the lunar calendar table only, so the
+  results can differ; do not mix them.
 
 ## 2. What is old and what is modern
 
@@ -192,3 +196,5 @@ to go by the date in Japan. No rule was found in the old text or from a school, 
   明治6年暦; new moons and solar terms from its calendar pages
 - Okubo Uranai Kenkyushitsu (senjutsu.jp), ba-zi.ai and lmp.jp: birth lodge tools and their rules
 - stellica.jp: 27×27 table, distances, leap months, the two uses of "the 安 side"
+- A personal post in the DC Inside sukuyo gallery (Korean, 2024-03-11): the lunar table with two examples, and the
+  tools that go by the Moon's angle

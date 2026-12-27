@@ -166,6 +166,14 @@ def test_example_of_the_old_text() -> None:
     assert lodge("2024-03-14") == "畢"
 
 
+def test_examples_of_a_korean_post() -> None:
+    """Two examples of the lunar table in a personal post (DC Inside, 2024-03-11)."""
+    assert HAN[lodge_number(1, 10)] == "井"
+    found = sukuyo("1970-01-01", tz="Asia/Seoul", time="12:00")
+    assert found["lunar_date"] == {"year": 1969, "month": 11, "day": 24, "leap_month": False}
+    assert found["birth_lodge"]["han"] == "房"
+
+
 #: Invented birthdays, checked against senjutsu.jp and ba-zi.ai (the first is outside their years).
 @pytest.mark.parametrize(
     ("day", "lunar", "expected"),
