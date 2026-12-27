@@ -10717,6 +10717,316 @@
       }
     }
   },
+  "chart_sukuyo": {
+    "status": 200,
+    "price": "$0.02",
+    "tool": "sukuyo",
+    "body": {
+      "_meta": {
+        "engine_backend": "builtin",
+        "birth_utc": "1990-05-07 12:00",
+        "julian_day": 2448019.0,
+        "computed_on": "2026-11-25",
+        "house_system": "whole-sign",
+        "node_type": "mean",
+        "position_method": "precise",
+        "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+      },
+      "input": {
+        "name": null,
+        "year": 1990,
+        "month": 5,
+        "day": 7,
+        "hour": null,
+        "minute": null,
+        "lat": null,
+        "lng": null,
+        "tz": null,
+        "gender": null
+      },
+      "time_info": {
+        "time_known": false,
+        "note": "birth time unknown: what depends on it is left out or refused",
+        "tz_note": "no timezone given \u2014 estimated UTC offset +0h from longitude (may be off; ask user for tz)",
+        "utc_offset_applied": 0
+      },
+      "summary": {
+        "big_three": {
+          "sun": "Taurus",
+          "moon": "Libra",
+          "ascendant": null
+        }
+      },
+      "mode": "sukuyo",
+      "sukuyo": {
+        "system": "Sukuyo (\u5bbf\u66dc), 27 lodges by the Japanese old calendar",
+        "rules": {
+          "lodges": "27, without the ox lodge \u725b",
+          "birth_lodge": "each lunar month begins with a fixed lodge, and each day moves on by one lodge",
+          "lunar_calendar": "Japanese old calendar: Tenpo rules with the true Sun and Moon in Japan Standard Time (Tokyo mean time before 1888), 1872-12-30 to 2101-01-28",
+          "leap_month": "same table as the month before it",
+          "leap_month_2033": "leap month 11, as the Japanese calendar association recommends",
+          "date": "the calendar date where the person was born, from midnight to midnight. A convention of this engine: no rule for births outside Japan was found",
+          "birth_time": "not needed and not used for the lodge",
+          "not_the_moon": "the lodge is a calendar symbol, not the place of the Moon in the sky. For the real Moon use the nakshatra of the Vedic chart, and do not mix the two"
+        },
+        "date_used": "1990-05-07",
+        "lunar_date": {
+          "year": 1990,
+          "month": 4,
+          "day": 13,
+          "leap_month": false
+        },
+        "birth_lodge": {
+          "han": "\u6c10",
+          "ko": "\uc800\uc219",
+          "ja": "Tei-shuku"
+        },
+        "classic_temperament": {
+          "han": "\u525b\u67d4",
+          "ko": "\uac15\uc720",
+          "meaning": "firm and mild at once",
+          "source": "Xiuyao jing (\u5bbf\u66dc\u7d93), first scroll: one of seven groups of lodges"
+        },
+        "warnings": [
+          {
+            "rule": "birthplace",
+            "message": "no time zone was given. Nothing changes for a birth in Japan; elsewhere the date in Japan can have been another at that moment, and with it the lodge"
+          }
+        ]
+      }
+    }
+  },
+  "chart_sukuyo_compatibility": {
+    "status": 200,
+    "price": "$0.05",
+    "tool": "sukuyo_compatibility",
+    "body": {
+      "_meta": {
+        "engine_backend": "builtin",
+        "birth_utc": "1990-06-15 18:30",
+        "julian_day": 2448058.27083,
+        "computed_on": "2026-11-25",
+        "house_system": "whole-sign",
+        "node_type": "mean",
+        "position_method": "precise",
+        "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+      },
+      "input": {
+        "name": null,
+        "year": 1990,
+        "month": 6,
+        "day": 15,
+        "hour": 14,
+        "minute": 30,
+        "lat": 40.7128,
+        "lng": -74.006,
+        "tz": "America/New_York",
+        "gender": "male"
+      },
+      "time_info": {
+        "time_known": true,
+        "tz_used": "America/New_York",
+        "utc_offset_applied": -4.0
+      },
+      "summary": {
+        "big_three": {
+          "sun": "Gemini",
+          "moon": "Pisces",
+          "ascendant": "Libra"
+        }
+      },
+      "mode": "sukuyo_compatibility",
+      "sukuyo_compatibility": {
+        "system": "Sukuyo (\u5bbf\u66dc), 27 lodges by the Japanese old calendar",
+        "rules": {
+          "lodges": "27, without the ox lodge \u725b",
+          "birth_lodge": "each lunar month begins with a fixed lodge, and each day moves on by one lodge",
+          "lunar_calendar": "Japanese old calendar: Tenpo rules with the true Sun and Moon in Japan Standard Time (Tokyo mean time before 1888), 1872-12-30 to 2101-01-28",
+          "leap_month": "same table as the month before it",
+          "leap_month_2033": "leap month 11, as the Japanese calendar association recommends",
+          "date": "the calendar date where the person was born, from midnight to midnight. A convention of this engine: no rule for births outside Japan was found",
+          "birth_time": "not needed and not used for the lodge",
+          "not_the_moon": "the lodge is a calendar symbol, not the place of the Moon in the sky. For the real Moon use the nakshatra of the Vedic chart, and do not mix the two",
+          "score": "none: neither the old text nor this engine gives one"
+        },
+        "people": {
+          "personA": {
+            "date_used": "1990-06-15",
+            "lunar_date": {
+              "year": 1990,
+              "month": 5,
+              "day": 23,
+              "leap_month": false
+            },
+            "birth_lodge": {
+              "han": "\u5a41",
+              "ko": "\ub204\uc219",
+              "ja": "Ro-shuku"
+            },
+            "warnings": [
+              {
+                "rule": "birthplace",
+                "message": "the local date 1990-06-15 is used; it was already 1990-06-16 in Japan. Going by the date in Japan, the lodge is another. No source settles which date to take",
+                "other_lodge": {
+                  "han": "\u80c3",
+                  "ko": "\uc704\uc219",
+                  "ja": "I-shuku"
+                }
+              }
+            ]
+          },
+          "personB": {
+            "date_used": "1988-06-21",
+            "lunar_date": {
+              "year": 1988,
+              "month": 5,
+              "day": 8,
+              "leap_month": false
+            },
+            "birth_lodge": {
+              "han": "\u8eeb",
+              "ko": "\uc9c4\uc219",
+              "ja": "Shin-shuku"
+            },
+            "warnings": [
+              {
+                "rule": "birthplace",
+                "message": "the local date 1988-06-21 is used; for part of that day it was still 1988-06-20 in Japan. Going by the date in Japan, the lodge is another. No source settles which date to take",
+                "other_lodge": {
+                  "han": "\u7ffc",
+                  "ko": "\uc775\uc219",
+                  "ja": "Yoku-shuku"
+                }
+              }
+            ]
+          }
+        },
+        "classic": {
+          "personA_is_for_personB": {
+            "han": "\u58ca",
+            "ko": "\uad34",
+            "ja": "kai",
+            "meaning": "breaking",
+            "count": 16,
+            "classic_verdict": "bad"
+          },
+          "personB_is_for_personA": {
+            "han": "\u5b89",
+            "ko": "\uc548",
+            "ja": "an",
+            "meaning": "ease",
+            "count": 13,
+            "classic_verdict": "good"
+          },
+          "source": "Xiuyao jing (\u5bbf\u66dc\u7d93, 8th century), first scroll, on the 'three nines' (\u4e09\u4e5d\u79d8\u5bbf): the nine seats, looking from both sides, and \u6804\u5b89\u6210\u53cb\u89aa as good to befriend, the rest not"
+        },
+        "modern": {
+          "relation": {
+            "han": "\u5b89\u58ca",
+            "ko": "\uc548\uad34",
+            "ja": "ankai",
+            "meaning": "strong pull that can also unsettle"
+          },
+          "distance": {
+            "steps": 12,
+            "band": {
+              "name": "far",
+              "ja": "\u9060\u8ddd\u96e2",
+              "ko": "\uc6d0\uac70\ub9ac"
+            }
+          },
+          "source": "modern Japanese sukuyo: the names of the six pairs and the near, middle and far distance were not found in the text of the Xiuyao jing"
+        },
+        "if_a_lodge_is_the_other_one": [
+          {
+            "personA_lodge": {
+              "han": "\u5a41",
+              "ko": "\ub204\uc219",
+              "ja": "Ro-shuku"
+            },
+            "personB_lodge": {
+              "han": "\u7ffc",
+              "ko": "\uc775\uc219",
+              "ja": "Yoku-shuku"
+            },
+            "personA_is_for_personB": "\u53cb",
+            "personB_is_for_personA": "\u8870",
+            "relation": {
+              "han": "\u53cb\u8870",
+              "ko": "\uc6b0\uc1e0",
+              "ja": "yusui",
+              "meaning": "easy and affectionate, one side may tire"
+            },
+            "distance": {
+              "steps": 11,
+              "band": {
+                "name": "far",
+                "ja": "\u9060\u8ddd\u96e2",
+                "ko": "\uc6d0\uac70\ub9ac"
+              }
+            }
+          },
+          {
+            "personA_lodge": {
+              "han": "\u80c3",
+              "ko": "\uc704\uc219",
+              "ja": "I-shuku"
+            },
+            "personB_lodge": {
+              "han": "\u8eeb",
+              "ko": "\uc9c4\uc219",
+              "ja": "Shin-shuku"
+            },
+            "personA_is_for_personB": "\u53cb",
+            "personB_is_for_personA": "\u8870",
+            "relation": {
+              "han": "\u53cb\u8870",
+              "ko": "\uc6b0\uc1e0",
+              "ja": "yusui",
+              "meaning": "easy and affectionate, one side may tire"
+            },
+            "distance": {
+              "steps": 11,
+              "band": {
+                "name": "far",
+                "ja": "\u9060\u8ddd\u96e2",
+                "ko": "\uc6d0\uac70\ub9ac"
+              }
+            }
+          },
+          {
+            "personA_lodge": {
+              "han": "\u80c3",
+              "ko": "\uc704\uc219",
+              "ja": "I-shuku"
+            },
+            "personB_lodge": {
+              "han": "\u7ffc",
+              "ko": "\uc775\uc219",
+              "ja": "Yoku-shuku"
+            },
+            "personA_is_for_personB": "\u89aa",
+            "personB_is_for_personA": "\u6804",
+            "relation": {
+              "han": "\u6804\u89aa",
+              "ko": "\uc601\uce5c",
+              "ja": "eishin",
+              "meaning": "mutual support and growth"
+            },
+            "distance": {
+              "steps": 10,
+              "band": {
+                "name": "far",
+                "ja": "\u9060\u8ddd\u96e2",
+                "ko": "\uc6d0\uac70\ub9ac"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
   "chart_draconic": {
     "status": 200,
     "price": "$0.02",
@@ -13624,7 +13934,7 @@
     "price": null,
     "tool": null,
     "body": {
-      "detail": "System must be one of ['bazi', 'consultation', 'fengshui', 'health', 'qimen', 'specialty-systems', 'synastry-and-timing', 'tibetan', 'vedic', 'western', 'western-timing', 'ziwei']"
+      "detail": "System must be one of ['bazi', 'consultation', 'fengshui', 'health', 'qimen', 'specialty-systems', 'sukuyo', 'synastry-and-timing', 'tibetan', 'vedic', 'western', 'western-timing', 'ziwei']"
     }
   },
   "reference_vedic": {
@@ -13678,6 +13988,8 @@
         "draconic": "$0.02",
         "eclipse_contacts": "$0.02",
         "month_highlights": "$0.03",
+        "sukuyo": "$0.02",
+        "sukuyo_compatibility": "$0.05",
         "date_search": "$0.03",
         "eclipses": "$0.01",
         "retrogrades": "$0.01",

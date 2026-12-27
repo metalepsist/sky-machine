@@ -53,16 +53,16 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "39 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "41 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
         "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
         "bazhai, flying_stars, purple_white, qimen, profections, solar_arc, firdaria, "
         "zodiacal_releasing, davison, draconic, eclipse_contacts, "
-        "month_highlights, "
+        "month_highlights, sukuyo, sukuyo_compatibility, "
         "date_search, eclipses, retrogrades. "
-        "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
-        "feng shui, Qimen Dunjia. "
+        "8 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
+        "feng shui, Qimen Dunjia, Japanese sukuyo. "
         "Free by default. Set ASTRO_API_KEY to monetize."
     ),
     version=VERSION,
@@ -427,6 +427,8 @@ TOOL_PRICING = {
     "draconic": "$0.02",
     "eclipse_contacts": "$0.02",
     "month_highlights": "$0.03",
+    "sukuyo": "$0.02",
+    "sukuyo_compatibility": "$0.05",
     "date_search": "$0.03",
     "eclipses": "$0.01",
     "retrogrades": "$0.01",
@@ -798,6 +800,24 @@ async def davison_chart(request: ChartRequest, response: Response):
     return _chart("davison", request, response)
 
 
+@app.post("/chart/sukuyo", dependencies=[Depends(get_api_key)])
+async def sukuyo_birth_lodge(request: NativeRequest, response: Response):
+    """Sukuyo birth lodge by the Japanese old calendar (1872-12-30 to 2101-01-28). Needs no birth time.
+
+    `tz` and `hour` only show whether the date in Japan was another at that moment.
+    """
+    return _chart("sukuyo", request, response)
+
+
+@app.post("/chart/sukuyo-compatibility", dependencies=[Depends(get_api_key)])
+async def sukuyo_compatibility_chart(request: ChartRequest, response: Response):
+    """Sukuyo comparison: the seat of each lodge for the other, the modern pair and distance. No score.
+
+    Needs `partner`, but no birth times.
+    """
+    return _chart("sukuyo_compatibility", request, response)
+
+
 @app.post("/chart/draconic", dependencies=[Depends(get_api_key)])
 async def draconic_chart(request: NativeRequest, response: Response):
     """Draconic positions and their contacts with the natal chart."""
@@ -939,6 +959,7 @@ async def get_reference(system: str, response: Response):
         "health",
         "qimen",
         "specialty-systems",
+        "sukuyo",
         "synastry-and-timing",
         "tibetan",
         "vedic",
@@ -971,6 +992,7 @@ INTENT_KEYWORDS = {
     "tibetan": ["tibetan", "byung-rtsis", "mewa", "parkha"],
     "ziwei_year": ["zi wei year", "ziwei year", "purple star year", "紫微流年", "자미두수 유년"],
     "ziwei": ["zi wei", "ziwei", "purple star", "紫微", "자미두수"],
+    "sukuyo": ["sukuyo", "shukuyo", "宿曜", "숙요"],
     "bazhai": ["eight mansions", "bazhai", "ba zhai", "kua number", "gua number", "八宅", "팔택", "본명궁"],
     "natal": ["natal", "birth chart", "my chart", "born", "birthday", "who am i"],
     "transit": [
@@ -1057,6 +1079,7 @@ def _suggest_mode(text: str, profile: dict) -> dict:
         and "hour" not in mode
         and "tibetan" not in mode
         and "ziwei" not in mode
+        and "sukuyo" not in mode
         and "bazhai" not in mode
     ):
         actions.append({"mode": "transit_natal_aspects", "params": profile})

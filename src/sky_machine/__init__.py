@@ -1,4 +1,5 @@
-"""sky_machine — deterministic Western, Vedic, BaZi, Tibetan, Zi Wei, feng shui and Qimen calculations.
+"""sky_machine — deterministic Western, Vedic, BaZi, Tibetan, Zi Wei, sukuyo, feng shui and Qimen
+calculations.
 
 Pure standard library (Python 3.10+); no third-party ephemeris is used.
 
@@ -34,6 +35,8 @@ from .planets import dignity_western
 from .profile import MODES, calculate_full_profile, event_chart
 from .qimen.chart import qimen_chart
 from .sky.events import date_search, eclipse_list, retrograde_table
+from .sukuyo.chart import SukuyoBirth, sukuyo_chart
+from .sukuyo.relationships import sukuyo_compatibility
 from .tibetan.chart import TibetanBirth, tibetan_chart, tibetan_year
 from .tibetan.relationships import tibetan_compatibility
 from .tibetan.timing import tibetan_year_reading
@@ -84,6 +87,7 @@ __all__ = [
     "MODES",
     "Moment",
     "SIGNS",
+    "SukuyoBirth",
     "TibetanBirth",
     "ZiweiBirth",
     "ZiweiRules",
@@ -145,6 +149,8 @@ __all__ = [
     "solar_arc",
     "solar_return",
     "solar_to_lunar",
+    "sukuyo_chart",
+    "sukuyo_compatibility",
     "synastry",
     "tai_sui",
     "ten_god",

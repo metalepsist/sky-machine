@@ -7,6 +7,8 @@
   "flying_stars_without_facing": "InputError: facing is required: the direction the building faces, in compass degrees (0-360) or as one of the 24 mountains (for example \u5348)",
   "qimen_unknown_time": "InputError: Qimen Dunjia needs the time of day: pass hour (and time_known true)",
   "davison_corrected_unknown_time": "InputError: The corrected Davison chart needs both birth times and birthplaces: they set it. Missing: the birth time of the first person",
+  "sukuyo_before_the_table": "InputError: sukuyo is not calculated before 1872-12-30: until then Japan had an official lunar calendar, which has to be looked up and cannot be derived from the sky; got 1850-01-01",
+  "sukuyo_missing_partner": "InputError: sukuyo_compatibility needs the other person's birth data in partner",
   "davison_missing_partner": "InputError: davison needs the other person's birth data in partner",
   "zodiacal_releasing_unknown_time": "InputError: Zodiacal releasing cannot be calculated without the birth time: all periods are counted from the Lots of Fortune and Spirit, which pass through all signs in a day. Pass hour and minute (and time_known true); noon is not used in its place",
   "firdaria_unknown_time": "InputError: Firdaria cannot be calculated without the birth time: the order of the periods depends on whether the Sun was above the horizon. If the person knows that, pass \"birth_sect\": \"day\" (between sunrise and sunset) or \"night\"; the exact time is not needed. Noon is not used in its place",

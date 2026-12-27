@@ -1,6 +1,6 @@
 # sky-machine
 
-sky-machine calculates Western (tropical), Vedic (Jyotisha, Lahiri sidereal) and BaZi charts, Tibetan elemental astrology ('byung-rtsis), Zi Wei Dou Shu (紫微斗數, Purple Star), feng shui (Eight Mansions, flying stars) and Qimen Dunjia (奇門遁甲).
+sky-machine calculates Western (tropical), Vedic (Jyotisha, Lahiri sidereal) and BaZi charts, Tibetan elemental astrology ('byung-rtsis), Zi Wei Dou Shu (紫微斗數, Purple Star), feng shui (Eight Mansions, flying stars), Qimen Dunjia (奇門遁甲) and Japanese sukuyo (宿曜).
 It works out planetary positions from astronomical formulas. The engine uses **only the Python standard library**, so there is nothing to install beyond Python 3.10 or later.
 The MCP and REST servers are optional.
 
@@ -10,7 +10,7 @@ The MCP and REST servers are optional.
 src/sky_machine/             engine package (standard library only)
 ├── __init__.py              public API (calculate_full_profile, western_chart, bazi_chart …)
 ├── cli.py, __main__.py      command line (sky-machine / python -m sky_machine)
-├── profile.py               calculate_full_profile(), the entry point for all 39 modes
+├── profile.py               calculate_full_profile(), the entry point for all 41 modes
 ├── inputs.py                input cleanup (aliases such as lon→lng), local time → UTC
 ├── clock.py                 the current time, "today" (can be frozen in tests)
 ├── ephemeris.py             ephemeris: Julian day, planetary longitudes, precession (ayanamsha), ascendant and MC
@@ -56,6 +56,12 @@ src/sky_machine/             engine package (standard library only)
 │   ├── chart.py             palaces, bureau, stars, transformations, ten-year periods, rule choices
 │   ├── timing.py            yearly chart
 │   └── relationships.py     comparison of two people: Tai Sui overlay, star groups
+├── sukuyo/                  Sukuyo (sugyo)
+│   ├── data.py              tables for the 27 lodges, temperaments, seats, pairs and distances
+│   ├── lunar_table.py       months of the Japanese old calendar, 1872-12-30 to 2101-01-28
+│   ├── calendar.py          Gregorian → Japanese lunar dates, and where the calendar is open
+│   ├── chart.py             birth lodge, rules, warnings
+│   └── relationships.py     comparison of two people
 ├── fengshui/                Feng shui
 │   ├── data.py              tables for the nine stars, eight palaces, 24 mountains and Eight Mansions stars
 │   ├── common.py            year from Li Chun, star flight, compass readings
@@ -73,7 +79,7 @@ src/sky_machine/             engine package (standard library only)
 │   └── events.py            the modes date_search, eclipses and retrogrades
 ├── references/              interpretation rules (.md, shipped with the package)
 └── server/                  optional install
-    ├── mcp_server.py        MCP server (38 tools, [mcp])
+    ├── mcp_server.py        MCP server (40 tools, [mcp])
     ├── rest.py              REST server (FastAPI, [api])
     └── common.py            references, profiles and geocoding shared by both servers
 sky-machine/                 Claude skill bundle (SKILL.md, consultation rules)
@@ -136,7 +142,7 @@ The output is JSON. These are the input fields:
 | `time_known` | Set to `false` if the birth time is unknown. The Western and Vedic charts then count houses from the Sun, and `summary.big_three.ascendant` is `null` |
 | `lat`, `lng` | Latitude and longitude (north and east are positive) |
 | `tz` or `utc_offset` | IANA time zone (`Asia/Seoul`) or offset in hours. Estimated from longitude if both are missing |
-| `systems` | Any of `["western","vedic","bazi","tibetan","ziwei"]` (default: the first three) |
+| `systems` | Any of `["western","vedic","bazi","tibetan","ziwei","sukuyo"]` (default: the first three) |
 | `gender` | Used for the direction of BaZi luck pillars and of the ten-year periods in Zi Wei Dou Shu, and to label results in the Tibetan modes. Never required |
 | `bazi_late_zi` | BaZi day pillar for a birth at 23:00–23:59: `same_day` (default) or `next_day`. The hour pillar follows the next day's stem either way |
 | `tibetan_year_basis` | When the Tibetan year changes: `month_11` (default) or `losar` |
@@ -165,6 +171,8 @@ The output is JSON. These are the input fields:
 | `ziwei` | | Zi Wei Dou Shu birth chart: 12 palaces, bureau, 14 major and 14 auxiliary stars, four transformations, ten-year periods. Needs the birth time |
 | `ziwei_year` | `target_year` (lunar year, default: the current one), `gender` | Yearly chart: palaces from the year's branch, yearly transformations and stars, the ten-year period it falls in. Needs the birth time |
 | `ziwei_compatibility` | `partner` | Each partner's birth year in the other's chart, star groups side by side. Needs at least one birth time. No score |
+| `sukuyo` | | Sukuyo birth lodge, one of 27, from the date of birth in the Japanese old calendar. Needs no birth time |
+| `sukuyo_compatibility` | `partner` | The seat of each lodge for the other, as in the *Xiuyao jing*, and the modern pair and distance. No score |
 | `bazhai` | `gender`, `facing` | Eight Mansions: life trigram and the eight directions; with `facing`, the house trigram too |
 | `flying_stars` | `facing`, `target_year` | Flying star chart of a building. The date is its completion or move-in date |
 | `purple_white` | | Yearly and monthly purple-white stars by direction for the given date |
@@ -223,6 +231,20 @@ sky-machine --json '{"year":1990,"month":5,"day":7,"hour":14,"tz":"Asia/Seoul","
 - `ziwei_year` puts the yearly life palace on the branch of the year and takes the transformations from the year's stem. `marks` shows birth, ten-year and yearly transformations together in each palace.
 - The comparison method is weakly sourced (practitioners' articles and blogs), and the output says so.
 - Not included: brightness of stars, the remaining auxiliary stars, monthly charts and small limits, flying-star and Qin Tian matching.
+
+### Sukuyo
+
+```sh
+sky-machine --json '{"year":2012,"month":5,"day":1,"tz":"Asia/Seoul","time_known":false,"mode":"sukuyo"}'
+sky-machine --json '{"year":1990,"month":5,"day":7,"tz":"Asia/Seoul","time_known":false,"mode":"sukuyo_compatibility","partner":{"year":1988,"month":6,"day":21,"tz":"Asia/Seoul","time_known":false}}'
+```
+
+- The lodge comes from the table handed down in Japan: 27 lodges without 牛, a fixed lodge for day 1 of each lunar month, one lodge a day. It is not the Moon's place in the sky; that is the nakshatra of the Vedic chart.
+- The date is converted with the **Japanese** old calendar, 1872-12-30 to 2101-01-28; other dates are an error. The months follow the Tenpo rules with the true Sun and Moon in Japan Standard Time, before 1888 in Tokyo mean time. Leap months use the table of the month before.
+- The local date of birth is used as given. This is our convention, because no rule for births outside Japan was found. The birth time is not needed; with it, `warnings` can say for certain whether the date in Japan was another.
+- `warnings` names what is open for this birth and the `other_lodge` that would follow: `leap_month`, `birthplace`, `midnight`, `leap_month_2033`, `tokyo_time` (one month of 1884) and `future_new_moon` (four months after 2044).
+- In a comparison, `classic` is the rule of the *Xiuyao jing*, seen from both sides, and `modern` the six pairs and three distances, which were not found in it. `if_a_lodge_is_the_other_one` lists the pairs that follow if a warning applies.
+- Not included: choosing dates, ryohan periods, the 28 lodges and scores.
 
 ### Feng shui
 
@@ -365,11 +387,12 @@ ASTRO_MCP_TRANSPORT=http ASTRO_MCP_PORT=8765 .venv/bin/sky-machine-mcp    # Stre
 ASTRO_MCP_TRANSPORT=sse .venv/bin/sky-machine-mcp                         # SSE
 ```
 
-The server has 38 tools: `get_astrology_chart`, `get_transit_aspects`, `get_solar_return`, `get_lunar_return`,
+The server has 40 tools: `get_astrology_chart`, `get_transit_aspects`, `get_solar_return`, `get_lunar_return`,
 `get_planetary_return`, `get_progressions`, `get_compatibility`, `get_composite_chart`, `get_navamsa`,
 `get_varga`, `get_panchang`, `get_moon_phase`, `get_planetary_hours`,
 `get_tibetan_chart`, `get_tibetan_year`, `get_tibetan_compatibility`,
 `get_ziwei_chart`, `get_ziwei_year`, `get_ziwei_compatibility`,
+`get_sukuyo_chart`, `get_sukuyo_compatibility`,
 `get_eight_mansions`, `get_flying_star_chart`, `get_purple_white_stars`, `get_qimen_chart`,
 `search_dates`, `get_eclipses`, `get_retrogrades`,
 `get_profections`, `get_solar_arc`, `get_firdaria`, `get_zodiacal_releasing`, `get_davison_chart`, `get_draconic_chart`, `get_eclipse_contacts`, `get_month_highlights`,
@@ -412,7 +435,7 @@ This starts the server over stdio, sends `initialize` → `tools/list` → `tool
 
 ```
 <<< {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", ... "serverInfo": {"name": "Sky Machine", ...}}}
---- 38 tools: get_astrology_chart, get_astrology_reference, save_profile, ...
+--- 40 tools: get_astrology_chart, get_astrology_reference, save_profile, ...
 --- big three: {"sun": "Capricorn", "moon": "Scorpio", "ascendant": "Aries"}
 --- BaZi pillars (year month day hour): 己卯 丙子 戊午 戊午; day master 戊
 --- vedic janma nakshatra: Swati
@@ -437,9 +460,9 @@ make lint       # ruff format/check + mypy
 ```
 
 - The golden tests (`tests/golden/`) compare the engine's current output byte for byte with results saved in `tests/golden/fixtures/`. They cover:
-  - 212 engine inputs across all 39 modes: Seoul on 2000-01-01 (time unknown), known birth times, the southern hemisphere (Sydney, Buenos Aires, Auckland), leap days (2000-02-29, 2024-02-29), BaZi solar term boundaries (around Ipchun in 2024 and 1984, and Gyeongchip in 2021), the hour of the Rat (23:00–23:59), high latitude (Tromsø), a UTC offset or longitude estimate in place of a time zone, invalid time zone names, input aliases, and every varga and planetary return
-  - 15 errors (such as a missing required field) and direct function calls (including the ephemeris at 1,000 points from 1900 to 2100 and aspect patterns in over 600 charts)
-  - 56 MCP tool outputs plus the tool list, and 51 REST responses
+  - 219 engine inputs across all 41 modes: Seoul on 2000-01-01 (time unknown), known birth times, the southern hemisphere (Sydney, Buenos Aires, Auckland), leap days (2000-02-29, 2024-02-29), BaZi solar term boundaries (around Ipchun in 2024 and 1984, and Gyeongchip in 2021), the hour of the Rat (23:00–23:59), high latitude (Tromsø), a UTC offset or longitude estimate in place of a time zone, invalid time zone names, input aliases, and every varga and planetary return
+  - 17 errors (such as a missing required field) and direct function calls (including the ephemeris at 1,000 points from 1900 to 2100 and aspect patterns in over 600 charts)
+  - 58 MCP tool outputs plus the tool list, and 53 REST responses
 - The comparison covers every field, with none removed or ignored. The engine uses "today" to determine the current dasha, luck pillar, Sade Sati and age, so the tests freeze it at `2026-11-25 09:30 UTC`.
   Only the raw floats from the ephemeris functions are rounded, to 10 decimal places, to allow for differences between operating systems' math libraries. The engine's own output is already rounded to 2–5 places.
 - Run `python -m tests.golden.generate` to regenerate the fixtures only when you change a calculation **on purpose**.

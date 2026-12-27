@@ -94,5 +94,7 @@ def test_every_mode_is_covered() -> None:
         "draconic",
         "eclipse_contacts",
         "month_highlights",
-    }  # the 39 modes of SKILL.md
+        "sukuyo",
+        "sukuyo_compatibility",
+    }  # the 41 modes of SKILL.md
     assert documented <= modes

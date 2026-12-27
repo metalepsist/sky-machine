@@ -13,7 +13,7 @@ from .lunar_table import MONTH_LABELS, MONTH_LENGTHS, START, START_YEAR
 
 @dataclass(frozen=True)
 class LunarDate:
-    """A day of the Korean lunar calendar. A leap month has the number of the month before it."""
+    """A day of a lunar calendar. A leap month has the number of the month before it."""
 
     year: int
     month: int
@@ -33,10 +33,11 @@ class LunarMonth:
     length: int
 
 
-def _build() -> tuple[LunarMonth, ...]:
+def read_table(start: str, year: int, labels: str, lengths: str) -> tuple[LunarMonth, ...]:
+    """The months of a table written like :mod:`.lunar_table`, the first in lunar ``year``."""
     months: list[LunarMonth] = []
-    year, ordinal = START_YEAR, date.fromisoformat(START).toordinal()
-    for label, long_month in zip(MONTH_LABELS, MONTH_LENGTHS, strict=False):
+    ordinal = date.fromisoformat(start).toordinal()
+    for label, long_month in zip(labels, lengths, strict=False):
         if label == "a" and months:
             year += 1
         length = 29 + int(long_month)
@@ -46,7 +47,7 @@ def _build() -> tuple[LunarMonth, ...]:
     return tuple(months)
 
 
-MONTHS = _build()
+MONTHS = read_table(START, START_YEAR, MONTH_LABELS, MONTH_LENGTHS)
 _STARTS = [m.start for m in MONTHS]
 _BY_NAME = {(m.year, m.month, m.leap): m for m in MONTHS}
 FIRST_DAY = MONTHS[0].start

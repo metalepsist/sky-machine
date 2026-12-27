@@ -18,6 +18,10 @@ from .fengshui.purple_white import purple_white
 from .inputs import BirthData, gender_of, local_datetime, normalize_birth, parse_datetime, to_utc
 from .qimen.chart import qimen_chart
 from .sky import events as sky
+from .sukuyo.chart import FIELDS as SUKUYO_FIELDS
+from .sukuyo.chart import sukuyo_chart
+from .sukuyo.relationships import FIELDS as SUKUYO_PAIR_FIELDS
+from .sukuyo.relationships import sukuyo_compatibility
 from .tibetan.chart import TibetanBirth, tibetan_chart
 from .tibetan.relationships import tibetan_compatibility
 from .tibetan.timing import tibetan_year_reading
@@ -69,7 +73,8 @@ from .ziwei.relationships import ziwei_compatibility
 from .ziwei.timing import ziwei_year
 from .zodiac import sign_of
 
-#: Systems charted when ``systems`` is absent. ``"tibetan"`` and ``"ziwei"`` are available on request.
+#: Systems charted when ``systems`` is absent. ``"tibetan"``, ``"ziwei"`` and
+#: ``"sukuyo"`` are available on request.
 DEFAULT_SYSTEMS = ["western", "vedic", "bazi"]
 _INPUT_ECHO = (
     "name",
@@ -137,6 +142,7 @@ def _systems_charts(
         ),
         ("tibetan", lambda: tibetan_chart(TibetanBirth.from_data(data), _tibetan_basis(data))),
         ("ziwei", lambda: ziwei_chart(ZiweiBirth.from_data(data), ZiweiRules.from_data(data))),
+        ("sukuyo", lambda: sukuyo_chart(data)),
     ]
     for system, build in builders:
         if system in systems:
@@ -432,6 +438,8 @@ NATIVE_MODES: dict[str, Callable[[BirthData], dict[str, Any]]] = {
     "draconic": draconic,
     "eclipse_contacts": eclipse_contacts,
     "month_highlights": month_highlights,
+    "sukuyo": sukuyo_chart,
+    "sukuyo_compatibility": sukuyo_compatibility,
 }
 
 
@@ -495,6 +503,8 @@ MODE_FIELDS: dict[str, tuple[str, ...]] = {
     "draconic": DRACONIC_FIELDS,
     "eclipse_contacts": ECLIPSE_CONTACT_FIELDS,
     "month_highlights": MONTH_FIELDS,
+    "sukuyo": SUKUYO_FIELDS,
+    "sukuyo_compatibility": SUKUYO_PAIR_FIELDS,
 }
 _ANY_MODE_FIELDS = ("mode", "systems", "name")
 #: The birth itself, with the aliases that ``normalize_birth`` reads.
@@ -521,7 +531,9 @@ def _unread_fields(mode: str, data: BirthData) -> dict[str, Any]:
     return {
         "ignored_fields": ignored,
         "input_warning": f"mode {mode!r} does not read these fields, so they changed nothing: {named}. "
-        f"Its own fields are {', '.join(fields)}",
+        + (
+            f"Its own fields are {', '.join(fields)}" if fields else "It has no fields besides the birth data"
+        ),
     }
 
 

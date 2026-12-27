@@ -652,6 +652,16 @@ def _build_cases() -> dict[str, dict[str, Any]]:
         reading_tz="Asia/Seoul",
     )
 
+    cases["sukuyo__seoul_2000_unknown"] = _with("seoul_2000_unknown", mode="sukuyo")
+    cases["sukuyo__nyc_other_date_in_japan"] = _with("nyc_1990_male", mode="sukuyo", house=7)
+    cases["sukuyo__leap_month"] = {"year": 2012, "month": 5, "day": 1, "tz": "Asia/Tokyo", "mode": "sukuyo"}
+    cases["sukuyo__leap_month_2033"] = {"year": 2033, "month": 12, "day": 25, "mode": "sukuyo"}
+    cases["natal__with_sukuyo"] = _with("seoul_2000_unknown", systems=["sukuyo"])
+    for a, b in [("nyc_1990_male", "busan_1991"), ("seoul_2000_unknown", "unknown_time_partner")]:
+        cases[f"sukuyo_compatibility__{a}__{b}"] = _with(
+            a, mode="sukuyo_compatibility", partner=dict(PARTNERS[b])
+        )
+
     # unknown mode falls through to natal
     cases["unknown_mode_falls_back_to_natal"] = _with("nyc_1990_male", mode="nonsense")
     return cases
@@ -674,6 +684,8 @@ ERROR_CASES: dict[str, dict[str, Any]] = {
         partner=dict(PARTNERS["busan_1991"]),
         davison_method="corrected",
     ),
+    "sukuyo_before_the_table": _with("seoul_2000_unknown", mode="sukuyo", year=1850),
+    "sukuyo_missing_partner": _with("seoul_2000_unknown", mode="sukuyo_compatibility"),
     "davison_missing_partner": _with("nyc_1990_male", mode="davison"),
     "zodiacal_releasing_unknown_time": _with("seoul_2000_unknown", mode="zodiacal_releasing"),
     "firdaria_unknown_time": _with("seoul_2000_unknown", mode="firdaria"),
@@ -730,6 +742,11 @@ MCP_CASES: dict[str, tuple[str, dict[str, Any]]] = {
     "panchang": ("get_panchang", dict(_SEOUL)),
     "moon_phase_dated": ("get_moon_phase", {"year": 2026, "month": 11, "day": 25}),
     "composite": ("get_composite_chart", dict(_NYC, **_PARTNER)),
+    "sukuyo_chart": ("get_sukuyo_chart", {"year": 1990, "month": 5, "day": 7, "tz": "Asia/Seoul"}),
+    "sukuyo_compatibility": (
+        "get_sukuyo_compatibility",
+        dict(year=1990, month=5, day=7, partner_year=1988, partner_month=6, partner_day=21),
+    ),
     "draconic": ("get_draconic_chart", dict(_NYC, draconic_node="true")),
     "davison": ("get_davison_chart", dict(_NYC, **_PARTNER)),
     "progressions": ("get_progressions", dict(_NYC, target_age=40)),
@@ -900,6 +917,12 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
         "POST",
         "/chart/solar-arc",
         dict(_REST_BODY, start_date="2027-01-01", end_date="2027-12-31"),
+    ),
+    "chart_sukuyo": ("POST", "/chart/sukuyo", {"year": 1990, "month": 5, "day": 7}),
+    "chart_sukuyo_compatibility": (
+        "POST",
+        "/chart/sukuyo-compatibility",
+        {**_REST_BODY, "partner": {"year": 1988, "month": 6, "day": 21, "tz": "Asia/Seoul"}},
     ),
     "chart_draconic": ("POST", "/chart/draconic", dict(_REST_BODY)),
     "chart_eclipse_contacts": (

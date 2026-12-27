@@ -1,0 +1,192 @@
+# Sukuyo (宿曜, 숙요) — interpretation guide
+
+Sukuyo gives every day one of 27 lodges (宿) and reads a person from the lodge of the day of birth, the
+**birth lodge** (本命宿, 본명숙). Two people are compared by how many lodges lie between theirs. It came from
+Indian nakshatra astrology through the *Xiuyao jing* (宿曜經, 숙요경, translated in China in the 8th century), which
+Kukai brought to Japan in 806. What people know today as sukuyo compatibility is a **modern Japanese form** of it.
+
+Engine modes: `sukuyo` (birth lodge), `sukuyo_compatibility` (two people). `"sukuyo"` can also be listed in
+`systems` for a natal chart. Choosing dates and the ryohan periods (凌犯期間, 능범 기간) are not included: say so
+if asked, and do not work them out yourself.
+
+---
+
+## 1. Before you read
+
+- Only the **date of birth** is needed. Do not ask for the time. Everyone born on the same day has the same lodge.
+- Relay `warnings` first. Each one means that the lodge can be another, and `other_lodge` says which:
+
+| `rule` | What is open | What to say |
+| --- | --- | --- |
+| `leap_month` | A leap month is counted like the month before it. Other ways exist, such as counting it like the next | Give the lodge, name the other in one sentence |
+| `birthplace` | Born abroad, the date in Japan was another at that moment; or no time zone was given | Give the lodge of the local date and name the other. With no time zone, ask where they were born only if it may have been abroad |
+| `midnight` | Born within 10 minutes of midnight | Ask for the date on the birth record |
+| `leap_month_2033` | The old calendar's rules fail from 2033-08-25 to 2034-02-18 | Name both lodges |
+| `tokyo_time` | The month that began on 1884-04-26 (25 April by today's Japanese time) | Name both lodges |
+| `future_new_moon` | Four months after 2044 whose new moon is too close to midnight | Name both lodges |
+
+- **It is not the real Moon.** The lodge comes from a table in the calendar. On most days the Moon in the sky is
+  in another lodge. Never mix it with the nakshatra: for the real Moon use the Vedic chart (`vedic.md`), as a
+  separate reading. Nor is it the Chinese 28-lodge day count, which has the ox lodge 牛 and gives other names.
+- Another site shows another lodge? The usual reasons: it uses the Chinese calendar, the real Moon, 28 lodges, or
+  another rule for leap months. Compare two people only by the same method.
+
+## 2. What is old and what is modern
+
+Keep the two apart in every reading. The output does it with the keys `classic` and `modern`.
+
+| | In the *Xiuyao jing* | Modern Japanese sukuyo |
+| --- | --- | --- |
+| Birth lodge from the lunar date | yes | yes, the same table |
+| Character of each lodge | yes, one or two blunt lines | long, friendly descriptions that differ from book to book |
+| Nine seats counted from one's own lodge, three times round | yes | yes |
+| Looking from both sides | yes: "see which lodge they are for you, and which you are for them" | often shortened to one name for the pair |
+| Good or bad to befriend | 栄 安 成 友 親 good, the others not | softened, or turned into rankings |
+| Six named pairs (栄親, 安壊 …) | not found in the text | yes |
+| Near, middle, far distance | not found in the text | yes |
+| "A bond from a past life" for 業 and 胎 | not found in the text | yes |
+| A score or percentage | no | some sites; not here |
+
+"Not found" means: not in the Chinese text that was read for this guide.
+
+## 3. The 27 lodges
+
+The *Xiuyao jing* sorts them into seven temperaments (`classic_temperament`; the second scroll sorts 胃
+differently). The third column sums up its lines on people born under each lodge; the last is a **suggested
+wording for today**, not a quotation. The old lines are harsh: use them as background, never as a verdict.
+
+| Lodge | Temperament | Old text, summed up | Say it today as |
+| --- | --- | --- | --- |
+| 昴 묘 | firm and mild | loves learning, fine bearing, eloquent, close with money | cultivated, good with words, careful with what they own |
+| 畢 필 | steady | wealth, generous, few words, a mind that is not easily moved | calm and reliable, goes at their own pace |
+| 觜 자 | gentle | well spoken of, discreet, neat, courteous | tactful, thinks before speaking |
+| 参 삼 | fierce | stubborn, quick to anger, sharp-tongued, unafraid | direct and brave, does better with a pause before the reply |
+| 井 정 | light, or plain and even | money comes and goes, cares for affection and name, gets out of trouble | clear-headed, lands on their feet, watches the budget |
+| 鬼 귀 | quick | upright, learned, able to manage, many around them | curious and capable, open to people |
+| 柳 유 | fierce | gives freely, will not be pushed, deep in love, hard to read | passionate and loyal, needs to choose for themselves |
+| 星 성 | forceful | competitive, hard to rein in, well known, devout | driven, keeps going, learns to let others win too |
+| 張 장 | forceful | speech that pleases, well liked, little head for money | a natural host, leaves the accounts to someone careful |
+| 翼 익 | steady | generous, travels, speaks calmly, loves music | even-tempered, broad outlook, high standards |
+| 軫 진 | quick | possessions, travels, seldom ill, can be jealous | lively and mobile, says early when something hurts |
+| 角 각 | gentle | good at business, skilful hands, pleases people | handy and likeable |
+| 亢 항 | light, or plain and even | leads, argues well, tidy, strong-minded | principled, speaks up for the group |
+| 氐 저 | firm and mild | understanding, good, clever, provides for a family | practical and warm, strong staying power |
+| 房 방 | gentle | dignity, family, money, brings honour to the home | well supported, shares good luck |
+| 心 심 | fierce | loved in a group, trusted by those above, sides with the good | reads people well, needs a place to be honest |
+| 尾 미 | fierce | stores provisions, close with money, argues | persistent, a specialist, lets small disputes go |
+| 箕 기 | forceful | travels far, hardy, strong appetites | bold and tough, takes care of rest |
+| 斗 두 | steady | many skills, good company, reaches wealth | ambitious in a quiet way, chooses good friends |
+| 女 여 | light, or plain and even | strong mind, keeps the rules, diligent, honours the family | conscientious, builds slowly |
+| 虚 허 | light, or plain and even | stores, long-lived, content to the end | thoughtful, needs little show |
+| 危 위 | light, or plain and even | bold, hardy, friendships that do not last, quick temper | sociable and free, has to tend friendships on purpose |
+| 室 실 | forceful | hot-tempered, takes what they want, no fear of the dark | full of energy, checks that others are coming along |
+| 壁 벽 | steady | careful, thrifty, trusted, gives to good causes | a quiet support that people rely on |
+| 奎 규 | gentle | inherits and earns, spends and earns again, generous, wanders | open-handed, follows good people, finishes one thing first |
+| 婁 누 | quick | many skills, knows remedies, sociable, conscientious at work | organised and helpful |
+| 胃 위 | quick | bold, strong appetites, many followers and many opponents | independent and forceful, picks battles |
+
+Two different lodges are both 위 in Korean, 危 and 胃: always write the character. Modern books do not agree
+with each other on the traits, so tie what you say to the table, not to a memory of some book.
+
+## 4. The nine seats (classic)
+
+Count from one's own lodge as 1. The 27 lodges fall into three rounds of nine, 命, 業 and 胎 at their heads.
+
+| Count | Seat | Korean | Sense | To befriend, says the text |
+| --- | --- | --- | --- | --- |
+| 1 | 命 | 명 | one's own lodge | not good |
+| 10 | 業 | 업 | deed | not good |
+| 19 | 胎 | 태 | womb | not good |
+| 2, 11, 20 | 栄 | 영 | flourishing | **good** |
+| 3, 12, 21 | 衰 | 쇠 | decline | not good |
+| 4, 13, 22 | 安 | 안 | ease | **good** |
+| 5, 14, 23 | 危 | 위 | risk | not good |
+| 6, 15, 24 | 成 | 성 | completion | **good** |
+| 7, 16, 25 | 壊 | 괴 | breaking | not good |
+| 8, 17, 26 | 友 | 우 | friend | **good** |
+| 9, 18, 27 | 親 | 친 | close one | **good** |
+
+- `personB_is_for_personA` is B's seat counted from A; `personA_is_for_personB` the other way. **Say both**,
+  with names: "Minji is 안 for Jun, and Jun is 괴 for Minji." Do not write "the 안 side": sites use that phrase
+  for opposite people.
+- By the old rule only 栄親 is good from both sides. 安壊, 友衰 and 危成 are good from one side and not from the
+  other: so even 安壊 holds a good seat, 安.
+- The text tells the reader whom to befriend. It says nothing about how a relationship will end.
+
+## 5. The six relations and the distance (modern)
+
+| Pair | Korean | Seats | Modern reading | Careful |
+| --- | --- | --- | --- | --- |
+| 命 | 명 | the same lodge | alike, quick to understand each other | the same weak spots |
+| 業胎 | 업태 | 業 and 胎 | feels deep or familiar | "from a past life" is an image, not a fact |
+| 栄親 | 영친 | 栄 and 親 | support each other and grow | still needs talking |
+| 友衰 | 우쇠 | 友 and 衰 | easy and tender | one may give more: share the load |
+| 安壊 | 안괴 | 安 and 壊 | strong pull that can also unsettle | agree on pace, space and a way to say no |
+| 危成 | 위성 | 危 and 成 | different, stimulating, some friction | good for a shared task with clear roles |
+
+Distance is counted on the circle of 27, by the shorter way; it is not how far apart two people live:
+near 1-4 steps (근거리), middle 5-8 (중거리), far 10-13 (원거리). 命 (0) and 業胎 (9) have none. Near is said to
+be felt early and strongly, far slowly and with more room. Sites differ on what each distance does, so say little.
+
+## 6. How to say it
+
+- Plain words first, the term in brackets. One sentence on what sukuyo is; no wall of characters.
+- **No verdicts.** Not "안괴 always breaks up", not "you must marry", not "this will hurt you". A pair name is a
+  topic to talk about. Leaving or staying depends on how two people treat each other. If someone describes fear,
+  control or violence, drop the astrology and point to real help.
+- **Past lives** are a modern story around 業胎, never a fact, and never a reason to stay.
+- Mark the source each time: "the old text says …", "modern sukuyo reads this as …".
+- **No score**, percentage or ranking, and no claim that sukuyo is unusually accurate. No study that tested
+  sukuyo compatibility was found (searched in December 2026). Say so once in a compatibility reading, and
+  whenever someone asks how reliable it is.
+- **Popular stories.** That the Tokugawa shogunate banned or sealed sukuyo because it was too accurate, or that
+  Ieyasu, Nobunaga or Shingen used it in war or politics, is told on fortune-telling sites without a historical
+  source. The *Xiuyao jing* was printed in Japan in 1681, under the shogunate. If asked, say
+  that no evidence was found; never bring it up as a fact.
+
+### Reading recipe
+
+One person: warnings → lodge and lunar date → temperament and two or three traits, in today's wording → one thing to try.
+Two people: warnings → both lodges → the two seats and what the old text says of each → the modern pair and
+distance → what usually goes well, what to agree on → what this cannot tell, with the sentence on evidence.
+If `if_a_lodge_is_the_other_one` is not empty, say which pair they would be then.
+
+## 7. How the engine calculates
+
+1. The Gregorian date **where the person was born** is turned into a date of the Japanese old calendar.
+2. Day 1 of each month has a fixed lodge, months 1-12: 室 奎 胃 畢 参 鬼 張 角 氐 心 斗 虚. Each day moves on by one,
+   and the next month starts again from its own lodge. Example of the old text: day 5 of month 2 is 畢.
+3. A leap month uses the table of the month before it, as the Japanese sites checked all do.
+
+**Calendar.** Japan gave up its lunar calendar on 1873-01-01, and no office publishes it now. The table covers
+1872-12-30 to 2101-01-28 and follows the last official rules (Tenpo) with the true Sun and Moon:
+- In Japan Standard Time. In 1873-1887, before that existed, almanacs used Tokyo mean time, 19 minutes ahead; only
+  the month from 1884-04-26 comes out differently.
+- Before 1872-12-30 the engine refuses. The official calendar of those years was calculated with other constants
+  and must be looked up, for example in the calendar database of the National Astronomical Observatory (NAOJ).
+- In 2033-34 the rules contradict each other. The engine takes leap month 11, the recommendation of the Japanese
+  calendar association; NAOJ lists two other solutions.
+- From 1939-12-11 to 2050-12-13 the months are the same as in the Korean calendar of the Zi Wei module. By Chinese
+  time, 97 of the 2,474 months of 1900-2099 begin or are numbered differently. Example: 2012-05-01 is day 11 of
+  leap month 3 in Japan and Korea (翼), and of month 4 in China (角).
+
+**Births abroad.** Sites ask for the date of birth and nothing else. One says that the place plays no part, another
+to go by the date in Japan. No rule was found in the old text or from a school, so the local date is a
+**convention of this engine**; `warnings` give the other lodge.
+
+**The day** runs from midnight to midnight.
+
+## Limits
+
+- The *Xiuyao jing* was read in the Chinese text on Wikisource. Its month table has 28 lodges and does not fit
+  its own example; the 27-lodge table handed down in Japan does, and NAOJ prints it. Japanese manuscripts were not seen.
+- One symbol for a whole day cannot tell apart people born on the same day, and knows nothing of their lives.
+
+## Sources
+
+- *Xiuyao jing* (文殊師利菩薩及諸仙所説吉凶時日善惡宿曜經), Chinese Wikisource: lodges, temperaments, nine seats
+- M. Yano, comparison of the Taisho and the Japanese text of the *Xiuyao jing*, 2016 (icabs.repo.nii.ac.jp, record 367)
+- NAOJ, Koyomi Wiki (eco.mtk.nao.ac.jp/koyomi/wiki): 二十八宿 (month table), 太陰太陽暦, 旧暦2033年問題, 日本の本初子午線,
+  明治6年暦; new moons and solar terms from its calendar pages
+- Okubo Uranai Kenkyushitsu (senjutsu.jp), ba-zi.ai and lmp.jp: birth lodge tools and their rules
+- stellica.jp: 27×27 table, distances, leap months, the two uses of "the 安 side"

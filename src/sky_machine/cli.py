@@ -29,7 +29,7 @@ DEMO_INPUT: dict[str, Any] = {
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="sky-machine",
-        description="Deterministic charts (Western, Vedic, BaZi, Tibetan, Zi Wei, feng shui, Qimen), as JSON",
+        description="Charts as JSON: Western, Vedic, BaZi, Tibetan, Zi Wei, sukuyo, feng shui, Qimen",
         epilog=f"modes: {', '.join(MODES)}",
     )
     src = ap.add_mutually_exclusive_group()

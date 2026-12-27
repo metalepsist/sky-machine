@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown: what depends on it is left out or refused",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": null
+    }
+  },
+  "mode": "sukuyo",
+  "sukuyo": {
+    "system": "Sukuyo (\u5bbf\u66dc), 27 lodges by the Japanese old calendar",
+    "rules": {
+      "lodges": "27, without the ox lodge \u725b",
+      "birth_lodge": "each lunar month begins with a fixed lodge, and each day moves on by one lodge",
+      "lunar_calendar": "Japanese old calendar: Tenpo rules with the true Sun and Moon in Japan Standard Time (Tokyo mean time before 1888), 1872-12-30 to 2101-01-28",
+      "leap_month": "same table as the month before it",
+      "leap_month_2033": "leap month 11, as the Japanese calendar association recommends",
+      "date": "the calendar date where the person was born, from midnight to midnight. A convention of this engine: no rule for births outside Japan was found",
+      "birth_time": "not needed and not used for the lodge",
+      "not_the_moon": "the lodge is a calendar symbol, not the place of the Moon in the sky. For the real Moon use the nakshatra of the Vedic chart, and do not mix the two"
+    },
+    "date_used": "2000-01-01",
+    "lunar_date": {
+      "year": 1999,
+      "month": 11,
+      "day": 25,
+      "leap_month": false
+    },
+    "birth_lodge": {
+      "han": "\u5fc3",
+      "ko": "\uc2ec\uc219",
+      "ja": "Shin-shuku"
+    },
+    "classic_temperament": {
+      "han": "\u6bd2\u5bb3",
+      "ko": "\ub3c5\ud574",
+      "meaning": "fierce and unyielding",
+      "source": "Xiuyao jing (\u5bbf\u66dc\u7d93), first scroll: one of seven groups of lodges"
+    },
+    "warnings": []
+  }
+}

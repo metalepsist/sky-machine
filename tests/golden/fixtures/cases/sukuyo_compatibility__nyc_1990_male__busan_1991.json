@@ -1,0 +1,155 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "sukuyo_compatibility",
+  "sukuyo_compatibility": {
+    "system": "Sukuyo (\u5bbf\u66dc), 27 lodges by the Japanese old calendar",
+    "rules": {
+      "lodges": "27, without the ox lodge \u725b",
+      "birth_lodge": "each lunar month begins with a fixed lodge, and each day moves on by one lodge",
+      "lunar_calendar": "Japanese old calendar: Tenpo rules with the true Sun and Moon in Japan Standard Time (Tokyo mean time before 1888), 1872-12-30 to 2101-01-28",
+      "leap_month": "same table as the month before it",
+      "leap_month_2033": "leap month 11, as the Japanese calendar association recommends",
+      "date": "the calendar date where the person was born, from midnight to midnight. A convention of this engine: no rule for births outside Japan was found",
+      "birth_time": "not needed and not used for the lodge",
+      "not_the_moon": "the lodge is a calendar symbol, not the place of the Moon in the sky. For the real Moon use the nakshatra of the Vedic chart, and do not mix the two",
+      "score": "none: neither the old text nor this engine gives one"
+    },
+    "people": {
+      "personA": {
+        "date_used": "1990-06-15",
+        "lunar_date": {
+          "year": 1990,
+          "month": 5,
+          "day": 23,
+          "leap_month": false
+        },
+        "birth_lodge": {
+          "han": "\u5a41",
+          "ko": "\ub204\uc219",
+          "ja": "Ro-shuku"
+        },
+        "warnings": [
+          {
+            "rule": "birthplace",
+            "message": "the local date 1990-06-15 is used; it was already 1990-06-16 in Japan. Going by the date in Japan, the lodge is another. No source settles which date to take",
+            "other_lodge": {
+              "han": "\u80c3",
+              "ko": "\uc704\uc219",
+              "ja": "I-shuku"
+            }
+          }
+        ]
+      },
+      "personB": {
+        "date_used": "1991-11-07",
+        "lunar_date": {
+          "year": 1991,
+          "month": 10,
+          "day": 2,
+          "leap_month": false
+        },
+        "birth_lodge": {
+          "han": "\u5c3e",
+          "ko": "\ubbf8\uc219",
+          "ja": "Bi-shuku"
+        },
+        "warnings": []
+      }
+    },
+    "classic": {
+      "personA_is_for_personB": {
+        "han": "\u696d",
+        "ko": "\uc5c5",
+        "ja": "go",
+        "meaning": "deed, the 10th lodge",
+        "count": 10,
+        "classic_verdict": "bad"
+      },
+      "personB_is_for_personA": {
+        "han": "\u80ce",
+        "ko": "\ud0dc",
+        "ja": "tai",
+        "meaning": "womb, the 19th lodge",
+        "count": 19,
+        "classic_verdict": "bad"
+      },
+      "source": "Xiuyao jing (\u5bbf\u66dc\u7d93, 8th century), first scroll, on the 'three nines' (\u4e09\u4e5d\u79d8\u5bbf): the nine seats, looking from both sides, and \u6804\u5b89\u6210\u53cb\u89aa as good to befriend, the rest not"
+    },
+    "modern": {
+      "relation": {
+        "han": "\u696d\u80ce",
+        "ko": "\uc5c5\ud0dc",
+        "ja": "gotai",
+        "meaning": "a bond felt as deep or familiar"
+      },
+      "distance": {
+        "steps": 9,
+        "band": null
+      },
+      "source": "modern Japanese sukuyo: the names of the six pairs and the near, middle and far distance were not found in the text of the Xiuyao jing"
+    },
+    "if_a_lodge_is_the_other_one": [
+      {
+        "personA_lodge": {
+          "han": "\u80c3",
+          "ko": "\uc704\uc219",
+          "ja": "I-shuku"
+        },
+        "personB_lodge": {
+          "han": "\u5c3e",
+          "ko": "\ubbf8\uc219",
+          "ja": "Bi-shuku"
+        },
+        "personA_is_for_personB": "\u6804",
+        "personB_is_for_personA": "\u89aa",
+        "relation": {
+          "han": "\u6804\u89aa",
+          "ko": "\uc601\uce5c",
+          "ja": "eishin",
+          "meaning": "mutual support and growth"
+        },
+        "distance": {
+          "steps": 10,
+          "band": {
+            "name": "far",
+            "ja": "\u9060\u8ddd\u96e2",
+            "ko": "\uc6d0\uac70\ub9ac"
+          }
+        }
+      }
+    ]
+  }
+}

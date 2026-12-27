@@ -45,6 +45,7 @@ _REFERENCE_FILES = {
     "bazi": "bazi",
     "tibetan": "tibetan",
     "ziwei": "ziwei",
+    "sukuyo": "sukuyo",
     "fengshui": "fengshui",
     "qimen": "qimen",
     "health": "health",
@@ -117,7 +118,7 @@ def get_astrology_chart(
     """
     Calculate an astrological chart (Western, Vedic, BaZi) based on birth data.
     Add "tibetan" to systems for Tibetan elemental astrology as well, and "ziwei" for
-    Zi Wei Dou Shu (needs the birth time and time_known=true).
+    Zi Wei Dou Shu (needs the birth time and time_known=true), or "sukuyo" for the sukuyo birth lodge.
     bazi_late_zi sets the BaZi day pillar of a birth from 23:00 on: "same_day" (default) or "next_day".
     All inputs feed directly into the deterministic ephemeris engine.
     """
@@ -148,8 +149,8 @@ def get_astrology_reference(system: str) -> str:
     """
     Retrieve authentic interpretation guidelines for a specific astrological system.
     Use this to ground your readings instead of hallucinating meanings.
-    Valid systems: 'western', 'western-timing', 'vedic', 'bazi', 'tibetan', 'ziwei', 'fengshui', 'qimen',
-    'health', 'synastry', 'consultation'.
+    Valid systems: 'western', 'western-timing', 'vedic', 'bazi', 'tibetan', 'ziwei', 'sukuyo',
+    'fengshui', 'qimen', 'health', 'synastry', 'consultation'.
     """
     name = _REFERENCE_FILES.get(system.lower())
     if not name:
@@ -1264,6 +1265,61 @@ def get_month_highlights(
     )
 
 
+@mcp.tool()
+def get_sukuyo_chart(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lng: float | None = None,
+    tz: str | None = None,
+) -> str:
+    """
+    Sukuyo (宿曜, 숙요) birth lodge: one of 27, from the date of birth in the Japanese old calendar
+    (1872-12-30 to 2101-01-28). Pass the Gregorian date where the person was born. The birth time is not
+    needed; hour and tz only show whether the date in Japan was another. It is a calendar symbol, not the
+    Moon's place in the sky: for that use the nakshatra. Relay the warnings: each can mean another lodge.
+    """
+    return _native("sukuyo", year, month, day, hour, minute, None, lng, tz)
+
+
+@mcp.tool()
+def get_sukuyo_compatibility(
+    year: int,
+    month: int,
+    day: int,
+    partner_year: int,
+    partner_month: int,
+    partner_day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lng: float | None = None,
+    tz: str | None = None,
+    partner_hour: int | None = None,
+    partner_minute: int = 0,
+    partner_lng: float | None = None,
+    partner_tz: str | None = None,
+) -> str:
+    """
+    Sukuyo comparison of two births: the seat each lodge has for the other, with the verdict of the old text
+    (classic), and the modern pair (mei, gotai, eishin, yusui, ankai, kisei) with its distance (modern).
+    Keep the two apart. No score. Never say that a pair must part, or that a past life is a fact.
+    if_a_lodge_is_the_other_one shows the pairs that follow if a warning applies. Birth times are not needed.
+    """
+    known = {"hour": partner_hour, "lng": partner_lng, "tz": partner_tz}
+    if partner_hour is not None:
+        known["minute"] = partner_minute
+    return _native(
+        "sukuyo_compatibility",
+        *(year, month, day, hour, minute, None, lng, tz),
+        partner={
+            **{"year": partner_year, "month": partner_month, "day": partner_day},
+            **{k: v for k, v in known.items() if v is not None},
+        },
+    )
+
+
 #: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
 #: misspelt date would then give the default period. The other tools keep that behaviour.
 _STRICT_TOOLS = (
@@ -1278,6 +1334,8 @@ _STRICT_TOOLS = (
     "get_draconic_chart",
     "get_eclipse_contacts",
     "get_month_highlights",
+    "get_sukuyo_chart",
+    "get_sukuyo_compatibility",
 )
 
 
