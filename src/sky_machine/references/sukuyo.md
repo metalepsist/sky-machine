@@ -89,6 +89,23 @@ wording for today**, not a quotation. The old lines are harsh: use them as backg
 Two different lodges are both 위 in Korean, 危 and 胃: always write the character. Modern books do not agree
 with each other on the traits, so tie what you say to the table, not to a memory of some book.
 
+### Source files for single lodges
+
+Two lodges have a file with the old text itself: 畢 `sukuyo-lodge-02-hitsu.md` and 柳 `sukuyo-lodge-07-ryu.md`.
+Read the file only for a lodge that is in the reading (both for a pair of 畢 and 柳), and go by it rather than by the
+table row. The other 25 have none yet: use the table, and if asked for their original text say that it is not here.
+If the file cannot be opened, use the table too. Each file keeps four layers apart:
+
+| Layer | Use it for |
+| --- | --- |
+| 1 Chinese text, with the characters that are not certain | when the user asks for the original, and to check a claim. Quote only what stands there, and name the uncertain characters |
+| 2 Korean translation, as harsh as the original | the same; when a line is quoted, say it is the old text and not a verdict |
+| 3 Nakshatra | only when the user asks about the nakshatra. **Never** a reason for anything about the person, never blended with the birth lodge |
+| 4 Reading for today | the reading itself: two or three points, in the user's language. It is this guide's own wording: do not call it the old text |
+
+Lines about what to do on a day of that lodge say nothing about a person born on it. `sukuyo-sources.md` has editions
+and terms of use: read it only when asked about them.
+
 ## 4. The nine seats (classic)
 
 Count from one's own lodge as 1. The 27 lodges fall into three rounds of nine, 命, 業 and 胎 at their heads.
@@ -148,6 +165,7 @@ be felt early and strongly, far slowly and with more room. Sites differ on what 
 ### Reading recipe
 
 One person: warnings → lodge and lunar date → temperament and two or three traits, in today's wording → one thing to try.
+For 畢 and 柳 take the traits from the lodge's file (section 3).
 Leave `moon_angle_reference` out, unless the user asks about it or speaks of another result (section 7).
 Two people: warnings → both lodges → the two seats and what the old text says of each → the modern pair and
 distance → what usually goes well, what to agree on → what this cannot tell, with the sentence on evidence.
@@ -215,12 +233,14 @@ parts. Without a birth time or a time zone there is none, and noon is never put 
 ## Limits
 
 - The *Xiuyao jing* was read in the Chinese text on Wikisource. Its month table has 28 lodges and does not fit
-  its own example; the 27-lodge table handed down in Japan does, and NAOJ prints it. Japanese manuscripts were not seen.
+  its own example; the 27-lodge table handed down in Japan does, and NAOJ prints it. The passages on 畢 and 柳 were also
+  compared with one manuscript copied in Japan in 1817; the other lodges were not, and no older manuscript was seen.
 - One symbol for a whole day cannot tell apart people born on the same day, and knows nothing of their lives.
 
 ## Sources
 
 - *Xiuyao jing* (文殊師利菩薩及諸仙所説吉凶時日善惡宿曜經), Chinese Wikisource: lodges, temperaments, nine seats
+- 『宿曜經 二巻』(京都大学附属図書館所蔵), manuscript of 1817, doi.org/10.82748/rb00019140: 畢 and 柳 (`sukuyo-sources.md`)
 - M. Yano, comparison of the Taisho and the Japanese text of the *Xiuyao jing*, 2016 (icabs.repo.nii.ac.jp, record 367)
 - NAOJ, Koyomi Wiki (eco.mtk.nao.ac.jp/koyomi/wiki): 二十八宿 (month table), 太陰太陽暦, 旧暦2033年問題, 日本の本初子午線,
   明治6年暦; new moons and solar terms from its calendar pages
