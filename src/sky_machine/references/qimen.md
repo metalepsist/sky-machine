@@ -25,8 +25,9 @@ and never help anyone harm, pursue or deceive a person because a chart "favours"
 be checked with any almanac. It is widely used today, but not undisputed: 遁甲演義 (Ming dynasty) argues for 置閏. The two
 agree on many days and differ near the change of a term. If a user compares with another site, ask which method it uses.
 
-`warnings` tells you when a solar term begins within 2 minutes (5 after 2100, 30 outside 1600–2200), when the time is close to the next two-hour period, and
-when the day has already changed. In these cases run the neighbouring moment too, and say so.
+`warnings` tells you when a solar term begins within 10 minutes (30 outside 1600–2200), when the time is close to the
+next two-hour period, and when the day has already changed. The 10 minutes are not the error of the calculated term, which is
+about 2 (5 after 2100): they allow for a clock or a note of the time that is a few minutes off. In these cases run the neighbouring moment too, and say so.
 
 ## 2. How the chart is built
 

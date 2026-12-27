@@ -34,7 +34,10 @@ def purple_white(moment: Moment) -> dict[str, Any]:
     warnings = moment.year_warnings()
     for term in (opened, closes):
         if moment.near(term):
-            warnings.append(f"next to {term_label(term)}: the month may also be the one on the other side")
+            warnings.append(
+                f"next to {term_label(term)}: the month may also be the one on the other side"
+                + moment.why_near()
+            )
     return {
         "system": f"{SYSTEM}: purple-white stars (紫白, 자백)",
         "year_used": year,

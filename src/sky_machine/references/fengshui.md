@@ -26,6 +26,9 @@ advise against needed repairs, medical care or a home someone can afford because
 - **Chart.** The regular chart (下卦). Between 4.5° and 7.5° from the middle of a mountain, many schools use a
   replacement chart (替卦, 兼向). It is not calculated; the output warns.
 - **Month.** It changes at the 節 (the first solar term of each month), not at the new moon.
+- **Near a change.** `warnings` tells you when the time is within 10 minutes of Li Chun or, for the monthly stars, of
+  a 節 (30 outside 1600–2200), or on the same day if the time is unknown. The calculated term is good to about 2 minutes
+  (5 after 2100). The 10 allow for a birth time, or the hour noted for a building, that is a few minutes off.
 
 ## 2. The compass reading
 

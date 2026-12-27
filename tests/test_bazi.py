@@ -20,7 +20,15 @@ from sky_machine.angles import norm180
 from sky_machine.bazi.chart import bazi_chart, luck_start
 from sky_machine.ephemeris import body_longitude, jd_to_datetime, julian_day
 from sky_machine.inputs import InputError
-from sky_machine.solar_terms import SOLAR_TERMS, current_term, next_term, sun_longitude, term_error_minutes
+from sky_machine.solar_terms import (
+    SOLAR_TERMS,
+    current_term,
+    next_term,
+    sun_longitude,
+    term_error_minutes,
+    warning_minutes,
+    warning_reason,
+)
 
 HKT = timedelta(hours=8)
 #: (longitude 285° first) month/day hour:minute of the 24 terms of 2015.
@@ -106,6 +114,9 @@ def test_terms_use_the_sun_of_the_charts() -> None:
 def test_every_year_has_terms_and_states_their_error(year: int, minutes: int) -> None:
     first = julian_day(datetime(year, 1, 1))
     assert term_error_minutes(first) == minutes
+    assert warning_minutes(first) == max(10, minutes)
+    assert f"{minutes} minutes" in warning_reason(first)
+    assert ("time given" in warning_reason(first)) is (minutes < 10)
     assert f"about {minutes} minutes" in luck_start(first + 40, date(year, 2, 10), True)["note"]
     terms = [current_term(first - 20)]  # across the border between the two formulas
     while terms[-1].jd < first + 370:

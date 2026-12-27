@@ -246,7 +246,7 @@ sky-machine --json '{"year":2026,"month":3,"day":10,"hour":14,"minute":20,"tz":"
 
 - The date and time are those of the question, on the local clock where it is asked. An unknown time is refused.
 - One method is implemented: hour chart, rotating plate, chart number by 拆補 (the solar term in force at that minute and the third of the day's 符頭), day change at 23:00, palace 5 read with palace 2. `rules` in the output repeats this. Sites that use 置閏 can show another chart number near a change of solar term.
-- Solar terms come from the engine's own Sun position. Within 2 minutes of a term (5 after 2100, 30 outside 1600–2200), `warnings` says that the chart number may be another.
+- Solar terms come from the engine's own Sun position. Within 10 minutes of a term, `warnings` says that the chart number may be another. The calculated term is good to about 2 minutes (5 after 2100); the 10 minutes allow for a time that was noted or read a few minutes off. Outside 1600–2200 the warning starts at 30 minutes, the error of the calculation there. Eight Mansions, the purple-white stars and flying stars use the same limits.
 - Not included: 置閏 and 茅山 methods, flying plates, year, month and day charts, and the less common patterns.
 
 ### Western timing techniques

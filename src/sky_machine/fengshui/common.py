@@ -10,7 +10,15 @@ from typing import Any
 from .. import clock
 from ..ephemeris import jd_to_datetime, julian_day
 from ..inputs import BirthData, InputError
-from ..solar_terms import SOLAR_TERMS, SolarTerm, current_term, next_term, solar_year, term_error_minutes
+from ..solar_terms import (
+    SOLAR_TERMS,
+    SolarTerm,
+    current_term,
+    next_term,
+    solar_year,
+    warning_minutes,
+    warning_reason,
+)
 from .data import AROUND, CENTRE, MOUNTAINS, PALACES, STARS
 
 #: A handheld compass reading is hardly better than this.
@@ -35,7 +43,7 @@ class Moment:
     def near(self, term: SolarTerm) -> bool:
         """Whether the moment may lie on the other side of ``term``."""
         if self.time_known:
-            return abs(term.jd - self.jd) * 1440 <= term_error_minutes(self.jd)
+            return abs(term.jd - self.jd) * 1440 <= warning_minutes(self.jd)
         return self.to_local(term.jd).date() == self.local.date()
 
     def year_boundary(self) -> dict[str, Any]:
@@ -52,8 +60,15 @@ class Moment:
         if not self.near(date_of_li_chun(self.local.year)):
             return []
         other = self.local.year - 1 if self.year == self.local.year else self.local.year
-        reason = f"within {term_error_minutes(self.jd)} minutes of" if self.time_known else "on the day of"
-        return [f"{reason} Li Chun: the year may also be {other}; check an almanac and the exact time"]
+        where = f"within {warning_minutes(self.jd)} minutes of" if self.time_known else "on the day of"
+        return [
+            f"{where} Li Chun: the year may also be {other}; check an almanac and the exact time"
+            + self.why_near()
+        ]
+
+    def why_near(self) -> str:
+        """The reason for the width of a warning, to add to it; none if the time of day is unknown."""
+        return f" ({warning_reason(self.jd)})" if self.time_known else ""
 
 
 def date_of_li_chun(year: int) -> SolarTerm:

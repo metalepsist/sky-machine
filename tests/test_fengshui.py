@@ -81,6 +81,19 @@ def test_unknown_time_on_the_day_of_li_chun_is_flagged() -> None:
     assert not known["year_boundary"]["uncertain"]
 
 
+@pytest.mark.parametrize(
+    ("time", "warned"), [("17:19", True), ("17:35", True), ("17:15", False), ("17:39", False)]
+)
+def test_warnings_near_li_chun(time: str, warned: bool) -> None:
+    """Li Chun 2024 was on 4 February at 17:27 in Seoul."""
+    moment = _moment(f"2024-02-04 {time}")
+    house = flying_star_chart(moment, Facing.from_data({"facing": 180}))
+    for chart in (bazhai_chart(moment, "male"), purple_white(moment), house):
+        near = [w for w in chart["warnings"] if "time given" in w]
+        assert bool(near) is chart["year_boundary"]["uncertain"] is warned
+        assert all("Li Chun" in w and "good to about 2 minutes" in w for w in near)
+
+
 def test_unknown_gender_and_number_five() -> None:
     chart = bazhai_chart(_moment("1986-06-01 12:00"), None)
     assert [(p["gender"], p["number"], p["trigram"]) for p in chart["life"]] == [

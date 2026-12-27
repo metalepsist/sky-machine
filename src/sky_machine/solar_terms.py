@@ -42,6 +42,9 @@ SOLAR_TERMS: list[tuple[str, str, str]] = [
     ("Da Han", "大寒", "대한"),
 ]
 LI_CHUN_LON = 315.0
+#: Allowance for the time given, not for the calculation: a birth time on record, the clock at the moment of
+#: a question or the hour noted for a building can each be some minutes off.
+TIME_MARGIN_MINUTES = 10
 _YEAR_2101 = julian_day(datetime(2101, 1, 1))
 _DEGREES_PER_DAY = 360 / 365.2422
 
@@ -67,6 +70,25 @@ def term_error_minutes(jd: float) -> int:
     if not is_precise(jd):
         return 30
     return 2 if jd < _YEAR_2101 else 5
+
+
+def warning_minutes(jd: float) -> int:
+    """How close to a term a moment has to be for a warning that it may lie on the other side.
+
+    The wider of :data:`TIME_MARGIN_MINUTES` and the error of the term itself.
+    """
+    return max(TIME_MARGIN_MINUTES, term_error_minutes(jd))
+
+
+def warning_reason(jd: float) -> str:
+    """Why the warning starts at :func:`warning_minutes`; true of a birth, a question and a building alike."""
+    error = term_error_minutes(jd)
+    if error > TIME_MARGIN_MINUTES:
+        return f"in these years the calculated term can be {error} minutes off, or more before 1500"
+    return (
+        f"the calculated term is good to about {error} minutes, but the time given may itself be "
+        f"some minutes off, so this warning starts at {TIME_MARGIN_MINUTES}"
+    )
 
 
 @dataclass(frozen=True)
