@@ -108,8 +108,9 @@ MCP tools (`get_astrology_chart`, `get_solar_return`, etc.) are available if a S
    ln -s "$(pwd)/sky-machine" ~/.claude/skills/sky-machine
    ```
 
-   It needs only Python 3.10 or later. An older `~/.claude/skills/sky-machine` has to be moved away before the
-   last line. For the MCP server: `pip install -e ".[mcp]"` in the clone, then connect `sky-machine-mcp`.
+   It needs only Python 3.10 or later. If `~/.claude/skills/sky-machine` already exists, move it out of
+   `~/.claude/skills` before the last line; otherwise the link lands inside it and the old copy stays in use.
+   For the MCP server: `make setup` in the clone, then connect `.venv/bin/sky-machine-mcp`.
 3. You may still read a chart the user gives you from the engine or another program, using only what is in it,
    and explain ideas that need no position.
 
