@@ -1278,8 +1278,10 @@ def get_sukuyo_chart(
     """
     Sukuyo (宿曜, 숙요) birth lodge: one of 27, from the date of birth in the Japanese old calendar
     (1872-12-30 to 2101-01-28). Pass the Gregorian date where the person was born. The birth time is not
-    needed; hour and tz only show whether the date in Japan was another. It is a calendar symbol, not the
+    needed for it; hour and tz show whether the date in Japan was another. It is a calendar symbol, not the
     Moon's place in the sky: for that use the nakshatra. Relay the warnings: each can mean another lodge.
+    moon_angle_reference (needs hour and tz) is the lodge that some other sites show, not the birth lodge:
+    mention it briefly, after the birth lodge, only if the user compares sites or asks. Never blend the two.
     """
     return _native("sukuyo", year, month, day, hour, minute, None, lng, tz)
 

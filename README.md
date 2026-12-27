@@ -61,6 +61,7 @@ src/sky_machine/             engine package (standard library only)
 │   ├── lunar_table.py       months of the Japanese old calendar, 1872-12-30 to 2101-01-28
 │   ├── calendar.py          Gregorian → Japanese lunar dates, and where the calendar is open
 │   ├── chart.py             birth lodge, rules, warnings
+│   ├── moon_angle.py        for reference only: the lodge by the Moon's angle at birth
 │   └── relationships.py     comparison of two people
 ├── fengshui/                Feng shui
 │   ├── data.py              tables for the nine stars, eight palaces, 24 mountains and Eight Mansions stars
@@ -243,6 +244,7 @@ sky-machine --json '{"year":1990,"month":5,"day":7,"tz":"Asia/Seoul","time_known
 - The date is converted with the **Japanese** old calendar, 1872-12-30 to 2101-01-28; other dates are an error. The months follow the Tenpo rules with the true Sun and Moon in Japan Standard Time, before 1888 in Tokyo mean time. Leap months use the table of the month before.
 - The local date of birth is used as given. This is our convention, because no rule for births outside Japan was found. The birth time is not needed; with it, `warnings` can say for certain whether the date in Japan was another.
 - `warnings` names what is open for this birth and the `other_lodge` that would follow: `leap_month`, `birthplace`, `midnight`, `leap_month_2033`, `tokyo_time` (one month of 1884) and `future_new_moon` (four months after 2044).
+- `moon_angle_reference` is for comparison with other tools and is **not** the birth lodge: the Moon's tropical longitude at the moment of birth, in 27 equal parts with 婁 from 0° Aries. It needs the birth time and `tz` or `utc_offset`; otherwise `reference_lodge` is null and `why_no_lodge` says why. `if_birth_time_is_off` names another lodge within 15 minutes. `sukuyo_compatibility` never uses it.
 - In a comparison, `classic` is the rule of the *Xiuyao jing*, seen from both sides, and `modern` the six pairs and three distances, which were not found in it. `if_a_lodge_is_the_other_one` lists the pairs that follow if a warning applies.
 - Not included: choosing dates, ryohan periods, the 28 lodges and scores.
 

@@ -804,7 +804,8 @@ async def davison_chart(request: ChartRequest, response: Response):
 async def sukuyo_birth_lodge(request: NativeRequest, response: Response):
     """Sukuyo birth lodge by the Japanese old calendar (1872-12-30 to 2101-01-28). Needs no birth time.
 
-    `tz` and `hour` only show whether the date in Japan was another at that moment.
+    `tz` and `hour` show whether the date in Japan was another at that moment, and give
+    `moon_angle_reference`: the lodge by the Moon's angle, for comparison with other sites only.
     """
     return _chart("sukuyo", request, response)
 

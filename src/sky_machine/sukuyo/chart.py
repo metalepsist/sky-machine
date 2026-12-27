@@ -9,7 +9,8 @@ from typing import Any
 from ..inputs import BirthData, InputError, checked_datetime, local_datetime, to_utc
 from ..ziwei.calendar import LunarDate
 from .calendar import FIRST_DAY, LAST_DAY, japanese_lunar_date, other_lunar_date
-from .data import FIRST_DAY_LODGES, LODGES, SUKUYO_SYSTEM, TEMPERAMENTS
+from .data import FIRST_DAY_LODGES, LODGES, SUKUYO_SYSTEM, TEMPERAMENTS, lodge_dict
+from .moon_angle import moon_angle_reference
 
 FIELDS: tuple[str, ...] = ()
 
@@ -49,11 +50,6 @@ def lodge_number(month: int, day: int) -> int:
 
 def lodge_of(lunar: LunarDate) -> int:
     return lodge_number(lunar.month, lunar.day)
-
-
-def lodge_dict(number: int) -> dict[str, Any]:
-    han, ja, ko = LODGES[number]
-    return {"han": han, "ko": f"{ko}숙", "ja": f"{ja}-shuku"}
 
 
 def temperament(number: int) -> dict[str, str]:
@@ -174,7 +170,10 @@ def person(birth: SukuyoBirth) -> dict[str, Any]:
 
 
 def sukuyo_chart(data: BirthData) -> dict[str, Any]:
-    """Birth lodge with the rules applied, the lunar date, the classic temperament and what is open."""
+    """Birth lodge with the rules applied, the lunar date, the classic temperament and what is open.
+
+    ``moon_angle_reference`` stands apart from all of it, see :mod:`.moon_angle`.
+    """
     birth = SukuyoBirth.from_data(data)
     found = person(birth)
     warnings = found.pop("warnings")
@@ -187,4 +186,5 @@ def sukuyo_chart(data: BirthData) -> dict[str, Any]:
             "source": "Xiuyao jing (宿曜經), first scroll: one of seven groups of lodges",
         },
         "warnings": warnings,
+        "moon_angle_reference": moon_angle_reference(data),
     }

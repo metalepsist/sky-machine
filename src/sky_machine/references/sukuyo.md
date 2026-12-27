@@ -13,7 +13,7 @@ if asked, and do not work them out yourself.
 
 ## 1. Before you read
 
-- Only the **date of birth** is needed. Do not ask for the time. Everyone born on the same day has the same lodge.
+- Only the **date of birth** is needed for the birth lodge. Do not ask for the time. Everyone born on the same day has the same lodge.
 - Relay `warnings` first. Each one means that the lodge can be another, and `other_lodge` says which:
 
 | `rule` | What is open | What to say |
@@ -30,10 +30,7 @@ if asked, and do not work them out yourself.
   separate reading. Nor is it the Chinese 28-lodge day count, which has the ox lodge 牛 and gives other names.
 - Another site shows another lodge? The usual reasons: it uses the Chinese calendar, the real Moon, 28 lodges, or
   another rule for leap months. Compare two people only by the same method.
-- Some tools take the time of birth and find the lodge from the Moon's angle at that moment. One user describes such
-  a tool as cutting the tropical zodiac into 27 equal parts, starting with 婁 at 0°, and does not know why it is
-  tropical (a personal post, not a scholarly source). This engine uses the lunar calendar table only, so the
-  results can differ; do not mix them.
+- Some tools go by the Moon's angle at the time of birth. That lodge is in `moon_angle_reference`: see section 7.
 
 ## 2. What is old and what is modern
 
@@ -151,11 +148,41 @@ be felt early and strongly, far slowly and with more room. Sites differ on what 
 ### Reading recipe
 
 One person: warnings → lodge and lunar date → temperament and two or three traits, in today's wording → one thing to try.
+Leave `moon_angle_reference` out, unless the user asks about it or speaks of another result (section 7).
 Two people: warnings → both lodges → the two seats and what the old text says of each → the modern pair and
 distance → what usually goes well, what to agree on → what this cannot tell, with the sentence on evidence.
 If `if_a_lodge_is_the_other_one` is not empty, say which pair they would be then.
 
-## 7. How the engine calculates
+## 7. The other lodge: by the Moon's angle (reference only)
+
+`moon_angle_reference` answers one question: "why does another site show another lodge?" It is **not** the birth lodge.
+
+- **Birth lodge first**, by name and as the answer. Add the reference lodge only when the user compares with another
+  site or asks for it, in one or two short sentences: "Sites that go by the Moon's angle at the time of birth show
+  房 for you. That is another way of finding a lodge, and only for reference."
+- **One reading.** The character, the seats and compatibility come from the birth lodge alone. Give no traits for the
+  reference lodge, and do not blend the two ("a bit of both").
+- **Neither is more right**, more exact or more traditional for the user. If asked which to trust: they are two
+  methods, this reading keeps to the lunar date, and two people must be compared by the same method.
+- `reference_lodge` is null? Then name no lodge for it, not even a likely one, and say why (`why_no_lodge`). When the user
+  is comparing sites, you may ask once for the missing birth time or birthplace.
+- `if_birth_time_is_off` not empty? Name the `other_lodge` too: a few minutes would change the reference lodge.
+- The user's site shows neither lodge? Say that you do not know its method. Other common reasons are in section 1.
+
+| | Birth lodge (본명숙) | Reference lodge (참고 숙) | Indian nakshatra |
+| --- | --- | --- | --- |
+| Comes from | the lunar date, by a table | the Moon at the moment of birth | the Moon at the moment of birth |
+| Zodiac | none | tropical, 婁 from 0° Aries | sidereal, now about 24° apart from it |
+| Needs | date | date, time, time zone | date, time, time zone |
+
+**What the old text has, and what it does not.** The first scroll fills the twelve signs with the lodges: each lodge
+has four feet (足), each sign nine. Aries is 婁 4, 胃 4, 昴 1; Scorpio is 氐 1, 房 4, 心 4; Pisces ends with 奎. All
+twelve fit the rule used here: a sign of 30° has nine feet of 3°20′, so a lodge is 13°20′ and 婁 opens Aries. But the
+text gives no degrees, does not say that Aries starts at today's equinox, and finds a person's lodge from the lunar
+date. It says only that "in high antiquity" the Sun was in 婁 at the spring equinox. Laying the signs on the
+**tropical** zodiac is a modern choice; no old source for it was found.
+
+## 8. How the engine calculates
 
 This explains the engine's results. Never work out a lunar date or a lodge from it yourself, with or without the engine.
 
@@ -182,6 +209,9 @@ to go by the date in Japan. No rule was found in the old text or from a school, 
 
 **The day** runs from midnight to midnight.
 
+**The reference lodge** uses the engine's own Moon (within 10″, births 1600-2200): 婁 begins at 0° tropical, then 27 equal
+parts. Without a birth time or a time zone there is none, and noon is never put in.
+
 ## Limits
 
 - The *Xiuyao jing* was read in the Chinese text on Wikisource. Its month table has 28 lodges and does not fit
@@ -198,3 +228,5 @@ to go by the date in Japan. No rule was found in the old text or from a school, 
 - stellica.jp: 27×27 table, distances, leap months, the two uses of "the 安 side"
 - A personal post in the DC Inside sukuyo gallery (Korean, 2024-03-11): the lunar table with two examples, and the
   tools that go by the Moon's angle
+- 月のうらないがく (nakshatra.tokyo/01/suku1.html): prints the same 27 parts from 0°, calls its own method heterodox (異端), and
+  does not vouch for it. For 34 invented births it gave the same lodges as the engine, by both methods (December 2026)

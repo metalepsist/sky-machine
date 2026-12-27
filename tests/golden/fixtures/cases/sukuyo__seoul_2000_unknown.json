@@ -65,6 +65,15 @@
       "meaning": "fierce and unyielding",
       "source": "Xiuyao jing (\u5bbf\u66dc\u7d93), first scroll: one of seven groups of lodges"
     },
-    "warnings": []
+    "warnings": [],
+    "moon_angle_reference": {
+      "status": "for reference only. This is not the birth lodge (\u672c\u547d\u5bbf): that is birth_lodge, from the lunar date",
+      "use": "to explain why another site shows another lodge. Do not read a character from it, do not blend it with birth_lodge, and do not use it for compatibility",
+      "rule": "the Moon's tropical longitude at the moment of birth, in 27 equal parts of 13\u00b020\u2032, with \u5a41 beginning at 0\u00b0 Aries; no ox lodge \u725b",
+      "origin": "the Xiuyao jing (\u5bbf\u66dc\u7d93) divides the twelve signs among the lodges in this order, but finds a person's lodge from the lunar date. Laying its signs on the tropical zodiac is a modern choice",
+      "not_the_nakshatra": "the Indian nakshatra counts from the sidereal zodiac, so it is another thing again",
+      "reference_lodge": null,
+      "why_no_lodge": "the birth time is not known. The Moon crosses about one lodge a day, so the date alone does not settle it; noon is not used in its place"
+    }
   }
 }

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from ..inputs import BirthData, InputError
-from .chart import RULES, SukuyoBirth, lodge_dict, person
+from .chart import RULES, SukuyoBirth, person
 from .data import (
     CLASSIC_GOOD,
     CLASSIC_SOURCE,
@@ -15,6 +15,7 @@ from .data import (
     SEAT_ORDER,
     SEATS,
     SUKUYO_SYSTEM,
+    lodge_dict,
 )
 
 FIELDS = ("partner",)

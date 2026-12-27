@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 SUKUYO_SYSTEM = "Sukuyo (宿曜), 27 lodges by the Japanese old calendar"
 
 #: (character, Japanese reading, Korean reading). Several readings are alike, so always show the character.
@@ -34,6 +36,12 @@ LODGES: list[tuple[str, str, str]] = [
     ("婁", "Ro", "누"),
     ("胃", "I", "위"),
 ]
+
+
+def lodge_dict(number: int) -> dict[str, Any]:
+    han, ja, ko = LODGES[number]
+    return {"han": han, "ko": f"{ko}숙", "ja": f"{ja}-shuku"}
+
 
 #: Lodge of day 1 of lunar months 1-12 (NAOJ, Koyomi Wiki, "二十八宿").
 FIRST_DAY_LODGES = "室奎胃畢参鬼張角氐心斗虚"
