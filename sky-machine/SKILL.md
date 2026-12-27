@@ -172,7 +172,7 @@ Extra natal options:
 - `"ziwei_leap_month"`, `"ziwei_late_zi"`, `"ziwei_geng"`, `"ziwei_ren"` — rules on which Zi Wei schools differ; values in `ziwei.md`.
 - `"systems": ["tibetan"]` — adds the Tibetan birth year to a natal chart (not included by default).
 - `"bazi_late_zi": "next_day"` — changes the BaZi day at 23:00 instead of keeping the calendar day. Only matters for births at 23:00–23:59; `late_zi` in the output shows the other day pillar.
-- BaZi `warnings` (`charts.bazi.warnings`) — there only if the birth is next to a change of month (절입). Always tell the user, before interpreting, that the month pillar (at 입춘 the year pillar too) and with it the luck pillars may be others, and ask how exact the birth time is.
+- BaZi `warnings` (`charts.bazi.warnings`) — there only if the birth is next to a change of month (절입). Open the answer with it, before any conclusion or trait: the month pillar (at 입춘 the year pillar too) and with it the luck pillars may be others. In the same paragraph ask how exact the birth time is: a record, family memory or a guess. Only then read, what both charts share first.
 - `"tibetan_year_basis": "losar"` — changes the Tibetan year at Losar instead of Tibetan month 11.
 
 Pick the systems that fit the request. Western for psychology/personality; Vedic for

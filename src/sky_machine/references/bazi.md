@@ -14,8 +14,11 @@ saving correction.
 
 **Births near a change of month (절입, 節入).** The month pillar changes at the 節, and at Li Chun
 (立春) the year pillar too. If the birth is within 10 minutes of one (30 outside 1600–2200), or on the
-same day with the time unknown, `warnings` names the other pillar. Tell the user before you interpret,
-ask how sure the birth time is, and read both charts if it stays open: the luck pillars change as well.
+same day with the time unknown, `warnings` names the other pillar. The first paragraph of the
+answer says so and asks where the birth time comes from: a record, family memory or a guess. No summary, trait or
+forecast goes before it, not even in one sentence, because it may belong to the other chart. Then read both charts
+until the time is settled, what they share first: the luck pillars change as well. Do not settle it by asking which
+chart fits the person's life better.
 The calculated 節 is good to about 2 minutes (5 after 2100). The 10 allow for a birth time that was
 recorded a few minutes off. Without a warning there is no `warnings` field.
 
