@@ -13943,7 +13943,7 @@
     "price": null,
     "tool": null,
     "body": {
-      "detail": "System must be one of ['bazi', 'consultation', 'fengshui', 'health', 'qimen', 'specialty-systems', 'sukuyo', 'synastry-and-timing', 'tibetan', 'vedic', 'western', 'western-timing', 'ziwei']"
+      "detail": "System must be one of ['bazi', 'consultation', 'fengshui', 'health', 'qimen', 'specialty-systems', 'sukuyo', 'synastry-and-timing', 'tibetan', 'vedic', 'western', 'western-timing', 'ziwei', 'sukuyo-lodge-02-hitsu', 'sukuyo-lodge-04-shin', 'sukuyo-lodge-07-ryu', 'sukuyo-lodge-10-yoku', 'sukuyo-lodge-16-shin', 'sukuyo-lodge-17-bi', 'sukuyo-lodge-19-to', 'sukuyo-lodge-24-heki', 'sukuyo-sources']"
     }
   },
   "reference_vedic": {

@@ -262,7 +262,7 @@ Read the chart through the **reference rulesets**, not from vibes. Use the `get_
 | BaZi, Chinese astrology, luck pillars | `bazi.md` |
 | Tibetan / Buddhist astrology, Losar animal, mewa, parkha, wind-horse | `tibetan.md` + use mode `"tibetan"`, `"tibetan_year"` or `"tibetan_compatibility"` |
 | Zi Wei Dou Shu / Purple Star / 자미두수, 12 palaces, 명궁 | `ziwei.md` + use mode `"ziwei"`, `"ziwei_year"` or `"ziwei_compatibility"` |
-| Sukuyo, 숙요, 宿曜, 본명숙, 안괴·영친·업태, 27 lodges | `sukuyo.md` + use mode `"sukuyo"` or `"sukuyo_compatibility"`. For the lodges 畢 and 柳 also the file that its section 3 names, and no other lodge's file |
+| Sukuyo, 숙요, 宿曜, 본명숙, 안괴·영친·업태, 27 lodges | `sukuyo.md` + use mode `"sukuyo"` or `"sukuyo_compatibility"`. For a lodge that its section 3 names a file for, also that file, and no other lodge's file |
 | Feng shui, 풍수, kua number / 본명궁, house direction, flying stars | `fengshui.md` + use mode `"bazhai"`, `"flying_stars"` or `"purple_white"` |
 | Qimen Dunjia, 기문둔갑, best direction or hour for a move | `qimen.md` + use mode `"qimen"` |
 | Compatibility / synastry / love match | `synastry-and-timing.md` + use mode `"synastry"` |

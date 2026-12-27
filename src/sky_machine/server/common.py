@@ -13,6 +13,19 @@ from typing import Any
 
 _GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search?name={}&count=1&format=json"
 
+#: Sukuyo files that both servers may read besides the guide. A fixed list: add a new file here.
+SUKUYO_FILES = (
+    "sukuyo-lodge-02-hitsu",
+    "sukuyo-lodge-04-shin",
+    "sukuyo-lodge-07-ryu",
+    "sukuyo-lodge-10-yoku",
+    "sukuyo-lodge-16-shin",
+    "sukuyo-lodge-17-bi",
+    "sukuyo-lodge-19-to",
+    "sukuyo-lodge-24-heki",
+    "sukuyo-sources",
+)
+
 
 def reference_names() -> list[str]:
     """Names of the bundled interpretation references (file stems)."""

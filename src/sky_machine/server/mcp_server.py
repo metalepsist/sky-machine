@@ -30,7 +30,7 @@ except ImportError:  # pragma: no cover - depends on the environment
 
 from .. import clock
 from ..profile import calculate_full_profile
-from .common import geocode, load_profiles, read_reference, save_profiles
+from .common import SUKUYO_FILES, geocode, load_profiles, read_reference, save_profiles
 
 HOST = os.environ.get("ASTRO_MCP_HOST", "0.0.0.0")
 PORT = int(os.environ.get("ASTRO_MCP_PORT") or os.environ.get("PORT") or "8765")
@@ -51,6 +51,7 @@ _REFERENCE_FILES = {
     "health": "health",
     "synastry": "synastry-and-timing",
     "consultation": "consultation",
+    **{name: name for name in SUKUYO_FILES},
 }
 
 
@@ -150,7 +151,8 @@ def get_astrology_reference(system: str) -> str:
     Retrieve authentic interpretation guidelines for a specific astrological system.
     Use this to ground your readings instead of hallucinating meanings.
     Valid systems: 'western', 'western-timing', 'vedic', 'bazi', 'tibetan', 'ziwei', 'sukuyo',
-    'fengshui', 'qimen', 'health', 'synastry', 'consultation'.
+    'fengshui', 'qimen', 'health', 'synastry', 'consultation'. For single sukuyo lodges, the file names
+    given in section 3 of 'sukuyo', without '.md'.
     """
     name = _REFERENCE_FILES.get(system.lower())
     if not name:

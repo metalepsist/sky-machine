@@ -36,8 +36,8 @@ from .. import __version__
 from ..inputs import InputError
 from ..profile import MODES, NATIVE_MODES, SKY_MODES, calculate_full_profile
 from . import mcp_server as _mcp_mod
+from .common import SUKUYO_FILES, load_profiles, read_reference, save_profiles
 from .common import geocode as _geocode
-from .common import load_profiles, read_reference, save_profiles
 
 VERSION = __version__
 
@@ -967,6 +967,7 @@ async def get_reference(system: str, response: Response):
         "western",
         "western-timing",
         "ziwei",
+        *SUKUYO_FILES,
     ]
     if system not in allowed:
         raise HTTPException(status_code=400, detail=f"System must be one of {allowed}")

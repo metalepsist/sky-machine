@@ -91,20 +91,33 @@ with each other on the traits, so tie what you say to the table, not to a memory
 
 ### Source files for single lodges
 
-Two lodges have a file with the old text itself: 畢 `sukuyo-lodge-02-hitsu.md` and 柳 `sukuyo-lodge-07-ryu.md`.
-Read the file only for a lodge that is in the reading (both for a pair of 畢 and 柳), and go by it rather than by the
-table row. The other 25 have none yet: use the table, and if asked for their original text say that it is not here.
-If the file cannot be opened, use the table too. Each file keeps four layers apart:
+Eight lodges, two whole temperaments, have a file with the old text itself:
 
-| Layer | Use it for |
-| --- | --- |
-| 1 Chinese text, with the characters that are not certain | when the user asks for the original, and to check a claim. Quote only what stands there, and name the uncertain characters |
-| 2 Korean translation, as harsh as the original | the same; when a line is quoted, say it is the old text and not a verdict |
-| 3 Nakshatra | only when the user asks about the nakshatra. **Never** a reason for anything about the person, never blended with the birth lodge |
-| 4 Reading for today | the reading itself: two or three points, in the user's language. It is this guide's own wording: do not call it the old text |
+- steady 安重: 畢 `sukuyo-lodge-02-hitsu.md`, 翼 `sukuyo-lodge-10-yoku.md`, 斗 `sukuyo-lodge-19-to.md`, 壁 `sukuyo-lodge-24-heki.md`
+- fierce 毒害: 参 `sukuyo-lodge-04-shin.md`, 柳 `sukuyo-lodge-07-ryu.md`, 心 `sukuyo-lodge-16-shin.md`, 尾 `sukuyo-lodge-17-bi.md`
 
-Lines about what to do on a day of that lodge say nothing about a person born on it. `sukuyo-sources.md` has editions
-and terms of use: read it only when asked about them.
+Read the file only for a lodge that is in the reading (both for a pair), and go by it rather than by the table row. With
+the MCP tool or the REST address for references, ask for the file name without `.md`. The other 19 lodges have none yet: use
+the table, and if asked for their original text say that it is not here. If a file cannot be opened, use the table too.
+
+The files do not repeat the rules for using them; these hold for all. Each file keeps four layers apart:
+
+| Layer | What it is | Use it for |
+| --- | --- | --- |
+| 1 Chinese text | A manuscript of 1817; the punctuation was added for these files and is not in it. 〔n〕 points to the list of characters that differ in the other text, **미정** marks what is not settled | when the user asks for the original, and to check a claim. Quote only what stands there, and name the uncertain characters |
+| 2 Korean translation | Our own, as harsh as the original | the same; when a line is quoted, say it is the old text and not a verdict |
+| 3 Nakshatra | An Indian text on people born with the **real** Moon there; most people of the lodge were not | only when the user asks about the nakshatra. **Never** a reason for anything about the person, never blended with the birth lodge. The user's own nakshatra comes from the Vedic chart |
+| 4 Reading for today | This guide's own wording, each line with the phrase it rests on. The column 지나칠 때 (when it goes too far) is not in the old text at all | the reading itself: two or three points, in the user's language and in your own words, tied together, not the rows copied. Name what goes too far for one point, not for each. Do not call it the old text. The list 말하지 않는다 (do not say) is binding |
+
+- **Bold** in layers 1 and 2 is about people born under the lodge. All the rest is about what to do on a day of that
+  lodge: it says nothing about a person, and is not for choosing a date.
+- Lines on wealth, children, rank or fame are old compliments, never a forecast.
+- **The four fierce lodges.** 毒害, 慘毒 and 惡性 are never said of the user or the partner, nor softened into "a cruel side". In a
+  reading leave them out; the reading does not need them. If the user brings up the class, say that the old text sorts lodges by
+  the work that suits their days, that it is blunt about births too, and that this is no verdict. Asked for the original, show it
+  whole, with the same remark: do not hide the harsh line, and do not add a new one.
+
+`sukuyo-sources.md` has editions and terms of use: read it only when asked about them.
 
 ## 4. The nine seats (classic)
 
@@ -165,7 +178,7 @@ be felt early and strongly, far slowly and with more room. Sites differ on what 
 ### Reading recipe
 
 One person: warnings → lodge and lunar date → temperament and two or three traits, in today's wording → one thing to try.
-For 畢 and 柳 take the traits from the lodge's file (section 3).
+Where the lodge has a file (section 3), take the traits from it.
 Leave `moon_angle_reference` out, unless the user asks about it or speaks of another result (section 7).
 Two people: warnings → both lodges → the two seats and what the old text says of each → the modern pair and
 distance → what usually goes well, what to agree on → what this cannot tell, with the sentence on evidence.
@@ -233,14 +246,14 @@ parts. Without a birth time or a time zone there is none, and noon is never put 
 ## Limits
 
 - The *Xiuyao jing* was read in the Chinese text on Wikisource. Its month table has 28 lodges and does not fit
-  its own example; the 27-lodge table handed down in Japan does, and NAOJ prints it. The passages on 畢 and 柳 were also
-  compared with one manuscript copied in Japan in 1817; the other lodges were not, and no older manuscript was seen.
+  its own example; the 27-lodge table handed down in Japan does, and NAOJ prints it. The passages on the eight
+  lodges with a file were also compared with one manuscript copied in Japan in 1817; the other lodges were not, and no older manuscript was seen.
 - One symbol for a whole day cannot tell apart people born on the same day, and knows nothing of their lives.
 
 ## Sources
 
 - *Xiuyao jing* (文殊師利菩薩及諸仙所説吉凶時日善惡宿曜經), Chinese Wikisource: lodges, temperaments, nine seats
-- 『宿曜經 二巻』(京都大学附属図書館所蔵), manuscript of 1817, doi.org/10.82748/rb00019140: 畢 and 柳 (`sukuyo-sources.md`)
+- 『宿曜經 二巻』(京都大学附属図書館所蔵), manuscript of 1817, doi.org/10.82748/rb00019140: the eight lodges with a file (`sukuyo-sources.md`)
 - M. Yano, comparison of the Taisho and the Japanese text of the *Xiuyao jing*, 2016 (icabs.repo.nii.ac.jp, record 367)
 - NAOJ, Koyomi Wiki (eco.mtk.nao.ac.jp/koyomi/wiki): 二十八宿 (month table), 太陰太陽暦, 旧暦2033年問題, 日本の本初子午線,
   明治6年暦; new moons and solar terms from its calendar pages
