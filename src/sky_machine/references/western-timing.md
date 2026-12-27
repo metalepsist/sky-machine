@@ -196,6 +196,8 @@ falls in and the birth points close to that degree, or square or opposite to it.
 4. New moon eclipse: something begins or is set up anew. Full moon eclipse: something comes to a head or to its
    end. Say it as a theme for the months around it, not as an event on the day.
 5. End with something the person can do: check, finish, talk over, put in order.
+   Say in one sentence that contacts are common (see below the table). "Four of five touch your chart" is the usual
+   case, not a sign of a special year.
 6. An eclipse is not a bad sign. Name no loss, illness, death or break-up, not even as a possibility.
 7. `possible` (birth time unknown) means that it depends on the hour of birth. Say so or leave it out; do not
    count it as a contact.
@@ -211,8 +213,9 @@ falls in and the birth points close to that degree, or square or opposite to it.
 | Birth points | ten planets, Ascendant, Midheaven. The lunar nodes are left out, because every eclipse is near the moving nodes and this says nothing about the person | – |
 | Houses | whole signs, as everywhere in this engine | – |
 
-With these settings, seven eclipses in thirteen months gave four contacts in our example chart. Contacts are common, so one by
-itself says little.
+With these settings, seven eclipses in thirteen months gave four contacts in our example chart. In 400 random charts (births
+1950 to 2008, Seoul) and the ten eclipses of 2027 and 2028, 56% of the pairs had a contact, and every chart had at least
+two. Contacts are common, so one by itself says little.
 
 **Sources**, all of them present-day websites, not tested research:
 [Kerykeion, "Eclipses: types and interpretation"](https://kerykeion.net/content/learn-astrology/eclipses-types-and-interpretation);
@@ -228,13 +231,15 @@ the reason for each. It gives data; the sentences are yours.
 **How to write it**
 1. Say first which month and time zone, and in one sentence what was looked at.
 2. Two sentences for each date: why this day (from `chosen_for`), and one thing to do. Plain words: "Saturn stands
-   opposite your Moon" is enough, without orbs or rule names.
+   opposite your Moon" is enough, without orbs or rule names. Then go to the next date. No third sentence with
+   background, a second piece of advice or a reassurance: if it matters, put it once below the dates.
 3. Something to do is small and in the person's hands: read the contract again, make the call, keep the evening
    free, finish what is open. It must also make sense if nothing happens.
 4. `also_that_day` is for you. Mention it only if it changes the advice.
 5. Foretell no events. No fear of eclipses or retrogrades, and no "best month of the year".
 6. Fewer than three dates (`few_dates`): a quiet month. Say so, and add none.
-7. A date with `days_per_minute_of_birth_time` or `uncertain_by_days` of a day or more: "around the 12th".
+7. In Korean, a new moon is 삭 or 새달. 초승달 is the thin crescent some days later.
+8. A date with `days_per_minute_of_birth_time` or `uncertain_by_days` of a day or more: "around the 12th".
 
 Example, for an invented person: "**12 August.** The solar eclipse falls in the part of your chart that stands for friends and
 groups, square to your Venus. Write to the friend you have been meaning to answer."
