@@ -9,6 +9,7 @@ from typing import Any
 
 from .inputs import InputError
 from .profile import MODES, calculate_full_profile
+from .server.common import SUKUYO_READINGS, ReadingNotInstalled, read_reference, reference_names
 
 #: Chart computed when no input is given.
 DEMO_INPUT: dict[str, Any] = {
@@ -39,7 +40,14 @@ def main(argv: list[str] | None = None) -> int:
         help="input as a JSON string: birth data, or the fields of a mode that needs none",
     )
     src.add_argument("--file", metavar="PATH", help="path to a JSON file with birth data")
+    src.add_argument(
+        "--reference",
+        metavar="NAME",
+        help="print an interpretation reference, such as western or sukuyo-lodge-01-bo",
+    )
     args = ap.parse_args(argv)
+    if args.reference is not None:
+        return _reference(args.reference.removesuffix(".md"))
     try:
         if args.json is not None:
             data = json.loads(args.json)
@@ -58,6 +66,19 @@ def main(argv: list[str] | None = None) -> int:
     except (InputError, OSError) as e:
         return _fail(str(e))
     print(json.dumps(result, indent=2, default=str))
+    return 0
+
+
+def _reference(name: str) -> int:
+    """Print a reference. A sukuyo reading that is not installed is a plain answer, not a failure."""
+    if name not in (*reference_names(), *SUKUYO_READINGS):
+        return _fail(f"no reference '{name}'. Available: {', '.join(reference_names())}")
+    try:
+        print(read_reference(name))
+    except ReadingNotInstalled as e:
+        print(e)
+    except (OSError, UnicodeDecodeError) as e:
+        return _fail(str(e))
     return 0
 
 

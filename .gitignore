@@ -6,3 +6,6 @@ build/
 dist/
 .mypy_cache/
 .ruff_cache/
+# The sukuyo readings live outside this repository (ASTRO_SUKUYO_DIR).
+sukuyo-lodge-*.md
+sukuyo-readings.md

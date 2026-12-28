@@ -10,7 +10,7 @@ for layout, install, CLI, MCP and REST usage.
 sky-machine/
 ├── SKILL.md                  # orchestration + trust discipline
 ├── assets/profile-template.md
-├── references -> ../src/sky_machine/references   # interpretation rulesets (shipped in the package)
+├── references -> ../src/sky_machine/references   # interpretation rulesets (shipped in the package; not the sukuyo readings)
 └── scripts/sky_machine.py   # thin wrapper behind `python3 scripts/sky_machine.py --json '…'`
 ```
 

@@ -83,7 +83,7 @@ src/sky_machine/             engine package (standard library only)
 │   ├── search.py            when a longitude reaches a value, turns or stays within limits
 │   ├── eclipses.py          solar and lunar eclipses
 │   └── events.py            the modes date_search, eclipses and retrogrades
-├── references/              interpretation rules (.md, shipped with the package)
+├── references/              interpretation rules (.md, shipped with the package; the sukuyo readings are not)
 └── server/                  optional install
     ├── mcp_server.py        MCP server (40 tools, [mcp])
     ├── rest.py              REST server (FastAPI, [api])
@@ -252,6 +252,14 @@ sky-machine --json '{"year":1990,"month":5,"day":7,"tz":"Asia/Seoul","time_known
 - `moon_angle_reference` is for comparison with other tools and is **not** the birth lodge: the Moon's tropical longitude at the moment of birth, in 27 equal parts with 婁 from 0° Aries. It needs the birth time and `tz` or `utc_offset`; otherwise `reference_lodge` is null and `why_no_lodge` says why. `if_birth_time_is_off` names another lodge within 15 minutes. `sukuyo_compatibility` never uses it.
 - In a comparison, `classic` is the rule of the *Xiuyao jing*, seen from both sides, and `modern` the six pairs and three distances, which were not found in it. `if_a_lodge_is_the_other_one` lists the pairs that follow if a warning applies.
 - Not included: choosing dates, ryohan periods, the 28 lodges and scores.
+- The readings of the 27 lodges are not in this repository. Calculations do not need them, and a reading goes on without them. If you have the folder with these files (`sukuyo-lodge-*.md` and `sukuyo-readings.md`), set `ASTRO_SUKUYO_DIR` to its path for the skill, the command line and both servers:
+
+  ```sh
+  ASTRO_SUKUYO_DIR=/path/to/readings sky-machine --reference sukuyo-lodge-01-bo
+  claude mcp add -e ASTRO_SUKUYO_DIR=/path/to/readings sky-machine -- "$(pwd)/.venv/bin/sky-machine-mcp"
+  ```
+
+  In Claude Code, set it under `env` in `settings.json` for the skill. Without the folder, `--reference` and the MCP tool say that the reading is not installed, and REST answers 404.
 
 ### Feng shui
 
@@ -465,6 +473,8 @@ The MCP server is mounted here too, at `/mcp/sse`.
 make test       # pytest
 make lint       # ruff format/check + mypy
 ```
+
+- The tests pass with and without the sukuyo readings. To include the checks that read them: `ASTRO_SUKUYO_DIR=/path/to/readings make test`
 
 - The golden tests (`tests/golden/`) compare the engine's current output byte for byte with results saved in `tests/golden/fixtures/`. They cover:
   - 219 engine inputs across all 41 modes: Seoul on 2000-01-01 (time unknown), known birth times, the southern hemisphere (Sydney, Buenos Aires, Auckland), leap days (2000-02-29, 2024-02-29), BaZi solar term boundaries (around Ipchun in 2024 and 1984, and Gyeongchip in 2021), the hour of the Rat (23:00–23:59), high latitude (Tromsø), a UTC offset or longitude estimate in place of a time zone, invalid time zone names, input aliases, and every varga and planetary return

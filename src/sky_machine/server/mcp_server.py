@@ -7,6 +7,7 @@ Environment:
   ASTRO_MCP_TRANSPORT  stdio (default) | sse | http (Streamable HTTP)
   ASTRO_MCP_HOST       bind host for sse/http (default 0.0.0.0)
   ASTRO_MCP_PORT       bind port for sse/http (default $PORT or 8765)
+  ASTRO_SUKUYO_DIR     folder with the sukuyo readings (default: none, they are skipped)
 
 Tool results are JSON text; profiles are stored in ``~/.astro_profiles.json``.
 """
@@ -30,7 +31,14 @@ except ImportError:  # pragma: no cover - depends on the environment
 
 from .. import clock
 from ..profile import calculate_full_profile
-from .common import SUKUYO_FILES, geocode, load_profiles, read_reference, save_profiles
+from .common import (
+    SUKUYO_FILES,
+    ReadingNotInstalled,
+    geocode,
+    load_profiles,
+    read_reference,
+    save_profiles,
+)
 
 HOST = os.environ.get("ASTRO_MCP_HOST", "0.0.0.0")
 PORT = int(os.environ.get("ASTRO_MCP_PORT") or os.environ.get("PORT") or "8765")
@@ -152,13 +160,15 @@ def get_astrology_reference(system: str) -> str:
     Use this to ground your readings instead of hallucinating meanings.
     Valid systems: 'western', 'western-timing', 'vedic', 'bazi', 'tibetan', 'ziwei', 'sukuyo',
     'fengshui', 'qimen', 'health', 'synastry', 'consultation'. For single sukuyo lodges, the file names
-    given in section 3 of 'sukuyo', without '.md'.
+    given in section 3 of 'sukuyo', without '.md'; the answer says so if they are not installed.
     """
     name = _REFERENCE_FILES.get(system.lower())
     if not name:
         return f"Error: Reference for '{system}' not found. Available: {list(_REFERENCE_FILES)}"
     try:
         return read_reference(name)
+    except ReadingNotInstalled as e:
+        return str(e)
     except Exception as e:
         return f"Error reading reference: {e}"
 
