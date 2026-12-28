@@ -25,8 +25,14 @@ HARSH_LINE = "이 분류에 태어난 사람을 거칠게 적은 문장도 있�
 UNSETTLED = "sukuyo-lodge-27-i"
 
 
-def layers(name: str) -> list[str]:
+def sections(name: str) -> list[str]:
     parts = re.split(r"(?m)^(?=## )", read_reference(name))[1:]
+    assert len(parts) == 5 and parts[4].startswith("## 같은 숙의 인물\n")
+    return parts
+
+
+def layers(name: str) -> list[str]:
+    parts = sections(name)[:4]
     assert [part.startswith(title) for part, title in zip(parts, LAYERS, strict=True)] == [True] * 4
     return parts
 
