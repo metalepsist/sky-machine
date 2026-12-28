@@ -1,13 +1,21 @@
 """The page docs/sukuyo.html, edited by hand: complete, in step with the references, and a single file."""
 
+import json
 import re
+import shutil
+import subprocess
 from collections import Counter
+from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any
 
 import pytest
 
+from sky_machine.sukuyo.calendar import MONTHS
+from sky_machine.sukuyo.chart import SukuyoBirth, lodge_number
 from sky_machine.sukuyo.data import DISTANCES, LODGES, RELATIONS, TEMPERAMENTS
+from sky_machine.sukuyo.lunar_table import OTHER_NUMBERS_2033, OTHER_STARTS
 from sky_machine.sukuyo.relationships import distance, relation
 
 from .test_sukuyo_people import people
@@ -44,6 +52,10 @@ def articles(html: str) -> dict[str, str]:
 
 MAIN = PAGE.split("<main>")[1].split("</main>")[0]
 ARTICLES = articles(MAIN)
+FINDER = PAGE.split('<section class="finder"')[1].split("</section>")[0]
+CALC = PAGE.split('<script id="calc">')[1].split("</script>")[0]
+#: The days for which the page takes a date.
+FIRST, LAST = date(1900, 1, 1), date(2100, 12, 31)
 PAIRS = PAGE.split('<section class="pairs"')[1].split("</section>")[0]
 
 
@@ -175,8 +187,97 @@ def test_the_page_opens_as_one_file_without_any_request() -> None:
 
 
 def test_every_reading_shows_without_the_script() -> None:
-    hidden = [attrs.get("id") for _, attrs in tags() if "hidden" in attrs]
-    assert hidden == ["toggle"]  # the button does nothing without the script, which shows it
+    hidden = {attrs.get("id") for _, attrs in tags() if "hidden" in attrs}
+    outside = [name for name in hidden if f'id="{name}"' not in FINDER]
+    assert "finder" in hidden and outside == [
+        "toggle"
+    ]  # both do nothing without the script, which shows them
+    assert "아래에 모든 풀이가 보입니다" in PAGE.split("<noscript>")[1].split("</noscript>")[0]
+
+
+# ── the birthday ──
+def test_the_table_in_the_page_is_the_calendar_of_the_engine() -> None:
+    code = "".join(re.findall(r"'(\w+)'", CALC.split("const MONTHS = [")[1].split("]")[0]))
+    start, months = FIRST, []
+    for letter in code:
+        number = ord(letter.lower()) - ord("a")
+        length = 30 if number >= 12 else 29
+        months.append((start, number % 12 + 1, length, letter.isupper()))
+        start += timedelta(days=length)
+    assert months == [(m.start, m.month, m.length, m.leap) for m in MONTHS if FIRST <= m.start <= LAST]
+    assert start > LAST
+    first = re.findall(r"\d+", CALC.split("const FIRST = [")[1].split("]")[0])
+    assert [int(n) for n in first] == [lodge_number(month, 1) for month in range(1, 13)]
+    numbers = re.findall(r"'([\d-]+)': (\d+)", CALC.split("OTHER_NUMBERS = {")[1].split("}")[0])
+    assert {day: int(n) for day, n in numbers} == OTHER_NUMBERS_2033
+    starts = re.findall(r"'([\d-]+)': '([\d-]+)'", CALC.split("OTHER_STARTS = {")[1].split("}")[0])
+    assert dict(starts) == {ours: theirs for ours, (theirs, _) in OTHER_STARTS.items() if ours >= "1900"}
+
+
+def run(script: str) -> Any:
+    """Run the calculation of the page itself; Node is not needed for anything else here."""
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node is not installed")
+    done = subprocess.run([node, "-"], input=CALC + script, capture_output=True, encoding="utf-8", check=True)
+    return json.loads(done.stdout)
+
+
+def test_the_page_gives_the_lodge_of_the_engine_on_every_day() -> None:
+    found = run("""
+        const out = [];
+        for (let day = sukuyo.toDay(1900, 1, 1); day <= sukuyo.toDay(2100, 12, 31); day++) {
+          const { lodge, others } = sukuyo.ofDay(day);
+          out.push([lodge, others.map((o) => [o.rule, o.lodge])]);
+        }
+        console.log(JSON.stringify(out));
+    """)
+    han = [name for name, *_ in LODGES]
+    assert len(found) == (LAST - FIRST).days + 1 == 73414
+    for days, (lodge_found, others) in enumerate(found):
+        birth = SukuyoBirth(FIRST + timedelta(days=days), (FIRST + timedelta(days=days),), None, False)
+        warnings = [[w["rule"], han.index(w["other_lodge"]["han"])] for w in birth.warnings()]
+        assert (lodge_found, others) == (birth.lodge, warnings), birth.day
+
+
+def test_the_page_gives_the_relation_of_the_engine_for_every_pair() -> None:
+    found = run("""
+        const all = [...Array(27).keys()];
+        console.log(JSON.stringify(all.map((a) => all.map((b) => sukuyo.relation(a, b)))));
+    """)
+    names = [name for _, name, *_ in DISTANCES]
+    for a in range(27):
+        for b in range(27):
+            apart = distance(a, b)
+            band = names.index(apart["band"]["name"]) if apart["band"] else None
+            assert found[a][b] == {"pair": relation(a, b)["ja"], "steps": apart["steps"], "band": band}
+
+
+def test_only_real_dates_are_taken() -> None:
+    dates = [
+        (1900, 2, 29),
+        (2000, 2, 29),
+        (2023, 4, 31),
+        (1990, 13, 1),
+        (1990, 0, 1),
+        (1990, 5, 7),
+        (50, 1, 1),
+    ]
+    found = run(f"console.log(JSON.stringify({json.dumps(dates)}.map((d) => sukuyo.toDay(...d) !== null)));")
+    assert found == [False, True, False, False, False, True, False]
+
+
+def test_a_birthday_is_neither_kept_nor_sent() -> None:
+    assert "저장하거나 보내지 않습니다" in plain(FINDER)
+    assert not re.search(
+        r"localStorage|sessionStorage|indexedDB|cookie|history\.|URLSearchParams|location\.search|serviceWorker",
+        PAGE,
+    )
+    inputs = [attrs for tag, attrs in tags() if tag == "input"]
+    assert inputs and all(attrs["autocomplete"] == "off" and "name" not in attrs for attrs in inputs)
+    for attrs in inputs:
+        assert f'<label for="{attrs["id"]}">' in FINDER
+        assert attrs["inputmode"] == "numeric" and f"{attrs['id']}-error" in (attrs["aria-describedby"] or "")
 
 
 def test_the_page_says_what_sukuyo_is_not() -> None:

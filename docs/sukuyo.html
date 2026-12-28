@@ -55,7 +55,45 @@ a { color: inherit; }
 article:focus { outline: none; }
 [hidden] { display: none !important; }
 
-.intro { max-width: 40rem; margin: .625rem 0 1.5rem; }
+.intro { max-width: 40rem; margin: 1.5rem 0; }
+
+/* 생일로 찾기 */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.finder { max-width: 40rem; margin-top: 1rem; }
+.finder p { margin: 0; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .375rem .5rem; }
+.ask label, .ask p { grid-column: 1 / -1; }
+label { font-weight: 600; }
+input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 .75rem;
+  border: 1px solid var(--soft);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+}
+input::placeholder { color: var(--soft); opacity: 1; }
+input[aria-invalid="true"] { border-width: 2px; border-color: var(--ink); }
+.go { margin: 0; padding: 0 1.25rem; border-color: var(--on); background: var(--on); color: var(--on-ink); font-size: 1rem; font-weight: 600; }
+.go:hover { background: var(--on); opacity: .88; }
+.error { font-weight: 600; }
+.error:empty, .open:empty { display: none; }
+.hint { color: var(--soft); font-size: .8125rem; line-height: 1.6; }
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; margin-top: 1rem; }
+.tabs button { margin: 0; padding: .5rem .375rem; font-size: .9375rem; line-height: 1.35; }
+.tabs [aria-selected="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.panel { padding: 1.25rem 0 .5rem; }
+.panel p + p, .panel h2 + p, .panel h2 + div { margin-top: .625rem; }
+.panel .ask p { margin-top: 0; }
+.panel h2 { font-size: 1.25rem; }
+.found { display: flex; align-items: center; gap: 1rem; margin-bottom: .625rem; }
+.found .han { color: var(--mark); font-size: 3.5rem; line-height: 1.1; }
+.found h2 + p { margin-top: .125rem; }
+.more { font-weight: 600; text-underline-offset: .25em; }
+#two { margin-top: 1.25rem; }
 
 /* 27숙 고르기: 휴대폰은 아홉 칸씩 세 줄, 넓은 화면은 옆에 세 칸씩 아홉 줄 */
 .pick ol {
@@ -149,7 +187,7 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
   .turn { margin-bottom: 1rem; }
 }
 @media print {
-  .pick, .turn { display: none; }
+  .pick, .turn, .finder { display: none; }
   article[hidden] { display: block !important; }
 }
 </style>
@@ -157,6 +195,57 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
 <body>
   <header>
     <h1>숙요 27숙</h1>
+
+    <section class="finder" id="finder" aria-label="생일로 찾기" hidden>
+      <div class="ask">
+        <label for="me">내 생년월일</label>
+        <input id="me" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 19900507" aria-describedby="me-error me-hint">
+        <button type="button" class="go" data-for="me">보기</button>
+        <p class="error" id="me-error"></p>
+        <p class="hint" id="me-hint">양력 생일을 넣어 주세요. 음력만 안다면 먼저 양력으로 바꿔 주세요. 생일은 이 브라우저 안에서만 계산하고 저장하거나 보내지 않습니다.</p>
+      </div>
+      <p class="vh" role="status" id="say"></p>
+
+      <div id="results" hidden>
+        <div class="tabs" role="tablist" aria-label="무엇을 볼까요">
+          <button type="button" role="tab" id="tab-lodge" aria-controls="panel-lodge">내 숙</button>
+          <button type="button" role="tab" id="tab-two" aria-controls="panel-two">두 사람</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-lodge" aria-labelledby="tab-lodge">
+          <div class="found">
+            <span class="han" lang="ja" id="my-han"></span>
+            <div>
+              <h2>내 숙은 <span id="my-lodge"></span>입니다</h2>
+              <p class="soft" id="my-date"></p>
+            </div>
+          </div>
+          <p class="open" id="my-others"></p>
+          <p><a class="more" id="my-link" href="#lodge-01-bo">풀이 읽기</a></p>
+          <p class="hint">한국과 일본 밖에서 태어났거나 자정 무렵에 태어났다면 다른 숙일 수도 있습니다.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-two" aria-labelledby="tab-two" hidden>
+          <div class="ask">
+            <label for="other">상대의 생년월일</label>
+            <input id="other" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 19880621" aria-describedby="other-error other-hint">
+            <button type="button" class="go" data-for="other">보기</button>
+            <p class="error" id="other-error"></p>
+            <p class="hint" id="other-hint">양력 생일을 넣어 주세요. 이 생일도 저장하거나 보내지 않습니다.</p>
+          </div>
+          <div id="two" hidden>
+            <h2 id="two-name"></h2>
+            <p class="soft"><span id="two-steps"></span>. 내 숙은 <span id="two-me"></span>, 상대의 숙은 <span id="two-other"></span>입니다.</p>
+            <p class="open" id="two-others"></p>
+            <p id="two-text"></p>
+            <p id="two-band"></p>
+            <p><a class="more" id="two-link" href="#lodge-01-bo">상대의 숙 풀이 읽기</a></p>
+            <p class="hint">관계의 이름은 결말을 정하지 않습니다. 이 풀이가 어디에서 왔는지는 아래 <a href="#pairs">관계와 거리</a>에 적었습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="soft">스크립트가 꺼져 있어 생일로 숙을 찾을 수 없습니다. 대신 아래에 모든 풀이가 보입니다.</p></noscript>
     <p class="intro">숙요(宿曜)는 옛 음력 달력으로 날마다 27숙 가운데 하나를 정하고, 태어난 날의 숙으로 사람을 읽는 점성술입니다. 인도에서 시작해 중국의 『숙요경』을 거쳐 일본에 전해졌습니다.</p>
   </header>
 
@@ -901,6 +990,102 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
     </div>
   </div>
 
+<script id="calc">
+// 양력 날짜로 숙을 찾고, 두 숙의 관계를 센다. 화면과는 상관없는 계산만 둔다.
+// 표와 규칙은 엔진(src/sky_machine/sukuyo)에서 왔다. tests/test_sukuyo_page.py가 엔진과 같은지 확인한다.
+const sukuyo = (() => {
+  // 1900-01-01부터 이어지는 옛 음력의 달. a~l은 29일인 1~12월, m~x는 30일인 1~12월, 대문자는 윤달.
+  const MONTHS = [
+    'xancdqfstHuvkxancdqfshuvwlmbodergtivwxancpeErgtivwlmncpefshujwlmnodqfgtivkxanodPergtivkxancpqfsh',
+    'ujwlmbodqfshuvkxanBcpershuvkxancdqfshuvwlmboderFgtuvkxmboderghuvkxmncpefshivkxmncpqEfshujkxmbope',
+    'rgtivkxancpershujwlmbBodqrgtujwlmbcpergtuvkxancdqfsGtujwxancdqfgtujwxmboderghujwxmbopeErghujwxan',
+    'odqfshujkxmbodqrgtivklmbopDqfstivkxabodqfstivwlmbcpergtujwxanBcpefstivwxancdqfgtivwxanoderFgtivw',
+    'lmnoderghujwlmnodqfshivkxanodqQfshujkxancpqfstivkxabodqfstivwlmbcOdqfshuvwlmbcpefshuvwlmncdqfgSh',
+    'uvkxmncdqfgtivkxmncperghujwlmncpqfRghujwlmbopershujkxancpershuvkxabodPergtujwxabodergtuvkxmbcpef',
+    'shuvkxmnBcpefshujwxmbodqfgtivkxmncpergGtivkxmboperghujwlmbopergtivkxancpeQrgtivkxancdqrgtujwxabo',
+    'dergtujwxmbcOdergtivwxancpefshujwxmbodqfgtHujwxanodqfgtivkxanodqfshujwlmbodqrFshujwlmbodqfstivkx',
+    'ancdqfstivwlmbodDqfshuvwlmbodergtivwxancpefshivwxanoCpefshivwlmncpqfgtivkxanodqfsGtivkxancpershu',
+    'jwlmbcpqfshuvkxancdqErgtuvkxancdqfshuvwlmboderghuvwlmncpDerghuvkxmncpefshivkxmncpergtHujkxmboper',
+    'gtivklmncpershujwlmbcperRgtujwlmbcpergtujwxancdqfgtujwxmbodDqfgtujwxmboderghujwxmbopefshivJwxano',
+    'dqfshivkxanodqrgtivklmboperFstivkxabodqfstivwlmbcpergtujwxancdqEfstivwxancdqfgtivwxanoderghujwxa',
+    'noCperghujwlmnodqfshivkxanodqrgtHujkxancpqfshuvkxabodqfstivwlmbcpeErshuvwlmbcpefshuvwlmncdqfgtiv',
+    'wlmnodDqfgtivkxmncperghujwlmncpqfshivkxanBopergtivkxancpershuvklmbodqfsGtujwxabodergtuvkxmbcpefs',
+    'huvkxmncdqEfshujwxmbodqfgtivkxmboperghujwlmboOperghujwlmbopergtivkxancpergtuIvkxancdqfstujwlmbod',
+    'ergtujwxancpeErgtivwxancpefshujwxmbodqfgtivkxmbopDqfgtivkxanodqfshujwlmbodqrgtivkxanBodqfstivkxa',
+    'ncdqfstivwlmboderFshuvwlmbodergtivwxancpefshivwxanodqEfshivwlmncpqfgtijwxancpqfshujwlmboCpershuj',
+    'wlmbcpershuvkxancdqfshuvwKxancdqfshuvwlmboderghuvkxmncpefRghuvkxmncpefshivkxmncpergtijwlmncpqErg',
+    'tivklmbopershujwlmbcpershuvkxanBcpergtujwxancdqfgtujwxmbodergGtivwxmboderghujwxmbopefshivkxmbope',
+    'QfshivkxanodqrgtivklmbodqrgtujwlmbcOdqfstivwlmbcpergtivwxancdqfgtTivwxancdqfgtivwxanoderghujwxan',
+    'odqfRghujwlmnodqfshivkxanodqfstijwlmbodPqfshuvklmbodqfstivwlmbcpefstivwxancCpefshuvwlmncdqfgtivw',
+    'lmncpergGtivkxmncperghujwlmncpqfshivkxancpqErgtivkxancpershujwlmbodqfshuvkxmbcpDergtuvkxmbcpefsh',
+    'uvkxmncdqfgtHujwxmbodqfgtivkxmboperghujwlmboperRghujwlmbodqrgtivkxancpergtujwlmbodDqfstujwlmbode',
+    'rgtujwxancpefshujwxmboCpefshujwxmbodqfgtijwxanopergGtivkxanodqfshujwlmbodqrgtivkxancdqQfstivkxan',
+    'cdqfstivwlmbodergtivwxancpDerghuvwxancpefshivwlmnodqfgtHivwlmncpergtijwxancpqfshujwlmbodqfRshujw',
+    'lmbcpershuvkxancdqfshuvwlmbodDqfshuvwlmboderghuvkxmncpefshivwlmnoCpefshivkxmncpergtijwl',
+  ].join('');
+  // 음력 1~12월 초하루의 숙(昴이 0)
+  const FIRST = [22, 24, 26, 1, 3, 5, 8, 11, 13, 15, 18, 20];
+  // 규칙으로 정해지지 않는 2033~2034년의 달: 초하루와, 다르게 세었을 때의 달 이름
+  const OTHER_NUMBERS = {
+    '2033-08-25': 7, '2033-09-23': 8, '2033-10-23': 9, '2033-11-22': 10, '2033-12-22': 12, '2034-01-20': 1,
+  };
+  // 달이 바뀌는 때가 자정에 가까워 초하루가 하루 다를 수 있는 달
+  const OTHER_STARTS = {
+    '2044-11-19': '2044-11-20', '2051-11-03': '2051-11-04', '2074-08-23': '2074-08-22', '2097-01-14': '2097-01-13',
+  };
+  const PAIRS = ['mei', 'eishin', 'yusui', 'ankai', 'kisei', 'kisei', 'ankai', 'yusui', 'eishin'];
+
+  const number = (iso) => Date.parse(iso) / 864e5;
+  const months = [];
+  let start = number('1900-01-01');
+  for (const c of MONTHS) {
+    const n = c.toLowerCase().charCodeAt(0) - 97;
+    months.push({ start, month: (n % 12) + 1, length: n < 12 ? 29 : 30, leap: c < 'a' });
+    start += n < 12 ? 29 : 30;
+  }
+  const lodge = (month, day) => (FIRST[month - 1] + day - 1) % 27;
+
+  // 없는 날짜는 null. 범위는 inRange로 따로 본다.
+  function toDay(y, m, d) {
+    const t = new Date(Date.UTC(y, m - 1, d));
+    return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t / 864e5 : null;
+  }
+  const inRange = (y) => y >= 1900 && y <= 2100;
+
+  // 그날의 숙과, 달력이 갈리는 날이면 다를 수 있는 숙들
+  function ofDay(day) {
+    const i = months.findIndex((m) => day < m.start + m.length);
+    const { start, month, leap } = months[i];
+    const own = lodge(month, day - start + 1);
+    const others = [];
+    const add = (rule, other) => { if (other !== own) others.push({ rule, lodge: other }); };
+    if (leap) add('leap_month', lodge((month % 12) + 1, day - start + 1));
+    for (const [iso, other] of Object.entries(OTHER_NUMBERS)) {
+      if (number(iso) === start) add('leap_month_2033', lodge(other, day - start + 1));
+    }
+    for (const [ours, theirs] of Object.entries(OTHER_STARTS)) {
+      const here = number(ours);
+      const there = number(theirs);
+      const k = months.findIndex((m) => m.start === here);
+      if (day < Math.min(here, there) || day >= here + months[k].length) continue;
+      if (day >= there) add('future_new_moon', lodge(months[k].month, day - there + 1));
+      else add('future_new_moon', lodge(months[k - 1].month, months[k - 1].length + 1));
+    }
+    return { lodge: own, others };
+  }
+
+  // 관계 이름, 가까운 쪽으로 센 칸 수, 거리(0 근거리, 1 중거리, 2 원거리, 없으면 null)
+  function relation(a, b) {
+    const step = (b - a + 27) % 27;
+    const steps = Math.min(step, 27 - step);
+    const pair = steps === 9 ? 'gotai' : PAIRS[step % 9];
+    return { pair, steps, band: steps % 9 === 0 ? null : steps <= 4 ? 0 : steps <= 8 ? 1 : 2 };
+  }
+
+  return { toDay, inRange, ofDay, relation };
+})();
+</script>
+
 <script>
 // 스크립트가 꺼져 있으면 모든 풀이가 보인다. 켜져 있으면 숙 하나와 관계 하나만 보이고, 주소의 #으로 고른다.
 (() => {
@@ -943,6 +1128,15 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
   }
 
   addEventListener('hashchange', open);
+  // 주소가 이미 그 숙이면 hashchange가 일어나지 않으므로 직접 연다.
+  function go(hash) {
+    if (location.hash === hash) open();
+    else location.hash = hash;
+  }
+  addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) open();
+  });
 
   toggle.addEventListener('click', () => {
     lodges.all = !lodges.all;
@@ -955,10 +1149,142 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
   addEventListener('keydown', (e) => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     const g = document.activeElement.closest('.pairs') ? pairs : lodges;
-    if (!step || g.all || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!step || g.all || e.target.closest('.finder') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    location.hash = g.articles[(g.current + step + g.articles.length) % g.articles.length].id;
+    go('#' + g.articles[(g.current + step + g.articles.length) % g.articles.length].id);
   });
+
+
+  // 생일로 찾기. 넣은 날짜는 이 변수에만 있고, 저장하거나 주소에 적지 않는다.
+  const $ = (id) => document.getElementById(id);
+  const dates = {};
+  const BANDS = ['근거리', '중거리', '원거리'];
+  const WHY = {
+    leap_month: '윤달은 세는 법이 하나가 아닙니다.',
+    leap_month_2033: '이 무렵은 옛 음력의 달을 정하는 법이 갈립니다.',
+    future_new_moon: '달이 바뀌는 때가 자정에 너무 가까워 확실하지 않습니다.',
+  };
+  const han = (i) => lodges.links[i].querySelector('.han').textContent;
+  const korean = (i) => lodges.links[i].querySelector('.han + span').textContent;
+  const name = (i) => `${korean(i)}(${han(i)})`;
+  const stepsText = (r) => `${r.band === null ? '거리 없음' : BANDS[r.band]} ${r.steps}칸`;
+
+  function setName(id, i) {
+    const mark = document.createElement('span');
+    mark.lang = 'ja';
+    mark.textContent = han(i);
+    $(id).replaceChildren(`${korean(i)}(`, mark, ')');
+  }
+
+  function othersText(found) {
+    if (!found.others.length) return '';
+    const names = [...new Set(found.others.map((o) => name(o.lodge)))].join(', ');
+    return `다른 숙일 수도 있습니다: ${names}. ${WHY[found.others[0].rule]}`;
+  }
+
+  // "19900507", "1990.5.7", "1990년 5월 7일"을 모두 읽는다. 돌려주는 값은 날짜나 안내 문장이다.
+  function read(text) {
+    const value = text.normalize('NFKC').trim();
+    if (!value) return { error: '날짜를 넣어 주세요. 예: 19900507' };
+    const parts = value.match(/^(\d{4})(\d\d)(\d\d)$/) || value.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*$/);
+    if (!parts) return { error: '연도 네 자리, 월 두 자리, 일 두 자리를 이어서 넣어 주세요. 예: 19900507' };
+    const [y, m, d] = parts.slice(1).map(Number);
+    if (!sukuyo.inRange(y)) return { error: '1900년부터 2100년까지의 날짜만 볼 수 있습니다.' };
+    const day = sukuyo.toDay(y, m, d);
+    if (day === null) return { error: `${y}년 ${m}월 ${d}일은 없는 날짜입니다. 다시 확인해 주세요.` };
+    return { text: `${y}년 ${m}월 ${d}일`, ...sukuyo.ofDay(day) };
+  }
+
+  function drawMine() {
+    const { me } = dates;
+    $('my-han').textContent = han(me.lodge);
+    setName('my-lodge', me.lodge);
+    $('my-date').textContent = me.text;
+    $('my-others').textContent = othersText(me);
+    $('my-link').href = '#' + lodges.articles[me.lodge].id;
+    $('my-link').textContent = `${korean(me.lodge)} 풀이 읽기`;
+  }
+
+  function drawTwo() {
+    const { me, other } = dates;
+    $('two').hidden = !other;
+    if (!other) return;
+    const r = sukuyo.relation(me.lodge, other.lodge);
+    const article = $('pair-' + r.pair);
+    $('two-name').textContent = article.querySelector('h3').textContent;
+    $('two-steps').textContent = stepsText(r);
+    setName('two-me', me.lodge);
+    setName('two-other', other.lodge);
+    const open = othersText(other);
+    const mayDiffer = me.others.length || other.others.length;
+    $('two-others').textContent = (open && `상대는 ${open} `) + (mayDiffer ? '숙이 다르면 관계도 달라질 수 있습니다.' : '');
+    $('two-text').textContent = article.querySelector('p:not(.steps)').textContent;
+    $('two-band').textContent = r.band === null ? '' : article.querySelectorAll('dd')[r.band].textContent;
+    $('two-link').href = '#' + lodges.articles[other.lodge].id;
+    pairs.current = pairs.articles.indexOf(article);
+    draw(pairs);
+  }
+
+  const SAY = {
+    me: () => `내 숙은 ${name(dates.me.lodge)}입니다. ${othersText(dates.me)}`,
+    other: () => `${$('two-name').textContent}. ${$('two-steps').textContent}. ${$('two-others').textContent}`,
+  };
+
+  function drawResults() {
+    $('results').hidden = !dates.me;
+    if (!dates.me) return;
+    drawMine();
+    drawTwo();
+  }
+
+  function submit(id) {
+    const input = $(id);
+    const found = read(input.value);
+    $(id + '-error').textContent = found.error || '';
+    input.setAttribute('aria-invalid', String(!!found.error));
+    dates[id] = found.error ? null : found;
+    if (id === 'me' && dates.me) {
+      lodges.current = dates.me.lodge;
+      draw(lodges);
+    }
+    drawResults();
+    $('say').textContent = found.error || SAY[id]();
+    if (found.error) input.focus();
+    else input.parentElement.querySelector('.go').focus({ preventScroll: true }); // 휴대폰의 자판을 닫는다
+  }
+
+  for (const button of document.querySelectorAll('.go')) {
+    const id = button.dataset.for;
+    button.addEventListener('click', () => submit(id));
+    $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) submit(id); });
+    $(id).addEventListener('input', () => {
+      $(id + '-error').textContent = '';
+      $(id).removeAttribute('aria-invalid');
+    });
+  }
+
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function choose(tab) {
+    for (const t of tabs) {
+      t.setAttribute('aria-selected', String(t === tab));
+      t.tabIndex = t === tab ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = t !== tab;
+    }
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => choose(tab));
+    tab.addEventListener('keydown', (e) => {
+      const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      choose(next);
+      next.focus();
+    });
+  });
+  choose(tabs[0]);
+
+  $('finder').hidden = false;
 
   toggle.hidden = false;
   draw(lodges);
