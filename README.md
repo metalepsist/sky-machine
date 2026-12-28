@@ -1,5 +1,7 @@
 # sky-machine
 
+![Star chart in woodblock print style: a full moon inside a brass astrolabe ring with the twelve zodiac signs, under a vermilion arc](assets/banner.webp)
+
 The purpose of sky-machine is to implement mundane astrology, the branch of astrology that reads the fortunes of nations and companies and the course of eras rather than the life of one person.
 Today it calculates the sky events such readings start from: planetary cycles, sign changes, eclipses and retrogrades ([Sky events](#sky-events)). The general `event` mode casts a chart for the moment a nation or a company was founded. There is no dedicated mode yet for nations or companies, or for their fortunes in a given year.
 
