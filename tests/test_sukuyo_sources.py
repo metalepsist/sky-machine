@@ -133,7 +133,9 @@ def test_a_class_is_explained_when_asked_and_never_as_a_verdict(name: str) -> No
         assert "두 갈래 가운데 하나를 골라" in never
     elif title is None:
         first, reading = reading.split("\n\n", 2)[1:]
-        assert first.startswith("**물을 때 밝힌다**: 성격 풀이에는 숙 이름만 적고 이 문단은 옮기지 않는다. ")
+        assert first.startswith(
+            "**물을 때 밝힌다**: 성격 풀이에는 숙 이름과 한자만 적고 이 문단은 옮기지 않는다. "
+        )
         assert "책마다 다르게 적혀 있다" in first and not re.search("急速|猛惡|毒害|경조", first + reading)
     else:
         assert "밝힌다**" not in today

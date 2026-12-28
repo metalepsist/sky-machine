@@ -86,8 +86,7 @@ wording for today**, not a quotation. The old lines are harsh: use them as backg
 | 婁 누 | quick | many skills, knows remedies, conscientious at work | organised and helpful |
 | 胃 위 | not settled: the lists differ | bold, strong appetites, many followers and many opponents | independent and forceful, picks battles |
 
-Two different lodges are both 위 in Korean, 危 and 胃: write the character, except in the form of a character reading, where 危 has its class beside it
-and 胃 has none. The table is an overview. For anything about
+Two different lodges are both 위 in Korean, 危 and 胃: always write the character. The table is an overview. For anything about
 a person go to the file of the lodge, not to the table and not to a memory of some book.
 
 ### Source files for single lodges
@@ -136,7 +135,7 @@ The files do not repeat the rules for using them; these hold for all. Each file 
     someone. No trait comes from the class name.
   - In a compatibility reading name the class only if you describe that person's character. Then the character reading's silence does not
     hold: add its meaning, both halves for 輕躁, and that it is an old sorting and not a verdict.
-- **胃: no class.** The books put 위 胃 in different groups. A character reading writes the lodge name alone, and is taken from the lodge's own entry
+- **胃: no class.** The books put 위 胃 in different groups. A character reading writes `위숙(胃)` without a class, and is taken from the lodge's own entry
   alone. The engine gives 急速 (quick) as its `classic_temperament`, after one list out of four: never pass that on as the person's group, and
   take nothing from the lines on 急速 or 猛惡. Name the groups only when asked, and then all four lists.
 - **Two people, two files.** Each file speaks of one person, never of the pair. What is between them comes from the seats and the pair (sections 4
@@ -185,19 +184,34 @@ sentence, no offer. Only `warnings` come before it, in one or two short sentence
 lunar date there either (윤달 is enough, without its number), and do not call one way of counting the usual one.
 
 1. `## 명숙`: one line, lodge name / class name in Hangul with the characters in brackets: 안중(安重), 화선(和善), 강유(剛柔), 독해(毒害), 맹악(猛惡),
-   급속(急速), 경조(輕躁). 柳 is written 류숙 in this form and only here; every other lodge as in the engine's `ko`. For 胃 the line is `위숙` and nothing more.
+   급속(急速), 경조(輕躁). 柳 is written 류숙 in this form and only here; every other lodge as in the engine's `ko`. The two called 위숙 carry their character:
+   `위숙(危) / 경조(輕躁)`, and for 胃 `위숙(胃)` and nothing more.
 2. `## 풀이`: three paragraphs of prose, each of two to four sentences, with an empty line between them and no headings, bold or lists.
    - **First:** a warm or strong side. Start with 당신은 and say it straight to the person ("당신은 … 사람입니다"), then how it shows on an
-     ordinary day and what it costs when it goes too far.
+     ordinary day. The file says how, or whether, to show here what it costs when it goes too far.
    - **Second:** the side that rubs against the first. Say when it comes out, what the other person sees, and where the two collide.
-   - **Third:** one thing to say or do at once, for a moment from the second or the first paragraph. Name the moment, give the words
-     to say or the small act, and why it helps.
+   - **Third:** one thing to say or do at once, for a moment from the second or the first paragraph. Make the moment
+     clear, and say in passing why it helps. Whether it is words, an act, a rule, a question or something not to do stands in the file.
 3. `## 인물들`: under `### 실존 인물` one or two names, separated by a comma; under `### 픽셔널 캐릭터` one or two as 『작품』의 이름. Take them from
-   the table in the file, first those that no note below the table concerns.
+   the table in the file, first those that no note below the table concerns, and two characters from two works if the table has two.
 
 **Where the content comes from.** Layer 4 of the lodge's own file: two or three rows that pull against each other, their column 지나칠 때, 관계에서,
-and one of 해볼 것. Turn them into scenes in your own words; do not copy the rows, and do not hedge each line. The list 말하지 않는다 is binding. One
-aside on what was said in old times ("옛날에는 … 했다고도 했으니") is allowed, in plain Korean, from the bold lines of layer 2 on the lodge itself.
+and one of 해볼 것. Turn them into scenes in your own words, and do not hedge each line. The rows are notes: take the idea, not the wording,
+in the first sentence too. The lines in quotation marks in 해볼 것 are examples, so make up other words for another moment.
+
+**The shape of this lodge.** Each file has 풀이의 모양: how each paragraph is built, where the scenes play, and whether an old saying may be used.
+Follow it. Answers are written in separate conversations and cannot see each other; the shapes are dealt out so that the 27 do not sound alike.
+- Follow the shape without naming it. If the user told you about a situation, take the scenes and the thing to try from that instead.
+- Do not join the paragraphs with a hinge word. No paragraph starts with 그런데, 하지만, 다만, 그렇게, 이렇게, 문제는, 반면 or 정작, and the cost
+  in the first paragraph is not brought in by 다만 or 하지만. Do not put another stock word in their place: start with the thing itself.
+- Not the frame "당신은 …인데, 상대는 …고 느낍니다", nor "…가 먼저 나오려 하면", nor a last sentence that says what the other person then knows.
+- Show the clash and do not announce it: no "두 마음이 여기서 부딪칩니다".
+- An old saying only where the file allows one, only that one, and not in the frame "옛날에는 … 했으니". Never pass on a phrase about the
+  class (1-나, 1-라) as an old saying about the lodge.
+
+**말하지 않는다 is binding, in other words too.** What the list keeps until the user asks for the original stays out of the reading altogether: no
+paraphrase, no hint, no version with the telling word (parents, money, illness) left out, and not as an old saying. Before you send, hold
+each sentence against the list and ask what a person would hear in it.
 
 **Left out, until the user asks:** tables, lines in Chinese, what sukuyo is, the lunar date, the meaning of the class name and the harsh old
 line, the note that the people are not alike, the note that everyone born that day has the same lodge, and which words are old and which are ours.
@@ -226,7 +240,8 @@ In another language keep the order and the headings' levels, and translate the h
 ```
 
 Learn the order, the length and the tone from it, not its sentences. Its scenes (남겨 둔 몫, 달라지는 목소리, 시키는 말, "이렇게 할게요") belong to 柳:
-use none of them for another lodge, and do not build your sentences on its pattern ("한번 …하면", "그런데 그 다정한 사람이", "다음에 … 걸리거든").
+use none of them for another lodge, and do not build your sentences on its pattern ("한번 …하면", "그런데 그 다정한 사람이", "옛날에는 … 했으니",
+"다음에 … 걸리거든", "… 대신에 …라고 해보세요"). Where the model and 풀이의 모양 differ, the file decides.
 For 柳 too write a new answer from its file.
 
 ## 4. The nine seats (classic)
