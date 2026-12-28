@@ -80,7 +80,7 @@ from .ziwei.relationships import ziwei_compatibility
 from .ziwei.timing import ziwei_year
 from .zodiac import SIGNS, sign_of, whole_sign_house
 
-__version__ = "4.10.0"
+__version__ = "4.11.0"
 
 __all__ = [
     "Facing",
