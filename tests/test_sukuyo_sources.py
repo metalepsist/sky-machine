@@ -14,6 +14,9 @@ LAYERS = ["## 1층. 한문 원문", "## 2층. 한국어 번역", "## 3층. 낙�
 FILES = [name for name in reference_names() if name.startswith("sukuyo-lodge-")]
 GUIDE = read_reference("sukuyo")
 HARSH = "독해|잔인|악한|악독|사나|사납|모질|독하|독한|해치|해로|毒|慘|惡性"
+#: Classes whose old name speaks of harm: the reading says the name first. Add 猛惡 with its first file.
+HARSH_CLASSES = {"毒害": '毒害(독해)이고, 글자 뜻은 "독"과 "해침"이다'}
+NO_VERDICT = "그 사람에 대한 판정이 아니다"
 
 
 def layers(name: str) -> list[str]:
@@ -68,14 +71,57 @@ def test_every_mark_has_its_row_and_every_modern_line_its_ground(name: str) -> N
 
 
 @pytest.mark.parametrize("name", FILES)
-def test_harsh_words_stay_out_of_the_reading(name: str) -> None:
+def test_two_or_three_things_to_try_each_with_situation_and_ground(name: str) -> None:
+    text, _, _, today = layers(name)
+    people = "".join(re.findall(r"\*\*(.+?)\*\*", re.sub(r"〔\d+〕", "", quotes(text))))
+    tips = today.split("- **해볼 것** (상황에 맞는 하나만):\n")[1].split("\n\n")[0].splitlines()
+    assert 2 <= len(tips) <= 3
+    situations = []
+    for tip in tips:
+        match = re.fullmatch(r"  - ([^:]+때): (.+) \(근거: ([^()]+)\)", tip)
+        assert match, tip
+        situations.append(match[1])
+        for phrase in match[3].split(", "):
+            assert phrase in people, phrase
+    assert len(set(situations)) == len(tips)
+
+
+def test_no_two_lodges_share_a_thing_to_try() -> None:
+    tips = [tip for name in FILES for tip in re.findall(r"(?m)^  - [^:]+: (.+) \(근거", layers(name)[3])]
+    assert len(tips) == len(set(tips)) >= 2 * len(FILES)
+
+
+@pytest.mark.parametrize("name", FILES)
+def test_a_harsh_class_is_said_first_and_never_as_a_verdict(name: str) -> None:
     today = layers(name)[3]
     reading, never = today.split("말하지 않는다:")
+    title = next(title for title, _, _, members in TEMPERAMENTS if lodge(name) in members)
+    # The paragraph that names the class is the only place in the reading where its words may stand.
+    if title in HARSH_CLASSES:
+        first, reading = reading.split("\n\n", 2)[1:]
+        assert first.startswith("**먼저 밝힌다**: ")
+        assert HARSH_CLASSES[title] in first and NO_VERDICT in first
+        assert not re.search("慘毒|惡性|조심|위험", first)
+        assert "성격이나 판정으로 말하지 않는다" in never
+    else:
+        assert "먼저 밝힌다" not in today
     said = [cell for row in re.findall(r"(?m)^\| (.+) \|$", reading)[2:] for cell in row.split(" | ")[::2]]
     assert not re.search(HARSH, " ".join(said) + reading.split("- **관계에서**")[1])
     assert never.count("\n- ") >= 1
-    if lodge(name) in "参柳心尾":
-        assert "毒害, 慘毒, 惡性" in never
+
+
+def test_a_good_lodge_in_a_harsh_class_gets_no_invented_reason() -> None:
+    first = layers("sukuyo-lodge-16-shin")[3].split("\n\n")[1]
+    assert "좋은 말뿐이다" in first and "원문은 왜 이 분류에 넣었는지 말하지 않는다" in first
+
+
+def test_the_gap_in_the_manuscript_list_is_shown_not_filled() -> None:
+    for name in ("sukuyo-lodge-12-kaku", "sukuyo-lodge-15-bo"):
+        text, _, _, today = layers(name)
+        assert "> 凡觜奎〔" in text and "| 觜奎 | 觜角房奎 |" in text
+        assert "이름이 없다" in text.split("**1-나.")[1].split("\n")[0]
+        for row in re.findall(r"(?m)^\| .*(?:柔輭溫良|愛典教).*$", today):
+            assert "이름이 없음" in row
 
 
 def test_a_temperament_has_one_text_in_all_its_files() -> None:

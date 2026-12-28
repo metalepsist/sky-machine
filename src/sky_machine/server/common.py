@@ -15,14 +15,20 @@ _GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search?name={}&count=1&f
 
 #: Sukuyo files that both servers may read besides the guide. A fixed list: add a new file here.
 SUKUYO_FILES = (
+    "sukuyo-lodge-01-bo",
     "sukuyo-lodge-02-hitsu",
+    "sukuyo-lodge-03-shi",
     "sukuyo-lodge-04-shin",
     "sukuyo-lodge-07-ryu",
     "sukuyo-lodge-10-yoku",
+    "sukuyo-lodge-12-kaku",
+    "sukuyo-lodge-14-tei",
+    "sukuyo-lodge-15-bo",
     "sukuyo-lodge-16-shin",
     "sukuyo-lodge-17-bi",
     "sukuyo-lodge-19-to",
     "sukuyo-lodge-24-heki",
+    "sukuyo-lodge-25-kei",
     "sukuyo-sources",
 )
 
