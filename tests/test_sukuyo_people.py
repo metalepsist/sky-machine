@@ -79,6 +79,7 @@ def test_the_guide_has_the_rules_for_people() -> None:
         "**Nobody from memory.**",
         "leave the people out unless the user asks",
         "can differ by medium or edition",
+        "**Character reading:** names only",
     ):
         assert rule in rules
     assert "People of the same lodge" in read_reference("sukuyo-lodge-01-bo")

@@ -14,7 +14,7 @@ LAYERS = ["## 1층. 한문 원문", "## 2층. 한국어 번역", "## 3층. 낙�
 FILES = [name for name in reference_names() if name.startswith("sukuyo-lodge-")]
 GUIDE = read_reference("sukuyo")
 HARSH = "독해|잔인|악한|악독|사나|사납|모질|독하|독한|해치|해로|毒|慘|惡性"
-#: Classes whose old name speaks of harm: the reading says the name first.
+#: Classes whose old name speaks of harm: explained to users who ask, only named in a character reading.
 HARSH_CLASSES = {
     "毒害": '毒害(독해)이고, 글자 뜻은 "독"과 "해침"이다',
     "猛惡": '猛惡(맹악)이고, 글자 뜻은 "사나움"과 "악함"이다',
@@ -114,24 +114,26 @@ def test_no_two_lodges_share_a_thing_to_try() -> None:
 
 
 @pytest.mark.parametrize("name", FILES)
-def test_a_harsh_class_is_said_first_and_never_as_a_verdict(name: str) -> None:
+def test_a_class_is_explained_when_asked_and_never_as_a_verdict(name: str) -> None:
     today = layers(name)[3]
     reading, never = today.split("말하지 않는다:")
     title = temperament(name)
+    asked = "**물을 때 밝힌다**: 성격 풀이에는 분류 이름만 적고 이 문단은 옮기지 않는다. "
     # The paragraph that names the class is the only place in the reading where its words may stand.
     if title in HARSH_CLASSES:
         first, reading = reading.split("\n\n", 2)[1:]
-        assert first.startswith("**먼저 밝힌다**: ")
+        assert first.startswith(asked)
         assert HARSH_CLASSES[title] in first and NO_VERDICT in first and HARSH_LINE in first
         assert not re.search("慘毒|惡性|조심|위험", first)
         assert "성격이나 판정으로 말하지 않는다" in never
     elif title == "輕躁":
         first, reading = reading.split("\n\n", 2)[1:]
-        assert first.startswith("**둘 다 밝힌다**: ") and "輕躁(경조)" in first
+        assert first.startswith(asked) and "輕躁(경조)" in first
         assert "가볍고 얕거나, 그렇지 않으면 곧고 평온하다" in first
         assert "두 갈래 가운데 하나를 골라" in never
     elif title is None:
         first, reading = reading.split("\n\n", 2)[1:]
+        assert first.startswith("**물을 때 밝힌다**: 성격 풀이에는 숙 이름만 적고 이 문단은 옮기지 않는다. ")
         assert "책마다 다르게 적혀 있다" in first and not re.search("急速|猛惡|毒害|경조", first + reading)
     else:
         assert "밝힌다**" not in today

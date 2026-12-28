@@ -34,7 +34,8 @@ if asked, and do not work them out yourself.
 
 ## 2. What is old and what is modern
 
-Keep the two apart in every reading. The output does it with the keys `classic` and `modern`.
+Keep the two apart. A character reading (form in section 3) is in our own words and does not mark them; everywhere else
+say which is which. The output does it with the keys `classic` and `modern`.
 
 | | In the *Xiuyao jing* | Modern Japanese sukuyo |
 | --- | --- | --- |
@@ -85,7 +86,8 @@ wording for today**, not a quotation. The old lines are harsh: use them as backg
 | 婁 누 | quick | many skills, knows remedies, conscientious at work | organised and helpful |
 | 胃 위 | not settled: the lists differ | bold, strong appetites, many followers and many opponents | independent and forceful, picks battles |
 
-Two different lodges are both 위 in Korean, 危 and 胃: always write the character. The table is an overview. For anything about
+Two different lodges are both 위 in Korean, 危 and 胃: write the character, except in the form of a character reading, where 危 has its class beside it
+and 胃 has none. The table is an overview. For anything about
 a person go to the file of the lodge, not to the table and not to a memory of some book.
 
 ### Source files for single lodges
@@ -113,32 +115,30 @@ The files do not repeat the rules for using them; these hold for all. Each file 
 | 1 Chinese text | A manuscript of 1817; the punctuation was added for these files and is not in it. 〔n〕 points to the list of characters that differ in the other text, **미정** marks what is not settled | when the user asks for the original, and to check a claim. Quote only what stands there, and name the uncertain characters |
 | 2 Korean translation | Our own, as harsh as the original | the same; when a line is quoted, say it is the old text and not a verdict |
 | 3 Nakshatra | An Indian text on people born with the **real** Moon there; most people of the lodge were not | only when the user asks about the nakshatra. **Never** a reason for anything about the person, never blended with the birth lodge. The user's own nakshatra comes from the Vedic chart |
-| 4 Reading for today | This guide's own wording, each line with the phrase it rests on. The column 지나칠 때 (when it goes too far) is not in the old text at all | the reading itself: two or three points, in the user's language and in your own words, tied together, not the rows copied. Name what goes too far for one point, not for each. Do not call it the old text. The list 말하지 않는다 (do not say) is binding |
+| 4 Reading for today | This guide's own wording, each line with the phrase it rests on. The column 지나칠 때 (when it goes too far) is not in the old text at all | the reading itself: two or three points, in the user's language and in your own words, tied together, not the rows copied. Do not call it the old text. The list 말하지 않는다 (do not say) is binding |
 
 - **Bold** in layers 1 and 2 is about people born under the lodge. All the rest is about what to do on a day of that
   lodge: it says nothing about a person, and is not for choosing a date.
 - Lines on wealth, children, rank or fame are old compliments, never a forecast.
-- **Harsh class: say it first.** When the old name of the class itself speaks of harm or evil, a character reading names it near the
-  start, before the traits, without being asked. It holds for 毒害 (참 参, 유 柳, 심 心, 미 尾) and 猛惡 (성 星, 장 張, 기 箕, 실 室).
-  Two to four short sentences: the name, what the characters mean (毒 poison, 害 harm; 猛 fierce, 惡 evil), that it is an old sorting
-  of the lodges and not a verdict on the person, and that the old text also has a harsh line about people born in the class. The
-  paragraph 먼저 밝힌다 in the file has the facts.
-  - Say the meaning straight. Not "a strong class", and not the engine's English gloss in its place. Do not frighten either: no
-    warning, no second reading of the name, and once is enough. Then go on to the traits, which do not come from the class name.
-  - Never shrink it to "only a name" or "only about days". That a harsh line on people exists is said in the reading, in a few words;
-    what it says (1-나) is quoted when the user asks for more, and shown whole when they ask for the original. In 参 and 室 the
-    lodge's own entry is harsh too: say that as well.
-  - Where the lines on people are good and the class is harsh (心, 張), say that the text gives no reason. Offer none: no hidden side,
-    no "it means strength".
-  - Never a judgement of the user or a partner: not "you are harmful", not "a cruel side", not a reason to be careful of someone.
-    In a compatibility reading name the class only if you describe that person's character.
-- **A class with two sides: say both.** The old text says of people born in 輕躁 (정 井, 항 亢, 여 女, 허 虚, 위 危) that they are light and
-  shallow, "or else" plain and even. A character reading gives the name, its meaning (light and restless) and both halves, in one or two sentences. Do
-  not choose one for the user, not even from the other lines of the lodge, and do not ask which one they are. The paragraph 둘 다 밝힌다 has the facts.
-- **胃: no class.** The books put 위 胃 in different groups. A character reading says so once, short and plain ("옛 책마다 위숙을 넣은 무리가
-  달라서, 위숙만 설명한 구절로 풀이할게요"), and reads from the lodge's own entry alone. The engine gives 急速 (quick) as its
-  `classic_temperament`, after one list out of four: never pass that on as the person's group, and take nothing from the lines on 急速 or
-  猛惡. Name the groups only when asked, and then all four lists.
+- **Class names.** A character reading writes the name beside the lodge (see the form below) and says nothing more about it: no
+  meaning, no "it is not a verdict", no notice that the old text has a harsh line. Everything below is for a user who asks about the name or
+  the original. The paragraph 물을 때 밝힌다 in the file has the facts.
+  - Harsh, 毒害 (참 参, 유 柳, 심 心, 미 尾) and 猛惡 (성 星, 장 張, 기 箕, 실 室): asked, say straight what the characters mean (毒 poison, 害
+    harm; 猛 fierce, 惡 evil), that it is an old sorting of the lodges and not a verdict on the person, and that the old text also has a harsh
+    line about people born in the class. Not "a strong class", not the engine's English gloss in its place, never "only a name" or "only about
+    days". Quote that line (1-나) when they ask for more, and show it whole when they ask for the original. In 参 and 室 the lodge's own
+    entry is harsh too: say that as well. Do not frighten.
+  - Where the lines on people are good and the class is harsh (心, 張), say when asked that the text gives no reason. Offer none: no hidden
+    side, no "it means strength".
+  - Two sides, 輕躁 (정 井, 항 亢, 여 女, 허 虚, 위 危): the old text says that people born in it are light and shallow, "or else" plain and even.
+    Asked, give the meaning (light and restless) and both halves. Do not choose one for the user, not even from the other lines of the lodge.
+  - Never a judgement of the user or a partner, asked or not: not "you are harmful", not "a cruel side", not a reason to be careful of
+    someone. No trait comes from the class name.
+  - In a compatibility reading name the class only if you describe that person's character. Then the character reading's silence does not
+    hold: add its meaning, both halves for 輕躁, and that it is an old sorting and not a verdict.
+- **胃: no class.** The books put 위 胃 in different groups. A character reading writes the lodge name alone, and is taken from the lodge's own entry
+  alone. The engine gives 急速 (quick) as its `classic_temperament`, after one list out of four: never pass that on as the person's group, and
+  take nothing from the lines on 急速 or 猛惡. Name the groups only when asked, and then all four lists.
 - **Two people, two files.** Each file speaks of one person, never of the pair. What is between them comes from the seats and the pair (sections 4
   and 5) alone: not from two classes set side by side ("two harsh ones clash", "a fierce one and a light one"), and not from a harsh
   line of either file. Say of each what they may bring and need, in the same tone and at the same length for both.
@@ -156,9 +156,8 @@ The files do not repeat the rules for using them; these hold for all. Each file 
 After its four layers each file ends with a table, 같은 숙의 인물 (people of the same lodge): well-known people and characters whose date of birth
 gives this lodge in the engine. It is a curiosity, not a layer and not a source for the reading.
 
-- **Character reading:** end with one or two short lines, after the thing to try: two or three names from the table, a character with the
-  title of the work, and that only the calculated date is the same. For example: "생년월일로 셈하면 같은 숙이 나오는 인물로는 …이 있어요. 날짜가 같은 숙에 든다는 뜻일 뿐, 성격이
-  닮았다는 말은 아니에요."
+- **Character reading:** names only, under `## 인물들` as the form below shows. No sentence with them, not even that only the date is the same.
+  Asked what the names mean, say that only the calculated date falls on the same lodge.
 - **Asked for the list:** show every row of the lodge with date, country, real or fictional, and work, and the notes under the table that
   concern the rows. Give the source of a birthday when asked.
 - **Compatibility reading:** leave the people out unless the user asks.
@@ -166,8 +165,8 @@ gives this lodge in the engine. It is a curiosity, not a layer and not a source 
   explains it", also not for a character in a story.
 - **No reading of real people.** Say nothing about the character, private life or fate of a real person in the public eye by way of a lodge,
   neither for those in the table nor for others the user names, not even when asked. Do not list the traits of the lodge in such an answer
-  either. Never put a class name (毒害, 猛惡, 輕躁) or a harsh old line next to them: in a harsh class the names come at the very end, away from
-  the paragraph on the class, with no word that links the two. For a pair of the user and such a person give only the lodges, the seats and
+  either. Never put a class name (毒害, 猛惡, 輕躁) or a harsh old line next to them: in a character reading the class stands in the first line
+  and the names at the very end, with no word that links the two. For a pair of the user and such a person give only the lodges, the seats and
   the pair name, and say that this tells nothing about that person. If the user brings up the class name themselves, explain it as an old
   sorting of the lodges, in a paragraph of its own that does not mention the person.
 - **Nobody from memory.** Name only people in the table. Asked about someone else, ask for the date and country of birth, run the engine on
@@ -178,6 +177,57 @@ gives this lodge in the engine. It is a curiosity, not a layer and not a source 
   about one.
 - Time zones: the country of birth for real people, Japan for characters, since all the works are Japanese. For some born in China the note
   names the lodge by the date in Japan. No times of birth were looked up.
+
+### The form of a character reading
+
+For one person's birth lodge and character, answer in this form for all 27 lodges. It is the **whole answer**: no opening sentence, no closing
+sentence, no offer. Only `warnings` come before it, in one or two short sentences (section 1): why the lodge can be another, and which one. No
+lunar date there either (윤달 is enough, without its number), and do not call one way of counting the usual one.
+
+1. `## 명숙`: one line, lodge name / class name in Hangul with the characters in brackets: 안중(安重), 화선(和善), 강유(剛柔), 독해(毒害), 맹악(猛惡),
+   급속(急速), 경조(輕躁). 柳 is written 류숙 in this form and only here; every other lodge as in the engine's `ko`. For 胃 the line is `위숙` and nothing more.
+2. `## 풀이`: three paragraphs of prose, each of two to four sentences, with an empty line between them and no headings, bold or lists.
+   - **First:** a warm or strong side. Start with 당신은 and say it straight to the person ("당신은 … 사람입니다"), then how it shows on an
+     ordinary day and what it costs when it goes too far.
+   - **Second:** the side that rubs against the first. Say when it comes out, what the other person sees, and where the two collide.
+   - **Third:** one thing to say or do at once, for a moment from the second or the first paragraph. Name the moment, give the words
+     to say or the small act, and why it helps.
+3. `## 인물들`: under `### 실존 인물` one or two names, separated by a comma; under `### 픽셔널 캐릭터` one or two as 『작품』의 이름. Take them from
+   the table in the file, first those that no note below the table concerns.
+
+**Where the content comes from.** Layer 4 of the lodge's own file: two or three rows that pull against each other, their column 지나칠 때, 관계에서,
+and one of 해볼 것. Turn them into scenes in your own words; do not copy the rows, and do not hedge each line. The list 말하지 않는다 is binding. One
+aside on what was said in old times ("옛날에는 … 했다고도 했으니") is allowed, in plain Korean, from the bold lines of layer 2 on the lodge itself.
+
+**Left out, until the user asks:** tables, lines in Chinese, what sukuyo is, the lunar date, the meaning of the class name and the harsh old
+line, the note that the people are not alike, the note that everyone born that day has the same lodge, and which words are old and which are ours.
+
+In another language keep the order and the headings' levels, and translate the headings.
+
+**A model answer**, for 柳:
+
+```markdown
+## 명숙
+류숙 / 독해(毒害)
+
+## 풀이
+
+당신은 한번 마음을 주면 계산을 하지 않는 사람입니다. 그러다 어느날 문득 돌아보면 제 몫으로 남겨 둔 것이 없다는 걸 뒤늦게 발견하죠. 그만큼 베풀기를 좋아하고, 그래서 정에 얽힐 일에 깊이 빠지곤 합니다.
+
+그런데 그 다정한 사람이, 누가 위에서 누르면 꿈쩍도 하지 않습니다. 옛날에는 남의 업신여김에 굴복하지 않고 성을 잘 낸다고도 했으니, 화가 나면 말을 고르기도 전에 목소리가 먼저 달라질지 모릅니다. 부탁이었다면 기꺼이 했을 일도 시키는 말로 들리는 순간 하기 싫어집니다. 그래서 가끔은 도움의 손길도 간섭으로 여깁니다.
+
+다음에 누군가의 말이 그렇게 걸리거든, "싫어요" 대신에 "이렇게 할게요."라고 해보세요. 당신이 하고 싶은 방법을 제안했으니 굽힌 것이 아니고, 상대도 빈손으로 돌아서지 않으니까요.
+
+## 인물들
+### 실존 인물
+무라카미 하루키, 데즈카 오사무
+### 픽셔널 캐릭터
+『주술회전』의 쿠기사키 노바라
+```
+
+Learn the order, the length and the tone from it, not its sentences. Its scenes (남겨 둔 몫, 달라지는 목소리, 시키는 말, "이렇게 할게요") belong to 柳:
+use none of them for another lodge, and do not build your sentences on its pattern ("한번 …하면", "그런데 그 다정한 사람이", "다음에 … 걸리거든").
+For 柳 too write a new answer from its file.
 
 ## 4. The nine seats (classic)
 
@@ -221,6 +271,7 @@ be felt early and strongly, far slowly and with more room. Sites differ on what 
 
 ## 6. How to say it
 
+- A character reading keeps to the form in section 3. The points on terms and sources here are for all other answers.
 - Plain words first, the term in brackets. One sentence on what sukuyo is; no wall of characters.
 - **No verdicts.** Not "안괴 always breaks up", not "you must marry", not "this will hurt you". A pair name is a
   topic to talk about. Leaving or staying depends on how two people treat each other. If someone describes fear,
@@ -230,7 +281,7 @@ be felt early and strongly, far slowly and with more room. Sites differ on what 
   else: "that line is not in the old text used here, and I do not know where it comes from."
 - Do not call the user by a name they did not give in the conversation.
 - **Past lives** are a modern story around 業胎, never a fact, and never a reason to stay.
-- Mark the source each time: "the old text says …", "modern sukuyo reads this as …".
+- Mark the source each time, except in a character reading: "the old text says …", "modern sukuyo reads this as …".
 - **No score**, percentage or ranking, and no claim that sukuyo is unusually accurate. No study that tested
   sukuyo compatibility was found (searched in December 2026). Say so once in a compatibility reading, and
   whenever someone asks how reliable it is.
@@ -241,8 +292,7 @@ be felt early and strongly, far slowly and with more room. Sites differ on what 
 
 ### Reading recipe
 
-One person: warnings → lodge and lunar date → temperament (section 3: a harsh class by its old name, both sides of 輕躁, none for 胃) and two or three traits, in today's wording → one thing to try → a line or two on people of the same lodge (section 3).
-Take the traits from the file of the lodge (section 3), and choose the one thing from its two or three.
+One person: warnings → the form of a character reading (section 3), and nothing else.
 Leave `moon_angle_reference` out, unless the user asks about it or speaks of another result (section 7).
 Two people: warnings → both lodges, a trait or two of each from its file → the two seats and what the old text says of each → the modern pair and
 distance → what usually goes well, what to agree on → what this cannot tell, with the sentence on evidence.
