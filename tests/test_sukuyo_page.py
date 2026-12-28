@@ -150,7 +150,7 @@ def test_the_relations_are_marked_as_modern_and_as_no_verdict() -> None:
     text = plain(PAIRS)
     for said in (
         "사는 곳의 거리가 아닙니다",
-        "현대 일본 숙요의 해석이고, 『숙요경』에서는 찾지 못했습니다",
+        "현대 숙요의 해석이고, 『숙요경』에서는 찾지 못했습니다",
         "결말을 정하지 않습니다",
         "시험한 연구도 찾지 못했습니다",
     ):
