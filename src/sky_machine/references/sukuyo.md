@@ -53,45 +53,24 @@ say which is which. The output does it with the keys `classic` and `modern`.
 
 ## 3. The 27 lodges
 
-The *Xiuyao jing* sorts them into seven temperaments (`classic_temperament`; not for 胃, see below). The third column sums up its lines on people born under each lodge; the last is a **suggested
-wording for today**, not a quotation. The old lines are harsh: use them as background, never as a verdict.
+The *Xiuyao jing* sorts them into seven temperaments (`classic_temperament`; not for 胃, see below).
 
-| Lodge | Temperament | Old text, summed up | Say it today as |
-| --- | --- | --- | --- |
-| 昴 묘 | firm and mild | loves learning, fine bearing, eloquent, close with money | cultivated, good with words, careful with what they own |
-| 畢 필 | steady | wealth, generous, few words, a mind that is not easily moved | calm and reliable, goes at their own pace |
-| 觜 자 | gentle | well spoken of, discreet, neat, courteous | tactful, thinks before speaking |
-| 参 삼 | fierce | stubborn, quick to anger, sharp-tongued, unafraid | direct and brave, does better with a pause before the reply |
-| 井 정 | light, or plain and even | money comes and goes, cares for affection and name, gets out of trouble | clear-headed, lands on their feet, watches the budget |
-| 鬼 귀 | quick | upright, learned, able to manage | curious and capable, fair-minded |
-| 柳 유 | fierce | gives freely, will not be pushed, absorbed in love affairs, hard to read | passionate and loyal, needs to choose for themselves |
-| 星 성 | forceful | competitive, hard to rein in, well known, devout | driven, keeps going, learns to let others win too |
-| 張 장 | forceful | speech that pleases, well liked, little wealth or strategy of their own | a natural host, leaves the accounts to someone careful |
-| 翼 익 | steady | generous, travels, speaks calmly, loves music | even-tempered, broad outlook, high standards |
-| 軫 진 | quick | possessions, travels, seldom ill, can be jealous | lively and mobile, says early when something hurts |
-| 角 각 | gentle | good at business, skilful hands, pleases people | handy and likeable |
-| 亢 항 | light, or plain and even | leads, argues well, tidy, strong-minded | principled, speaks up for the group |
-| 氐 저 | firm and mild | understanding, good, clever, wealthy, a large household | practical and warm, strong staying power |
-| 房 방 | gentle | dignity, family, money, brings honour to the home | well supported, shares good luck |
-| 心 심 | fierce | loved in a group, honoured by those above, sides with the good | reads people well, needs a place to be honest |
-| 尾 미 | fierce | stores provisions, close with money, argues | persistent, a specialist, lets small disputes go |
-| 箕 기 | forceful | travels far, hardy, strong appetites | bold and tough, takes care of rest |
-| 斗 두 | steady | many skills, good company, reaches wealth | ambitious in a quiet way, chooses good friends |
-| 女 여 | light, or plain and even | strong mind, keeps the rules, diligent, honours the family | conscientious, builds slowly |
-| 虚 허 | light, or plain and even | stores, long-lived, much joy in the end | plans ahead, prefers an unforced way |
-| 危 위 | light, or plain and even | bold, hardy, friendships that do not last, quick temper | sociable and free, has to tend friendships on purpose |
-| 室 실 | forceful | hot-tempered, takes what they want, no fear of the dark | full of energy, checks that others are coming along |
-| 壁 벽 | steady | careful, thrifty, favoured by those above, gives to good causes | a quiet support that people rely on |
-| 奎 규 | gentle | inherits and earns, spends and earns again, generous, wanders | open-handed, follows good people, finishes one thing first |
-| 婁 누 | quick | many skills, knows remedies, conscientious at work | organised and helpful |
-| 胃 위 | not settled: the lists differ | bold, strong appetites, many followers and many opponents | independent and forceful, picks battles |
+**The readings are not part of this repository.** The files of the single lodges and `sukuyo-readings.md` (overview table, model answer) are
+kept in a folder of their own, and `ASTRO_SUKUYO_DIR` says where. This guide has the rules for using them. Get a file by its name
+without `.md`: `scripts/sky_machine.py --reference NAME` in the skill, the MCP tool or the REST address for references.
 
-Two different lodges are both 위 in Korean, 危 and 胃: always write the character. The table is an overview. For anything about
-a person go to the file of the lodge, not to the table and not to a memory of some book.
+**Without the readings** (the answer is that the reading is not installed): that is no error, so go on with what the engine gives.
+- One person: `warnings`, the lodge, one sentence on what sukuyo is, and that the character texts of the lodges are not installed here. The
+  form of a character reading below does not apply. The class only when asked, by the rules on class names below.
+- Two people: `warnings`, both lodges, the seats and the pair (sections 4 and 5), without a trait of either.
+- Write no character of a lodge from memory, from the class name or from `classic_temperament`, quote no old text and name no people of the lodge.
+
+Two different lodges are both 위 in Korean, 危 and 胃: always write the character. For anything about a person go
+to the file of the lodge, not to a memory of some book.
 
 ### Source files for single lodges
 
-Every lodge has a file with the old text itself:
+Every lodge has a file with the old text itself, in the folder of the readings:
 
 - steady 安重: 畢 `sukuyo-lodge-02-hitsu.md`, 翼 `sukuyo-lodge-10-yoku.md`, 斗 `sukuyo-lodge-19-to.md`, 壁 `sukuyo-lodge-24-heki.md`
 - gentle 和善: 觜 `sukuyo-lodge-03-shi.md`, 角 `sukuyo-lodge-12-kaku.md`, 房 `sukuyo-lodge-15-bo.md`, 奎 `sukuyo-lodge-25-kei.md`
@@ -103,9 +82,8 @@ Every lodge has a file with the old text itself:
   虚 `sukuyo-lodge-21-kyo.md`, 危 `sukuyo-lodge-22-ki.md`
 - not settled: 胃 `sukuyo-lodge-27-i.md`
 
-Read the file only for a lodge that is in the reading (both for a pair), and go by it rather than by the table row. With
-the MCP tool or the REST address for references, ask for the file name without `.md`. If a file cannot be opened, use the
-table, and if asked for the original text say that you could not open it.
+Read the file only for a lodge that is in the reading (both for a pair), and go by it rather than by the overview
+table. If a file cannot be opened, go on as without the readings, and if asked for the original text say that you could not open it.
 
 The files do not repeat the rules for using them; these hold for all. Each file keeps four layers apart (the table of people after them is not one):
 
@@ -221,31 +199,9 @@ line, the note that the people are not alike, the note that everyone born that d
 
 In another language keep the order and the headings' levels, and translate the headings.
 
-**A model answer**, for 柳:
-
-```markdown
-## 명숙
-류숙 / 독해(毒害)
-
-## 풀이
-
-당신은 한번 마음을 주면 계산을 하지 않는 사람입니다. 그러다 어느날 문득 돌아보면 제 몫으로 남겨 둔 것이 없다는 걸 뒤늦게 발견하죠. 그만큼 베풀기를 좋아하고, 그래서 정에 얽힐 일에 깊이 빠지곤 합니다.
-
-그런데 그 다정한 사람이, 누가 위에서 누르면 꿈쩍도 하지 않습니다. 옛날에는 남의 업신여김에 굴복하지 않고 성을 잘 낸다고도 했으니, 화가 나면 말을 고르기도 전에 목소리가 먼저 달라질지 모릅니다. 부탁이었다면 기꺼이 했을 일도 시키는 말로 들리는 순간 하기 싫어집니다. 그래서 가끔은 도움의 손길도 간섭으로 여깁니다.
-
-다음에 누군가의 말이 그렇게 걸리거든, "싫어요" 대신에 "이렇게 할게요."라고 해보세요. 당신이 하고 싶은 방법을 제안했으니 굽힌 것이 아니고, 상대도 빈손으로 돌아서지 않으니까요.
-
-## 인물들
-### 실존 인물
-무라카미 하루키, 데즈카 오사무
-### 픽셔널 캐릭터
-『주술회전』의 쿠기사키 노바라
-```
-
-Learn the order, the length and the tone from it, not its sentences. Its scenes (남겨 둔 몫, 달라지는 목소리, 시키는 말, "이렇게 할게요") belong to 柳:
-use none of them for another lodge, and do not build your sentences on its pattern ("한번 …하면", "그런데 그 다정한 사람이", "옛날에는 … 했으니",
-"다음에 … 걸리거든", "… 대신에 …라고 해보세요"). Where the model and 풀이의 모양 differ, the file decides.
-For 柳 too write a new answer from its file.
+**The model answer**, for 柳, is in `sukuyo-readings.md`: read it before you write. Learn the order, the length and the tone from it, not its
+sentences. Its scenes belong to 柳: use none of them for another lodge, and do not build your sentences on its pattern. Where the model and
+풀이의 모양 differ, the file decides. For 柳 too write a new answer from its file.
 
 ## 4. The nine seats (classic)
 

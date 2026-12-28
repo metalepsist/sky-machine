@@ -9,12 +9,16 @@ import tempfile
 import urllib.parse
 import urllib.request
 from importlib import resources
+from pathlib import Path
 from typing import Any
 
 _GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search?name={}&count=1&format=json"
 
-#: Sukuyo files that both servers may read besides the guide. A fixed list: add a new file here.
-SUKUYO_FILES = (
+#: The readings of the 27 lodges are not part of this repository. This variable names the folder with them.
+SUKUYO_DIR_VARIABLE = "ASTRO_SUKUYO_DIR"
+
+#: The files of that folder. A fixed list: add a new file here.
+SUKUYO_READINGS = (
     "sukuyo-lodge-01-bo",
     "sukuyo-lodge-02-hitsu",
     "sukuyo-lodge-03-shi",
@@ -42,8 +46,15 @@ SUKUYO_FILES = (
     "sukuyo-lodge-25-kei",
     "sukuyo-lodge-26-ro",
     "sukuyo-lodge-27-i",
-    "sukuyo-sources",
+    "sukuyo-readings",
 )
+
+#: Sukuyo files that both servers may read besides the guide.
+SUKUYO_FILES = (*SUKUYO_READINGS, "sukuyo-sources")
+
+
+class ReadingNotInstalled(FileNotFoundError):
+    """A sukuyo reading was asked for, and there is no folder with it."""
 
 
 def reference_names() -> list[str]:
@@ -53,8 +64,23 @@ def reference_names() -> list[str]:
 
 
 def read_reference(name: str) -> str:
-    """Text of ``references/<name>.md`` (raises ``FileNotFoundError`` if absent)."""
-    return (resources.files("sky_machine") / "references" / f"{name}.md").read_text(encoding="utf-8")
+    """Text of ``references/<name>.md`` (raises ``FileNotFoundError`` if absent).
+
+    The sukuyo readings come from the folder in ``ASTRO_SUKUYO_DIR`` (``ReadingNotInstalled`` without them).
+    """
+    if name not in SUKUYO_READINGS:
+        return (resources.files("sky_machine") / "references" / f"{name}.md").read_text(encoding="utf-8")
+    folder = os.environ.get(SUKUYO_DIR_VARIABLE, "").strip()
+    why = f"{SUKUYO_DIR_VARIABLE} is not set"
+    if folder:
+        try:
+            return (Path(folder).expanduser() / f"{name}.md").read_text(encoding="utf-8")
+        except (FileNotFoundError, NotADirectoryError):
+            why = f"the folder in {SUKUYO_DIR_VARIABLE} has no {name}.md"
+    raise ReadingNotInstalled(
+        f"The sukuyo reading '{name}' is not installed here ({why}). This is not an error of the engine: "
+        "go on without it, as section 3 of the reference 'sukuyo' says."
+    )
 
 
 def load_profiles(path: str) -> dict[str, Any]:

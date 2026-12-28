@@ -8,6 +8,7 @@ Free by default. Environment:
   ASTRO_RATE_LIMIT=100             → max requests per IP per window (0 = unlimited)
   ASTRO_RATE_WINDOW=3600           → rate-limit window in seconds
   ASTRO_PROFILE_DIR=/data/profiles → where saved profiles are persisted (container-safe)
+  ASTRO_SUKUYO_DIR=/data/readings  → folder with the sukuyo readings (unset = 404 for them)
   ASTRO_LOG_LEVEL=INFO             → log level
   PORT=8000                        → listen port for ``sky-machine-api``
 
@@ -36,7 +37,7 @@ from .. import __version__
 from ..inputs import InputError
 from ..profile import MODES, NATIVE_MODES, SKY_MODES, calculate_full_profile
 from . import mcp_server as _mcp_mod
-from .common import SUKUYO_FILES, load_profiles, read_reference, save_profiles
+from .common import SUKUYO_FILES, ReadingNotInstalled, load_profiles, read_reference, save_profiles
 from .common import geocode as _geocode
 
 VERSION = __version__
@@ -973,6 +974,8 @@ async def get_reference(system: str, response: Response):
         raise HTTPException(status_code=400, detail=f"System must be one of {allowed}")
     try:
         content = read_reference(system)
+    except ReadingNotInstalled as e:
+        raise HTTPException(status_code=404, detail=str(e)) from e
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error reading reference: {e}") from e
     response.headers.update(_billing_header("reference"))
