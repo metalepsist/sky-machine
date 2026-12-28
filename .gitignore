@@ -6,5 +6,3 @@ build/
 dist/
 .mypy_cache/
 .ruff_cache/
-public/
-.wrangler/

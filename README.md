@@ -252,7 +252,6 @@ sky-machine --json '{"year":1990,"month":5,"day":7,"tz":"Asia/Seoul","time_known
 - `moon_angle_reference` is for comparison with other tools and is **not** the birth lodge: the Moon's tropical longitude at the moment of birth, in 27 equal parts with 婁 from 0° Aries. It needs the birth time and `tz` or `utc_offset`; otherwise `reference_lodge` is null and `why_no_lodge` says why. `if_birth_time_is_off` names another lodge within 15 minutes. `sukuyo_compatibility` never uses it.
 - In a comparison, `classic` is the rule of the *Xiuyao jing*, seen from both sides, and `modern` the six pairs and three distances, which were not found in it. `if_a_lodge_is_the_other_one` lists the pairs that follow if a warning applies.
 - Not included: choosing dates, ryohan periods, the 28 lodges and scores.
-- [docs/sukuyo.html](docs/sukuyo.html) is a page in Korean that finds the lodge of a birthday and has a reading for each of the 27 lodges. Open it in a browser; it sends and keeps nothing.
 
 ### Feng shui
 
