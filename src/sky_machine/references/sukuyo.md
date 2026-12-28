@@ -62,7 +62,7 @@ wording for today**, not a quotation. The old lines are harsh: use them as backg
 | 觜 자 | gentle | well spoken of, discreet, neat, courteous | tactful, thinks before speaking |
 | 参 삼 | fierce | stubborn, quick to anger, sharp-tongued, unafraid | direct and brave, does better with a pause before the reply |
 | 井 정 | light, or plain and even | money comes and goes, cares for affection and name, gets out of trouble | clear-headed, lands on their feet, watches the budget |
-| 鬼 귀 | quick | upright, learned, able to manage, many relatives | curious and capable, open to people |
+| 鬼 귀 | quick | upright, learned, able to manage | curious and capable, fair-minded |
 | 柳 유 | fierce | gives freely, will not be pushed, absorbed in love affairs, hard to read | passionate and loyal, needs to choose for themselves |
 | 星 성 | forceful | competitive, hard to rein in, well known, devout | driven, keeps going, learns to let others win too |
 | 張 장 | forceful | speech that pleases, well liked, little wealth or strategy of their own | a natural host, leaves the accounts to someone careful |
@@ -77,12 +77,12 @@ wording for today**, not a quotation. The old lines are harsh: use them as backg
 | 箕 기 | forceful | travels far, hardy, strong appetites | bold and tough, takes care of rest |
 | 斗 두 | steady | many skills, good company, reaches wealth | ambitious in a quiet way, chooses good friends |
 | 女 여 | light, or plain and even | strong mind, keeps the rules, diligent, honours the family | conscientious, builds slowly |
-| 虚 허 | light, or plain and even | stores, long-lived, content to the end | thoughtful, needs little show |
+| 虚 허 | light, or plain and even | stores, long-lived, much joy in the end | plans ahead, prefers an unforced way |
 | 危 위 | light, or plain and even | bold, hardy, friendships that do not last, quick temper | sociable and free, has to tend friendships on purpose |
 | 室 실 | forceful | hot-tempered, takes what they want, no fear of the dark | full of energy, checks that others are coming along |
 | 壁 벽 | steady | careful, thrifty, favoured by those above, gives to good causes | a quiet support that people rely on |
 | 奎 규 | gentle | inherits and earns, spends and earns again, generous, wanders | open-handed, follows good people, finishes one thing first |
-| 婁 누 | quick | many skills, knows remedies, sociable, conscientious at work | organised and helpful |
+| 婁 누 | quick | many skills, knows remedies, conscientious at work | organised and helpful |
 | 胃 위 | not settled: the lists differ | bold, strong appetites, many followers and many opponents | independent and forceful, picks battles |
 
 Two different lodges are both 위 in Korean, 危 and 胃: always write the character. The table is an overview. For anything about

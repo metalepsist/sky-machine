@@ -110,3 +110,8 @@ def test_no_engine_rule_gives_the_install_steps_of_the_readme() -> None:
         assert command in section
         assert command in readme
     assert '"No engine here"' in TEXT.split("## If the engine errors")[1]
+
+
+def test_no_reading_uses_a_name_the_user_did_not_give() -> None:
+    rule = TEXT.split("## Output style")[1].split("\n\n")[1]
+    assert rule.startswith("**Names.** In every reading") and "only if they told you" in rule
