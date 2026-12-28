@@ -286,6 +286,15 @@ def test_every_seat_of_the_day_has_its_text_and_none_frightens() -> None:
     )
 
 
+def test_the_company_has_a_text_for_every_relation_and_no_reading_of_a_person() -> None:
+    panel = FINDER.split('id="panel-firm"')[1]
+    texts = dict(re.findall(r'(?s)<div data-firm="(\w+)" hidden>\s*<h2>(.*?): .*?</h2>\s*<p>.+?</p>', panel))
+    assert texts == {ja: f"{ko}({han})" for han, ja, ko, _ in RELATIONS.values()}
+    assert re.findall(r'data-band="(\d)" hidden>[^<]+읽습니다\.<', panel) == ["0", "1", "2"]
+    assert "놀이입니다. 옛 책에서 회사를 다룬 대목은 확인하지 못했습니다" in panel
+    assert "#lodge-" not in panel
+
+
 def test_only_real_dates_are_taken() -> None:
     dates = [
         (1900, 2, 29),

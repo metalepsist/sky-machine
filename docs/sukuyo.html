@@ -86,15 +86,16 @@ input[aria-invalid="true"] { border-width: 2px; border-color: var(--ink); }
 .tabs button { margin: 0; padding: .5rem .375rem; font-size: .9375rem; line-height: 1.35; }
 .tabs [aria-selected="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
 .panel { padding: 1.25rem 0 .5rem; }
-.panel p + p, .panel h2 + p, .panel h2 + div { margin-top: .625rem; }
+.panel p + p, .panel h2 + p, .panel h2 + div, .panel [data-seat], .panel [data-round] { margin-top: .625rem; }
 .panel .ask p { margin-top: 0; }
 .panel h2 { font-size: 1.25rem; }
 .found { display: flex; align-items: center; gap: 1rem; margin-bottom: .625rem; }
 .found .han { color: var(--mark); font-size: 3.5rem; line-height: 1.1; }
 .found h2 + p { margin-top: .125rem; }
-.panel [data-seat] p, .panel > div > p:not([class]) { font-size: 1.0625rem; line-height: 1.85; }
+.panel [data-seat] p, .panel [data-firm] p, .panel > div > p:not([class]) { font-size: 1.0625rem; line-height: 1.85; }
 .more { font-weight: 600; text-underline-offset: .25em; }
-#two { margin-top: 1.25rem; }
+#two, #company { margin-top: 1.25rem; }
+#company + p { margin-top: 1.25rem; }
 
 /* 27숙 고르기: 휴대폰은 아홉 칸씩 세 줄, 넓은 화면은 옆에 세 칸씩 아홉 줄 */
 .pick ol {
@@ -212,6 +213,7 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
           <button type="button" role="tab" id="tab-lodge" aria-controls="panel-lodge">내 숙</button>
           <button type="button" role="tab" id="tab-today" aria-controls="panel-today">오늘의 운세</button>
           <button type="button" role="tab" id="tab-two" aria-controls="panel-two">두 사람</button>
+          <button type="button" role="tab" id="tab-firm" aria-controls="panel-firm">이 회사, 나랑 잘 맞을까?</button>
         </div>
 
         <div class="panel" role="tabpanel" id="panel-lodge" aria-labelledby="tab-lodge">
@@ -301,6 +303,48 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
             <p><a class="more" id="two-link" href="#lodge-01-bo">상대의 숙 풀이 읽기</a></p>
             <p class="hint">관계의 이름은 결말을 정하지 않습니다. 이 풀이가 어디에서 왔는지는 아래 <a href="#pairs">관계와 거리</a>에 적었습니다.</p>
           </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-firm" aria-labelledby="tab-firm" hidden>
+          <div class="ask">
+            <label for="firm">회사의 설립일</label>
+            <input id="firm" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 20100401" aria-describedby="firm-error firm-hint">
+            <button type="button" class="go" data-for="firm">보기</button>
+            <p class="error" id="firm-error"></p>
+            <p class="hint" id="firm-hint">법인 설립일을 넣어 주세요. 합병이나 분할이 있었다면 지금 법인의 설립일을 씁니다. 이 날짜도 저장하거나 보내지 않습니다.</p>
+          </div>
+          <div id="company" hidden>
+            <div data-firm="eishin" hidden>
+              <h2>영친(栄親): 서로를 키우는 일터</h2>
+              <p>배운 것이 일에 쓰이고, 일이 다시 나를 키웁니다. 편안한 만큼 바라는 조건을 말하지 않고 넘기기 쉽습니다. 올해 이 회사에서 얻고 싶은 것 하나를 정해 상사에게 말해 보세요.</p>
+            </div>
+            <div data-firm="yusui" hidden>
+              <h2>우쇠(友衰): 사람이 좋아 머무는 일터</h2>
+              <p>동료와 마음이 잘 통하고 분위기에 정이 듭니다. 그 정 때문에 남의 몫까지 떠안기도 합니다. 부탁을 받으면 맡을 수 있는 양부터 말해 보세요.</p>
+            </div>
+            <div data-firm="ankai" hidden>
+              <h2>안괴(安壊): 강하게 끌리고 흔들리는 일터</h2>
+              <p>하고 싶던 일과 큰 자극이 있지만, 회사의 결정 하나에 마음이 출렁이기도 합니다. 일이 하루를 다 차지하기 쉽습니다. 퇴근 뒤에 지킬 시간 하나를 먼저 정해 두세요.</p>
+            </div>
+            <div data-firm="kisei" hidden>
+              <h2>위성(危成): 달라서 배우는 일터</h2>
+              <p>회사의 방식이 내 방식과 달라 처음에는 답답할 수 있습니다. 대신 혼자서는 익히지 못할 일을 배웁니다. 맡은 일의 범위와 평가 기준을 먼저 확인해 두세요.</p>
+            </div>
+            <div data-firm="mei" hidden>
+              <h2>명(命): 나와 닮은 일터</h2>
+              <p>중요하게 여기는 것이 비슷해 적응이 빠릅니다. 약한 점도 닮아 함께 놓치는 것이 생깁니다. 회사 밖의 사람에게 내 일을 설명해 보고 빠진 것을 찾아보세요.</p>
+            </div>
+            <div data-firm="gotai" hidden>
+              <h2>업태(業胎): 낯설지 않은 일터</h2>
+              <p>처음부터 익숙하고 책임감도 쉽게 생깁니다. 내가 없으면 안 된다는 생각에 쉴 때를 놓치기도 합니다. 내 일을 다른 사람이 이어받을 수 있게 적어 두고, 쉬는 날을 먼저 잡아 보세요.</p>
+            </div>
+            <p data-band="0" hidden>이런 모습이 일찍 드러나는 편으로 읽습니다.</p>
+            <p data-band="1" hidden>함께 일하는 동안 조금씩 드러나는 편으로 읽습니다.</p>
+            <p data-band="2" hidden>시간이 지나야 드러나는 편으로 읽습니다.</p>
+            <p class="soft"><span id="firm-steps"></span>. 내 숙은 <span id="firm-me"></span>, 회사의 숙은 <span id="firm-lodge"></span>입니다.</p>
+            <p class="open" id="firm-others"></p>
+          </div>
+          <p class="hint">사람 사이의 숙요를 회사에 빌려 쓴 놀이입니다. 옛 책에서 회사를 다룬 대목은 확인하지 못했습니다. 입사나 퇴사는 하는 일, 조건, 함께 일하는 사람을 보고 정하세요.</p>
         </div>
       </div>
     </section>
@@ -1233,14 +1277,16 @@ const sukuyo = (() => {
   };
   const han = (i) => lodges.links[i].querySelector('.han').textContent;
   const korean = (i) => lodges.links[i].querySelector('.han + span').textContent;
-  const name = (i) => `${korean(i)}(${han(i)})`;
+  // 괄호 앞뒤에서 줄이 나뉘지 않게 붙인다.
+  const whole = (text) => text.replace(/\(/g, '\u2060(').replace(/\)/g, ')\u2060');
+  const name = (i) => whole(`${korean(i)}(${han(i)})`);
   const stepsText = (r) => `${r.band === null ? '거리 없음' : BANDS[r.band]} ${r.steps}칸`;
 
   function setName(id, i) {
     const mark = document.createElement('span');
     mark.lang = 'ja';
     mark.textContent = han(i);
-    $(id).replaceChildren(`${korean(i)}(`, mark, ')');
+    $(id).replaceChildren(whole(`${korean(i)}(`), mark, whole(')'));
   }
 
   function othersText(found) {
@@ -1312,7 +1358,7 @@ const sukuyo = (() => {
     for (const p of $('today').querySelectorAll('[data-seat]')) p.hidden = p.dataset.seat !== seat;
     for (const p of $('today').querySelectorAll('[data-round]')) p.hidden = Number(p.dataset.round) !== round;
     const seatName = $('today').querySelector(`[data-seat="${seat}"]`).dataset.name;
-    $('today-name').textContent = `오늘은 ${name(today.lodge)}의 날, 나에게는 ${seatName}의 날`;
+    $('today-name').textContent = `오늘은 ${name(today.lodge)}의 날, 나에게는 ${whole(seatName)}의 날`;
     $('today-count').textContent = `${ymd[1]}월 ${ymd[2]}일. 내 숙 ${name(me.lodge)}부터 1로 세면 오늘의 숙은 ${COUNT[count - 1]} 번째입니다.`;
     const open = othersText(today);
     const mayDiffer = me.others.length || today.others.length;
@@ -1328,8 +1374,24 @@ const sukuyo = (() => {
   addEventListener('visibilitychange', checkDay);
   addEventListener('pageshow', checkDay);
 
+  function drawFirm() {
+    const { me, firm } = dates;
+    $('company').hidden = !firm;
+    if (!firm) return;
+    const r = sukuyo.relation(me.lodge, firm.lodge);
+    for (const p of $('company').querySelectorAll('[data-firm]')) p.hidden = p.dataset.firm !== r.pair;
+    for (const p of $('company').querySelectorAll('[data-band]')) p.hidden = p.dataset.band !== String(r.band);
+    $('firm-steps').textContent = stepsText(r);
+    setName('firm-me', me.lodge);
+    setName('firm-lodge', firm.lodge);
+    const open = othersText(firm);
+    const mayDiffer = me.others.length || firm.others.length;
+    $('firm-others').textContent = (open && `회사는 ${open} `) + (mayDiffer ? '숙이 다르면 관계도 달라질 수 있습니다.' : '');
+  }
+
   const SAY = {
     me: () => `내 숙은 ${name(dates.me.lodge)}입니다. ${othersText(dates.me)}`,
+    firm: () => `${$('company').querySelector('[data-firm]:not([hidden]) h2').textContent}. ${$('firm-steps').textContent}. ${$('firm-others').textContent}`,
     other: () => `${$('two-name').textContent}. ${$('two-steps').textContent}. ${$('two-others').textContent}`,
   };
 
@@ -1339,6 +1401,7 @@ const sukuyo = (() => {
     drawMine();
     drawToday();
     drawTwo();
+    drawFirm();
   }
 
   function submit(id) {
