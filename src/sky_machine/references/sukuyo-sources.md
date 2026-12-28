@@ -11,6 +11,7 @@
 | 2 번역 | 이 저장소에서 직접 옮김 | 나온 번역서나 해설 사이트를 보고 옮기지 않음 |
 | 3 비교 | Varaha Mihira, *The Brihat Samhita*, N. Chidambaram Iyer 옮김, 제2부, Madura: South Indian Press, 1884-85 | 웰컴 컬렉션 스캔을 눈으로 읽음. archive.org 사본은 문자 인식 텍스트로만 비교 |
 | 4 해석 | 이 저장소의 풀이 | 근거 구절을 함께 적음 |
+| 4 해석, 柳의 "현대 일본의 해석" | 八雲院, https://yakumoin.net/ | 2026-12-28에 보고 우리 말로 요약. 원문에 근거가 있는지를 그 자리에 적음 |
 
 ## 이용 조건과 출처 표기
 

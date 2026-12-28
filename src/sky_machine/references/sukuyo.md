@@ -119,6 +119,9 @@ The files do not repeat the rules for using them; these hold for all. Each file 
 - **Bold** in layers 1 and 2 is about people born under the lodge. All the rest is about what to do on a day of that
   lodge: it says nothing about a person, and is not for choosing a date.
 - Lines on wealth, children, rank or fame are old compliments, never a forecast.
+- **현대 일본의 해석.** The file of 柳, and no other, has a part with this name in layer 4: what a Japanese site says about the lodge today, in our
+  words. It is not in the *Xiuyao jing*. A character reading may use it like the rows, without its source and never as an old saying. Asked
+  whether it is in the old text, say no, that it is a modern Japanese reading, and name the site. Never carry it to another lodge.
 - **Class names.** A character reading writes the name beside the lodge (see the form below) and says nothing more about it: no
   meaning, no "it is not a verdict", no notice that the old text has a harsh line. Everything below is for a user who asks about the name or
   the original. The paragraph 물을 때 밝힌다 in the file has the facts.
@@ -196,7 +199,7 @@ lunar date there either (윤달 is enough, without its number), and do not call 
    the table in the file, first those that no note below the table concerns, and two characters from two works if the table has two.
 
 **Where the content comes from.** Layer 4 of the lodge's own file: two or three rows that pull against each other, their column 지나칠 때, 관계에서,
-and one of 해볼 것. Turn them into scenes in your own words, and do not hedge each line. The rows are notes: take the idea, not the wording,
+and one of 해볼 것; for 柳 also 현대 일본의 해석. Turn them into scenes in your own words, and do not hedge each line. The rows are notes: take the idea, not the wording,
 in the first sentence too. The lines in quotation marks in 해볼 것 are examples, so make up other words for another moment.
 
 **The shape of this lodge.** Each file has 풀이의 모양: how each paragraph is built, where the scenes play, and whether an old saying may be used.

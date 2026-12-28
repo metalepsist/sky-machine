@@ -108,6 +108,18 @@ def test_two_or_three_things_to_try_each_with_situation_and_ground(name: str) ->
     assert len(set(situations)) == len(tips)
 
 
+def test_the_modern_japanese_reading_stands_in_one_lodge_and_apart_from_the_old_text() -> None:
+    title = "**현대 일본의 해석**"
+    assert [name for name in FILES if "현대 일본의 해석" in read_reference(name)] == ["sukuyo-lodge-07-ryu"]
+    *old, today = layers("sukuyo-lodge-07-ryu")
+    assert title in today and not any("현대 일본" in part or "직감" in part for part in old)
+    part = today.split(title)[1].split("**풀이의 모양**")[0]
+    assert part.startswith(" (숙요경의 말이 아니다. 八雲院, https://yakumoin.net/, 2026-12-28에 봄.")
+    assert "직감과 빠른 행동은 『숙요경』에 근거가 없다" in part and "輭眼의 뜻은 정해지지 않았으니" in part
+    assert "출처를 말하지 않는다. 옛글의 말처럼 쓰지 않는다" in part
+    assert "Never carry it to another lodge" in GUIDE
+
+
 def test_no_two_lodges_share_a_thing_to_try() -> None:
     tips = [tip for name in FILES for tip in re.findall(r"(?m)^  - [^:]+: (.+) \(근거", layers(name)[3])]
     assert len(tips) == len(set(tips)) >= 2 * len(FILES)
