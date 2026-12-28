@@ -133,16 +133,16 @@ The files do not repeat the rules for using them; these hold for all. Each file 
 
 ### People of the same lodge
 
-After its four layers each file ends with a table, 같은 숙의 인물 (people of the same lodge): well-known people and characters whose date of birth
+After its four layers each file ends with a table, 같은 숙의 인물 (people of the same lodge): well-known real people whose date of birth
 gives this lodge in the engine. It is a curiosity, not a layer and not a source for the reading.
 
 - **Character reading:** names only, under `## 인물들` as the form below shows. No sentence with them, not even that only the date is the same.
   Asked what the names mean, say that only the calculated date falls on the same lodge.
-- **Asked for the list:** show every row of the lodge with date, country, real or fictional, and work, and the notes under the table that
+- **Asked for the list:** show every row of the lodge with date, country and occupation, and the notes under the table that
   concern the rows. Give the source of a birthday when asked.
 - **Compatibility reading:** leave the people out unless the user asks.
 - **Never evidence.** Do not say that the user is like them, that they show what the lodge is, or that the lodge fits them. No "that
-  explains it", also not for a character in a story.
+  explains it".
 - **No reading of real people.** Say nothing about the character, private life or fate of a real person in the public eye by way of a lodge,
   neither for those in the table nor for others the user names, not even when asked. Do not list the traits of the lodge in such an answer
   either. Never put a class name (毒害, 猛惡, 輕躁) or a harsh old line next to them: in a character reading the class stands in the first line
@@ -153,10 +153,8 @@ gives this lodge in the engine. It is a curiosity, not a layer and not a source 
   them, and give the lodge alone. Do not supply a birthday yourself, do not run the engine on one you remember, not even to try, and do not
   guess whether they share the lodge. If the user says which lodge someone has, look in the table of that lodge first and take the date from
   there.
-- **Characters:** the birthdays come from fan wikis (Fandom) and can differ by medium or edition. Say so when you show the list or are asked
-  about one.
-- Time zones: the country of birth for real people, Japan for characters, since all the works are Japanese. For some born in China the note
-  names the lodge by the date in Japan. No times of birth were looked up.
+- **No characters:** the tables have no one from a novel, comic, film, series or game. Do not add any.
+- Time zones: the country of birth. For some born in China the note names the lodge by the date in Japan. No times of birth were looked up.
 
 ### The form of a character reading
 
@@ -173,8 +171,8 @@ lunar date there either (윤달 is enough, without its number), and do not call 
    - **Second:** the side that rubs against the first. Say when it comes out, what the other person sees, and where the two collide.
    - **Third:** one thing to say or do at once, for a moment from the second or the first paragraph. Make the moment
      clear, and say in passing why it helps. Whether it is words, an act, a rule, a question or something not to do stands in the file.
-3. `## 인물들`: under `### 실존 인물` one or two names, separated by a comma; under `### 픽셔널 캐릭터` one or two as 『작품』의 이름. Take them from
-   the table in the file, first those that no note below the table concerns, and two characters from two works if the table has two.
+3. `## 인물들`: under `### 실존 인물` one or two names, separated by a comma. Take them from
+   the table in the file, first those that no note below the table concerns.
 
 **Where the content comes from.** Layer 4 of the lodge's own file: two or three rows that pull against each other, their column 지나칠 때, 관계에서,
 and one of 해볼 것; for 柳 also 현대 일본의 해석. Turn them into scenes in your own words, and do not hedge each line. The rows are notes: take the idea, not the wording,
