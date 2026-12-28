@@ -14,9 +14,9 @@ import pytest
 
 from sky_machine.sukuyo.calendar import MONTHS
 from sky_machine.sukuyo.chart import SukuyoBirth, lodge_number
-from sky_machine.sukuyo.data import DISTANCES, LODGES, RELATIONS, TEMPERAMENTS
+from sky_machine.sukuyo.data import DISTANCES, LODGES, RELATIONS, SEATS, TEMPERAMENTS
 from sky_machine.sukuyo.lunar_table import OTHER_NUMBERS_2033, OTHER_STARTS
-from sky_machine.sukuyo.relationships import distance, relation
+from sky_machine.sukuyo.relationships import distance, relation, seat
 
 from .test_sukuyo_people import people
 from .test_sukuyo_sources import FILES, lodge, temperament
@@ -187,11 +187,9 @@ def test_the_page_opens_as_one_file_without_any_request() -> None:
 
 
 def test_every_reading_shows_without_the_script() -> None:
-    hidden = {attrs.get("id") for _, attrs in tags() if "hidden" in attrs}
-    outside = [name for name in hidden if f'id="{name}"' not in FINDER]
-    assert "finder" in hidden and outside == [
-        "toggle"
-    ]  # both do nothing without the script, which shows them
+    outside = PAGE.replace(FINDER, "")
+    assert re.findall(r"<(\w+)[^>]* hidden>", outside.split("<script")[0]) == ["button"]  # 모두 펼치기
+    assert FINDER.startswith(' id="finder" aria-label="생일로 찾기" hidden>')
     assert "아래에 모든 풀이가 보입니다" in PAGE.split("<noscript>")[1].split("</noscript>")[0]
 
 
@@ -251,6 +249,41 @@ def test_the_page_gives_the_relation_of_the_engine_for_every_pair() -> None:
             apart = distance(a, b)
             band = names.index(apart["band"]["name"]) if apart["band"] else None
             assert found[a][b] == {"pair": relation(a, b)["ja"], "steps": apart["steps"], "band": band}
+
+
+def test_the_page_counts_the_seat_of_the_day_like_the_engine() -> None:
+    found = run("""
+        const all = [...Array(27).keys()];
+        const seats = all.map((a) => all.map((b) => sukuyo.seat(a, b)));
+        const day = sukuyo.ofDay(sukuyo.toDay(2026, 12, 28)).lodge;
+        console.log(JSON.stringify({ seats, day }));
+    """)
+    for a in range(27):
+        for b in range(27):
+            ours = seat(a, b)
+            wanted = {"count": ours["count"], "seat": ours["ja"], "round": (ours["count"] - 1) // 9}
+            assert found["seats"][a][b] == wanted
+    han = [name for name, *_ in LODGES]
+    assert han[found["day"]] == "軫"
+    assert found["seats"][han.index("柳")][found["day"]] == {"count": 5, "seat": "ki", "round": 0}
+    assert found["seats"][han.index("畢")][found["day"]] == {"count": 10, "seat": "go", "round": 1}
+
+
+def test_every_seat_of_the_day_has_its_text_and_none_frightens() -> None:
+    panel = FINDER.split('id="panel-today"')[1].split('role="tabpanel"')[0]
+    texts = dict(re.findall(r'(?s)<div data-seat="(\w+)" data-name="[^"]+" hidden>(.*?)</div>', panel))
+    names = dict(re.findall(r'data-seat="(\w+)" data-name="([^"]+)"', panel))
+    assert (
+        names == {ja: f"{ko}({han})" for han, (ja, ko, _) in SEATS.items()} and texts.keys() == names.keys()
+    )
+    for text in texts.values():
+        said = [plain(p) for p in re.findall(r"(?s)<p>(.*?)</p>", text)]
+        assert len(said) == 2 and "옛글" in said[0] and said[0].endswith("읽습니다.")
+        assert not re.search(r"사고|병이|다칠|손해|조심|위험|불길|행운|점수|별점|미루", " ".join(said))
+    assert [n for n in re.findall(r'data-round="(\d)"', panel)] == ["0", "1", "2"]
+    assert (
+        "『숙요경』의 삼구비숙(三九秘宿) 대목에서 왔고" in panel and "이 풀이에 맞춰 바꾸지 마세요" in panel
+    )
 
 
 def test_only_real_dates_are_taken() -> None:

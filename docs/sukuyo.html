@@ -92,6 +92,7 @@ input[aria-invalid="true"] { border-width: 2px; border-color: var(--ink); }
 .found { display: flex; align-items: center; gap: 1rem; margin-bottom: .625rem; }
 .found .han { color: var(--mark); font-size: 3.5rem; line-height: 1.1; }
 .found h2 + p { margin-top: .125rem; }
+.panel [data-seat] p, .panel > div > p:not([class]) { font-size: 1.0625rem; line-height: 1.85; }
 .more { font-weight: 600; text-underline-offset: .25em; }
 #two { margin-top: 1.25rem; }
 
@@ -209,6 +210,7 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
       <div id="results" hidden>
         <div class="tabs" role="tablist" aria-label="무엇을 볼까요">
           <button type="button" role="tab" id="tab-lodge" aria-controls="panel-lodge">내 숙</button>
+          <button type="button" role="tab" id="tab-today" aria-controls="panel-today">오늘의 운세</button>
           <button type="button" role="tab" id="tab-two" aria-controls="panel-two">두 사람</button>
         </div>
 
@@ -223,6 +225,63 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
           <p class="open" id="my-others"></p>
           <p><a class="more" id="my-link" href="#lodge-01-bo">풀이 읽기</a></p>
           <p class="hint">한국과 일본 밖에서 태어났거나 자정 무렵에 태어났다면 다른 숙일 수도 있습니다.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-today" aria-labelledby="tab-today" hidden>
+          <div id="today">
+            <h2 id="today-name"></h2>
+            <p class="soft" id="today-count"></p>
+            <p class="open" id="today-others"></p>
+            <div data-seat="mei" data-name="명(命)" hidden>
+              <p>옛글이 일을 크게 벌이지 말라고 한 날입니다. 내 숙과 같은 숙이 돌아온 날이라, 하던 일을 하던 만큼만 하는 날로 읽습니다.</p>
+              <p>오늘은 할 일 목록에 새 줄을 더하는 대신, 이미 적힌 것 하나를 끝내고 줄을 그어 보세요.</p>
+            </div>
+            <div data-seat="ei" data-name="영(栄)" hidden>
+              <p>옛글이 윗사람을 만나고, 하려던 일을 시작하고, 새 옷을 입기 좋다고 한 날입니다. 안에 두었던 것을 밖에 내보이는 날로 읽습니다.</p>
+              <p>다듬기만 하던 글이나 그림이 있다면 오늘 한 사람에게 먼저 보여 주세요.</p>
+            </div>
+            <div data-seat="sui" data-name="쇠(衰)" hidden>
+              <p>옛글이 해로운 것을 덜어 내고 몸을 돌보는 데 쓰라고 한 날입니다. 무언가를 더 얹기보다 내려놓는 날로 읽습니다.</p>
+              <p>오늘은 가방을 뒤집어 비우고, 한 달 동안 꺼내지 않은 것은 두고 나가 보세요.</p>
+            </div>
+            <div data-seat="an" data-name="안(安)" hidden>
+              <p>옛글이 집을 옮기고, 잠자리를 꾸미고, 길을 떠나기 좋다고 한 날입니다. 머무는 자리를 손보면 마음도 함께 가라앉는 날로 읽습니다.</p>
+              <p>자주 앉는 의자를 볕이 드는 쪽으로 옮기고 십 분만 앉아 있어 보세요.</p>
+            </div>
+            <div data-seat="ki" data-name="위(危)" hidden>
+              <p>글자는 위태롭다는 뜻이지만, 옛글은 사람을 사귀고 함께 먹고 즐기는 일에는 좋다고 했습니다. 먼 길보다 가까운 자리가 어울리는 날로 읽습니다.</p>
+              <p>오늘 점심에는 늘 지나치기만 하던 사람에게 같이 먹자고 말을 걸어 보세요.</p>
+            </div>
+            <div data-seat="sei" data-name="성(成)" hidden>
+              <p>옛글이 배우고 묻고 자신을 닦는 일에 좋다고 한 날입니다. 이미 시작한 공부가 손에 붙는 날로 읽습니다.</p>
+              <p>접어 둔 책이나 듣다 만 강의를 펴고, 멈춘 곳에서 딱 한 쪽만 이어 가 보세요.</p>
+            </div>
+            <div data-seat="kai" data-name="괴(壊)" hidden>
+              <p>글자는 무너진다는 뜻이지만, 옛글은 해로운 것을 누르고 물리치는 일에는 쓰라고 했습니다. 무언가를 잃는 날이 아니라 그만두는 데 힘이 실리는 날로 읽습니다.</p>
+              <p>보지도 않으면서 울리게 둔 휴대폰 알림을 하나 꺼 보세요.</p>
+            </div>
+            <div data-seat="yu" data-name="우(友)" hidden>
+              <p>옛글이 벗을 사귀고 함께 모이기 좋다고 한 날입니다. 한동안 뜸했던 사이에도 말을 붙이기 쉬운 날로 읽습니다.</p>
+              <p>길에서 누군가 떠오르는 것을 보면 사진을 찍어 그 사람에게 보내 보세요.</p>
+            </div>
+            <div data-seat="shin" data-name="친(親)" hidden>
+              <p>옛글이 우의 날과 나란히, 정을 맺고 함께 모이기 좋다고 한 날입니다. 새 얼굴을 찾기보다 곁에 있는 사람을 한 번 더 보는 날로 읽습니다.</p>
+              <p>오늘 저녁에는 휴대폰을 뒤집어 놓고, 식구나 친구의 하루 이야기를 끝까지 들어 보세요.</p>
+            </div>
+            <div data-seat="go" data-name="업(業)" hidden>
+              <p>옛글의 말이 서로 다른 날입니다. 한 대목은 하는 일마다 좋다고 하고, 다른 대목은 좋은 일도 나쁜 일도 잘 이루어지지 않는다고 합니다. 그래서 결과를 재지 않아도 되는 일에 어울리는 날로 읽습니다.</p>
+              <p>화분에 물을 주거나 신발을 닦고, 잘됐는지는 따지지 말아 보세요.</p>
+            </div>
+            <div data-seat="tai" data-name="태(胎)" hidden>
+              <p>옛글이 명의 날과 함께, 일을 크게 벌이지 말라고 한 날입니다. 아이를 품는다는 글자처럼, 생각을 안에 품어 두는 날로 읽습니다.</p>
+              <p>하고 싶은 일이 떠오르면 종이에 한 줄로 적어 지갑에 넣어 두세요.</p>
+            </div>
+            <p class="soft" data-round="0" hidden>첫째 아홉 자리인 명(命)의 묶음입니다. 내 쪽을 살피는 때로 읽습니다.</p>
+            <p class="soft" data-round="1" hidden>둘째 아홉 자리인 업(業)의 묶음입니다. 하던 일을 이어 가는 때로 읽습니다.</p>
+            <p class="soft" data-round="2" hidden>셋째 아홉 자리인 태(胎)의 묶음입니다. 다음 일을 품고 준비하는 때로 읽습니다.</p>
+            <p class="hint">그날 무엇을 하라는 말은 『숙요경』의 삼구비숙(三九秘宿) 대목에서 왔고, "읽습니다"라고 적은 풀이와 오늘 해 볼 일은 이 페이지에서 썼습니다. 하루가 좋고 나쁨을 정하는 말은 아니니, 계약이나 치료처럼 정해 둔 일은 이 풀이에 맞춰 바꾸지 마세요.</p>
+          </div>
+          <p id="today-none" hidden>기기의 날짜를 읽지 못했습니다. 날짜 설정을 확인해 주세요.</p>
         </div>
 
         <div class="panel" role="tabpanel" id="panel-two" aria-labelledby="tab-two" hidden>
@@ -1082,7 +1141,15 @@ const sukuyo = (() => {
     return { pair, steps, band: steps % 9 === 0 ? null : steps <= 4 ? 0 : steps <= 8 ? 1 : 2 };
   }
 
-  return { toDay, inRange, ofDay, relation };
+  // 내 숙을 1로 놓고 다른 숙까지 센 자리. 아홉 자리씩 명, 업, 태의 세 묶음이다.
+  const SEATS = ['mei', 'ei', 'sui', 'an', 'ki', 'sei', 'kai', 'yu', 'shin'];
+  function seat(own, other) {
+    const step = (other - own + 27) % 27;
+    const round = Math.floor(step / 9);
+    return { count: step + 1, seat: step % 9 === 0 ? ['mei', 'go', 'tai'][round] : SEATS[step % 9], round };
+  }
+
+  return { toDay, inRange, ofDay, relation, seat };
 })();
 </script>
 
@@ -1225,6 +1292,42 @@ const sukuyo = (() => {
     draw(pairs);
   }
 
+  const COUNT = ['첫', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두', '열세', '열네',
+    '열다섯', '열여섯', '열일곱', '열여덟', '열아홉', '스무', '스물한', '스물두', '스물세', '스물네', '스물다섯',
+    '스물여섯', '스물일곱'];
+
+  // 오늘은 방문자 기기의 날짜다.
+  let shownDay = '';
+  function drawToday() {
+    const now = new Date();
+    const ymd = [now.getFullYear(), now.getMonth() + 1, now.getDate()];
+    shownDay = ymd.join('-');
+    const known = sukuyo.inRange(ymd[0]);
+    $('today').hidden = !known;
+    $('today-none').hidden = known;
+    if (!known) return;
+    const { me } = dates;
+    const today = sukuyo.ofDay(sukuyo.toDay(...ymd));
+    const { count, seat, round } = sukuyo.seat(me.lodge, today.lodge);
+    for (const p of $('today').querySelectorAll('[data-seat]')) p.hidden = p.dataset.seat !== seat;
+    for (const p of $('today').querySelectorAll('[data-round]')) p.hidden = Number(p.dataset.round) !== round;
+    const seatName = $('today').querySelector(`[data-seat="${seat}"]`).dataset.name;
+    $('today-name').textContent = `오늘은 ${name(today.lodge)}의 날, 나에게는 ${seatName}의 날`;
+    $('today-count').textContent = `${ymd[1]}월 ${ymd[2]}일. 내 숙 ${name(me.lodge)}부터 1로 세면 오늘의 숙은 ${COUNT[count - 1]} 번째입니다.`;
+    const open = othersText(today);
+    const mayDiffer = me.others.length || today.others.length;
+    $('today-others').textContent = (open && `오늘은 ${open} `) + (mayDiffer ? '숙이 다르면 자리도 달라집니다.' : '');
+  }
+
+  // 페이지를 열어 둔 채 자정을 넘기면 다시 그린다.
+  function checkDay() {
+    const now = new Date();
+    if (dates.me && shownDay !== [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-')) drawToday();
+  }
+  setInterval(checkDay, 20000);
+  addEventListener('visibilitychange', checkDay);
+  addEventListener('pageshow', checkDay);
+
   const SAY = {
     me: () => `내 숙은 ${name(dates.me.lodge)}입니다. ${othersText(dates.me)}`,
     other: () => `${$('two-name').textContent}. ${$('two-steps').textContent}. ${$('two-others').textContent}`,
@@ -1234,6 +1337,7 @@ const sukuyo = (() => {
     $('results').hidden = !dates.me;
     if (!dates.me) return;
     drawMine();
+    drawToday();
     drawTwo();
   }
 
