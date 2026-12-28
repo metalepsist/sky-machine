@@ -93,7 +93,7 @@ button {
 }
 
 article { padding: 1.75rem 0 2rem; }
-main:not(.one) article + article { border-top: 1px solid var(--line); }
+:not(.one) > article + article { border-top: 1px solid var(--line); }
 article header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
 article header .han { color: var(--mark); font-size: 3.5rem; line-height: 1.1; }
 h2 { font-size: 1.375rem; }
@@ -111,26 +111,41 @@ dd { margin: 0; }
 .turn a { padding: .5rem .75rem; border-radius: 6px; text-decoration: none; }
 .turn small { margin-right: .25rem; }
 
-.groups { padding-top: 2rem; border-top: 1px solid var(--line); }
-.groups h2 { font-size: 1.25rem; }
-.groups p { margin: .5rem 0 1rem; }
+.groups, .pairs { padding-top: 2rem; border-top: 1px solid var(--line); }
+.groups h2, .pairs h2 { font-size: 1.25rem; }
+.groups p, .pairs > p { margin: .5rem 0 1rem; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .625rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { width: 9.5rem; padding-right: 1rem; font-weight: 600; }
 th small { display: block; font-weight: 400; }
 td a { display: inline-block; padding: .125rem .5rem; border-radius: 6px; text-underline-offset: .25em; }
+
+.groups { margin-bottom: 2.5rem; }
+.pairs ol { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 27rem; }
+.pairs article { padding: 1.5rem 0; }
+.pairs .han { font-size: 1.25rem; }
+h3 { margin-bottom: .75rem; font-size: 1.125rem; }
+.pairs article > .steps { margin: -.5rem 0 .75rem; font-size: .9375rem; }
+.pairs dl { grid-template-columns: 1fr; margin: 0; font-size: 1rem; line-height: 1.8; }
+.pairs dt { color: inherit; font-weight: 600; }
+.pairs dt small { font-weight: 400; white-space: nowrap; }
+.pairs dd { margin-bottom: .875rem; }
+
 footer { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .875rem; }
 footer p { margin: 0 0 .375rem; max-width: 40rem; }
 
 @media (min-width: 56rem) {
   body { padding: 3.5rem 2rem 5rem; }
   .columns { display: grid; grid-template-columns: 14rem minmax(0, 40rem); gap: 0 5rem; }
-  .pick { position: sticky; top: 1.5rem; align-self: start; }
-  .pick ol { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .lodges { position: sticky; top: 1.5rem; align-self: start; }
+  .lodges ol { grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .pick li a { padding: .25rem 0 .375rem; font-size: .75rem; }
   .pick .han { font-size: 1.5rem; }
-  article:first-child { padding-top: 0; }
-  .one article { padding-top: 0; scroll-margin-top: 1.5rem; }
+  main article:first-child { padding-top: 0; }
+  main.one article { padding-top: 0; }
+  .one article { scroll-margin-top: 1.5rem; }
+  .pairs dl { grid-template-columns: 5rem 1fr; gap: 1rem 1.25rem; }
+  .pairs dd { margin: 0; }
   .turn { margin-bottom: 1rem; }
 }
 @media print {
@@ -146,7 +161,7 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
   </header>
 
   <div class="columns">
-    <nav class="pick" aria-label="숙 고르기">
+    <nav class="pick lodges" aria-label="숙 고르기">
       <ol>
         <li><a href="#lodge-01-bo"><span class="han" lang="ja">昴</span> <span>묘숙</span></a></li>
         <li><a href="#lodge-02-hitsu"><span class="han" lang="ja">畢</span> <span>필숙</span></a></li>
@@ -798,6 +813,87 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
         </table>
       </section>
 
+      <section class="pairs" aria-labelledby="pairs">
+        <h2 id="pairs">관계와 거리</h2>
+        <p class="soft">두 사람의 숙이 27숙의 둥근 차례에서 몇 칸 떨어졌는지로 관계를 읽습니다. 사는 곳의 거리가 아닙니다. 여섯 관계와 세 거리는 현대 일본 숙요의 해석이고, 『숙요경』에서는 찾지 못했습니다.</p>
+        <nav class="pick" aria-label="관계 고르기">
+          <ol>
+            <li><a href="#pair-eishin"><span class="han" lang="ja">栄親</span> <span>영친</span></a></li>
+            <li><a href="#pair-yusui"><span class="han" lang="ja">友衰</span> <span>우쇠</span></a></li>
+            <li><a href="#pair-ankai"><span class="han" lang="ja">安壊</span> <span>안괴</span></a></li>
+            <li><a href="#pair-kisei"><span class="han" lang="ja">危成</span> <span>위성</span></a></li>
+            <li><a href="#pair-mei"><span class="han" lang="ja">命</span> <span>명</span></a></li>
+            <li><a href="#pair-gotai"><span class="han" lang="ja">業胎</span> <span>업태</span></a></li>
+          </ol>
+        </nav>
+        <div class="readings">
+          <article id="pair-eishin" tabindex="-1">
+            <h3>영친(栄親): 서로를 키우는 사이</h3>
+            <p>한 사람이 잘되면 다른 한 사람도 기운이 나는 사이입니다. 편안한 만큼, 말하지 않아도 알 거라고 믿기 쉽습니다.</p>
+            <dl>
+              <dt>근거리 <small>1칸</small></dt>
+              <dd>만난 지 얼마 안 되어 서로의 일상에 자연스럽게 들어옵니다. 밥은 먹었는지 묻고, 바쁜 날에는 일을 나눠 듭니다. 돕는 일이 당연해지기 전에 고맙다는 말을 자주 꺼내 두면 좋습니다.</dd>
+              <dt>중거리 <small>8칸</small></dt>
+              <dd>각자 할 일을 하다가 필요할 때 손을 내미는 사이입니다. 함께 배우거나 만들 것이 있으면 금세 가까워집니다. 둘이 함께 이루고 싶은 것을 하나 정해 두면 만남이 끊기지 않습니다.</dd>
+              <dt>원거리 <small>10칸</small></dt>
+              <dd>자주 보지 않아도 서로의 소식이 반갑습니다. 천천히 쌓인 믿음이라 가까워지는 데 시간이 걸립니다. 잘 지내겠거니 넘기지 말고, 먼저 안부를 물을 날을 정해 두세요.</dd>
+            </dl>
+          </article>
+
+          <article id="pair-yusui" tabindex="-1">
+            <h3>우쇠(友衰): 마음이 먼저 통하는 사이</h3>
+            <p>함께 있으면 긴장이 풀리고 속마음이 쉽게 나옵니다. 다정함이 한쪽으로 기울면 더 주는 사람이 조용히 지칩니다.</p>
+            <dl>
+              <dt>근거리 <small>2칸</small></dt>
+              <dd>처음부터 오래 안 사람처럼 말이 잘 통합니다. 둘이 있는 시간이 좋아 해야 할 일을 자꾸 미루기도 합니다. 만나는 날 사이에 각자의 하루를 남겨 두면 오래 편안합니다.</dd>
+              <dt>중거리 <small>7칸</small></dt>
+              <dd>힘든 날 떠오르는 사람이지만, 매일 붙어 있지는 않습니다. 고민을 들어 주는 역할이 한 사람에게 굳어지기 쉽습니다. 이번에 들어 주었다면 다음에는 내 이야기를 먼저 꺼내 보세요.</dd>
+              <dt>원거리 <small>11칸</small></dt>
+              <dd>만나면 따뜻하고, 헤어지면 각자의 자리로 조용히 돌아갑니다. 서운한 일이 있어도 괜찮다며 넘기다 보면 연락이 뜸해집니다. 작은 서운함일 때 짧게라도 전하는 편이 낫습니다.</dd>
+            </dl>
+          </article>
+
+          <article id="pair-ankai" tabindex="-1">
+            <h3>안괴(安壊): 강하게 끌리고 흔들리는 사이</h3>
+            <p>눈길이 가고 마음이 크게 움직이는 만큼, 서로의 균형도 흔들리기 쉽습니다. 이름이 세다고 헤어질 사이라는 뜻은 아닙니다.</p>
+            <dl>
+              <dt>근거리 <small>3칸</small></dt>
+              <dd>빠르게 가까워지고, 부딪칠 때도 빠르게 뜨거워집니다. 연락의 횟수나 말투 하나에 하루의 기분이 달라지기도 합니다. 다툼이 커질 때 잠시 멈추자는 신호를 미리 정해 두세요.</dd>
+              <dt>중거리 <small>6칸</small></dt>
+              <dd>끌리는 마음과 지키고 싶은 거리가 번갈아 찾아옵니다. 한 사람이 다가서면 다른 사람은 한 걸음 물러나기도 합니다. 무엇이 부담스러운지 탓하지 않고 말할 수 있으면 걸음이 맞아 갑니다.</dd>
+              <dt>원거리 <small>12칸</small></dt>
+              <dd>처음에는 잘 모르다가, 시간이 지나 서로의 영향이 컸다는 것을 알게 됩니다. 참고 넘긴 일이 한꺼번에 나오기도 합니다. 싫은 것은 싫다고 그때그때 말해도 괜찮은 사이인지 살펴보세요.</dd>
+            </dl>
+          </article>
+
+          <article id="pair-kisei" tabindex="-1">
+            <h3>위성(危成): 달라서 배우는 사이</h3>
+            <p>생각하는 순서도, 잘하는 일도 다릅니다. 그 차이가 답답할 때도 있지만, 함께할 일이 생기면 서로의 빈 곳을 채웁니다.</p>
+            <dl>
+              <dt>근거리 <small>4칸</small></dt>
+              <dd>가까이에서 자주 보니 다른 점이 먼저 눈에 띕니다. 같은 일을 두고 방법이 달라 말이 길어지기도 합니다. 누가 무엇을 맡을지 먼저 나누면 부딪칠 일이 줄어듭니다.</dd>
+              <dt>중거리 <small>5칸</small></dt>
+              <dd>적당히 떨어져 있어 서로의 다른 점이 흥미롭게 보입니다. 혼자서는 떠올리지 못한 답을 상대에게서 얻습니다. 의견이 갈리면 어느 쪽이 맞는지보다 무엇을 이루려는지부터 맞춰 보세요.</dd>
+              <dt>원거리 <small>13칸</small></dt>
+              <dd>사는 방식이 달라 서로를 알아 가는 데 시간이 듭니다. 서두르지 않으면 존중하며 지내기 좋은 사이입니다. 짐작한 것이 맞는지 한 번 더 물으면 오해가 줄어듭니다.</dd>
+            </dl>
+          </article>
+
+          <article id="pair-mei" tabindex="-1">
+            <h3>명(命): 거울 같은 사이</h3>
+            <p class="steps soft">거리 없음 <small>0칸</small></p>
+            <p>두 사람의 숙이 같습니다. 설명하지 않아도 통하는 순간이 많고, 고치고 싶던 내 모습을 상대에게서 보기도 합니다. 상대의 어떤 점이 유난히 거슬린다면, 내게도 있는 모습인지 먼저 돌아보세요.</p>
+          </article>
+
+          <article id="pair-gotai" tabindex="-1">
+            <h3>업태(業胎): 낯설지 않은 사이</h3>
+            <p class="steps soft">거리 없음 <small>9칸</small></p>
+            <p>처음 만났는데도 익숙하고, 말없이 있어도 어색하지 않다고 읽습니다. 전생의 인연이라는 말도 있지만 하나의 비유일 뿐입니다. 익숙하다는 이유로 참기만 하지 말고, 바라는 것을 말로 확인해 두세요.</p>
+          </article>
+        </div>
+        <p class="soft">관계의 이름은 결말을 정하지 않습니다. 숙요 궁합이 맞는지 시험한 연구도 찾지 못했습니다.</p>
+      </section>
+
       <footer class="soft">
         <p>숙요는 달력으로 정하는 상징이며, 실제 달의 위치가 아닙니다.</p>
         <p>인물은 생일로 계산한 숙이 같을 뿐입니다.</p>
@@ -806,60 +902,67 @@ footer p { margin: 0 0 .375rem; max-width: 40rem; }
   </div>
 
 <script>
-// 스크립트가 꺼져 있으면 모든 풀이가 보인다. 켜져 있으면 주소의 # 뒤에 적힌 숙 하나만 보인다.
+// 스크립트가 꺼져 있으면 모든 풀이가 보인다. 켜져 있으면 숙 하나와 관계 하나만 보이고, 주소의 #으로 고른다.
 (() => {
-  const main = document.querySelector('main');
-  const articles = [...main.children];
-  const picks = [...document.querySelectorAll('.pick li a')];
+  const group = (box, links) => ({
+    box: document.querySelector(box),
+    articles: [...document.querySelectorAll(box + ' > article')],
+    links: [...document.querySelectorAll(links)],
+    current: 0,
+    all: false,
+  });
+  const lodges = group('main', '.lodges li a');
+  const pairs = group('.readings', '.pairs li a');
   const toggle = document.getElementById('toggle');
-  let current = 0;
-  let all = false;
 
-  const named = () => articles.findIndex((a) => '#' + a.id === location.hash);
-
-  function draw() {
-    main.classList.toggle('one', !all);
-    articles.forEach((a, i) => { a.hidden = !all && i !== current; });
-    picks.forEach((a, i) => {
-      if (!all && i === current) a.setAttribute('aria-current', 'true');
+  function draw(g) {
+    g.box.classList.toggle('one', !g.all);
+    g.articles.forEach((a, i) => { a.hidden = !g.all && i !== g.current; });
+    g.links.forEach((a, i) => {
+      if (!g.all && i === g.current) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-    toggle.textContent = all ? '하나씩 보기' : '모두 펼치기';
   }
 
   // 풀이의 첫머리가 이미 보이면 화면을 움직이지 않는다.
-  function reveal() {
-    const top = articles[current].getBoundingClientRect().top;
-    if (all || top < 0 || top > innerHeight / 2) articles[current].scrollIntoView();
+  function reveal(g) {
+    const article = g.articles[g.current];
+    const top = article.getBoundingClientRect().top;
+    if (g.all || top < 0 || top > innerHeight / 2) article.scrollIntoView();
   }
 
   function open() {
-    const i = named();
-    if (i < 0) return;
-    current = i;
-    draw();
-    articles[i].focus({ preventScroll: true });
-    reveal();
+    for (const g of [lodges, pairs]) {
+      const i = g.articles.findIndex((a) => '#' + a.id === location.hash);
+      if (i < 0) continue;
+      g.current = i;
+      draw(g);
+      g.articles[i].focus({ preventScroll: true });
+      reveal(g);
+    }
   }
 
   addEventListener('hashchange', open);
 
   toggle.addEventListener('click', () => {
-    all = !all;
-    draw();
-    reveal();
+    lodges.all = !lodges.all;
+    toggle.textContent = lodges.all ? '하나씩 보기' : '모두 펼치기';
+    draw(lodges);
+    reveal(lodges);
   });
 
-  // 왼쪽과 오른쪽 화살표로 이전 숙과 다음 숙을 연다.
+  // 왼쪽과 오른쪽 화살표로 이전 숙과 다음 숙을 연다. 관계 구역 안에서는 관계를 넘긴다.
   addEventListener('keydown', (e) => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (!step || all || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const g = document.activeElement.closest('.pairs') ? pairs : lodges;
+    if (!step || g.all || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    location.hash = articles[(current + step + articles.length) % articles.length].id;
+    location.hash = g.articles[(g.current + step + g.articles.length) % g.articles.length].id;
   });
 
   toggle.hidden = false;
-  draw();
+  draw(lodges);
+  draw(pairs);
   open();
 })();
 </script>

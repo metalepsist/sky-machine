@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from sky_machine.sukuyo.data import LODGES, TEMPERAMENTS
+from sky_machine.sukuyo.data import DISTANCES, LODGES, RELATIONS, TEMPERAMENTS
+from sky_machine.sukuyo.relationships import distance, relation
 
 from .test_sukuyo_people import people
 from .test_sukuyo_sources import FILES, lodge, temperament
@@ -37,7 +38,13 @@ def link_name(name: str) -> str:
     return f"{heading(name).split(' / ')[0].split('(')[0]}({lodge(name)})"
 
 
-ARTICLES = dict(re.findall(r'(?s)<article id="([^"]+)"[^>]*>(.*?)</article>', PAGE))
+def articles(html: str) -> dict[str, str]:
+    return dict(re.findall(r'(?s)<article id="([^"]+)"[^>]*>(.*?)</article>', html))
+
+
+MAIN = PAGE.split("<main>")[1].split("</main>")[0]
+ARTICLES = articles(MAIN)
+PAIRS = PAGE.split('<section class="pairs"')[1].split("</section>")[0]
 
 
 class Tags(HTMLParser):
@@ -56,8 +63,8 @@ def tags() -> list[tuple[str, dict[str, str | None]]]:
 
 
 def test_all_27_lodges_are_there_once_and_in_order() -> None:
-    assert re.findall(r'<article id="([^"]+)"', PAGE) == [page_id(name) for name in FILES]
-    picker = PAGE.split('<nav class="pick"')[1].split("</nav>")[0]
+    assert re.findall(r'<article id="([^"]+)"', MAIN) == [page_id(name) for name in FILES]
+    picker = PAGE.split('<nav class="pick lodges"')[1].split("</nav>")[0]
     links = re.findall(r'(?s)<a href="#([^"]+)">(.*?)</a>', picker)
     names = [(page_id(name), f"{lodge(name)} {link_name(name).split('(')[0]}") for name in FILES]
     assert [(target, plain(text)) for target, text in links] == names
@@ -108,6 +115,47 @@ def test_the_table_of_classes_matches_and_leaves_one_lodge_unsettled() -> None:
         wanted[CLASSES[title] if title else "정하지 않음"].append((page_id(name), link_name(name)))
     assert table == wanted
     assert table["정하지 않음"] == [("lodge-27-i", "위숙(胃)")]
+
+
+def test_the_relations_and_their_steps_match_the_engine_for_every_pair() -> None:
+    shown = {}
+    for target, article in articles(PAIRS).items():
+        match = re.match(r"(.+)\((.+)\): .+", plain(article.split("<h3>")[1].split("</h3>")[0]))
+        assert match
+        steps = re.findall(r"(근거리|중거리|원거리|거리 없음) <small>(\d+)칸</small>", article)
+        shown[target.removeprefix("pair-"), match[2], match[1]] = {int(n): band for band, n in steps}
+    counted: dict[tuple[str, str, str], dict[int, str]] = {}
+    for a in range(len(LODGES)):
+        for b in range(len(LODGES)):
+            pair, apart = relation(a, b), distance(a, b)
+            band = apart["band"]["ko"] if apart["band"] else "거리 없음"
+            counted.setdefault((pair["ja"], pair["han"], pair["ko"]), {})[apart["steps"]] = band
+    assert shown == counted and len(shown) == 6
+
+
+def test_every_relation_can_be_picked_and_has_a_text_for_each_distance() -> None:
+    links = re.findall(r'(?s)<a href="#([^"]+)">(.*?)</a>', PAIRS)
+    names = {f"pair-{ja}": f"{han} {ko}" for han, ja, ko, _ in RELATIONS.values()}
+    assert {target: plain(text) for target, text in links} == names
+    assert [target for target, _ in links] == list(articles(PAIRS))
+    bands = [ko for *_, ko in DISTANCES]
+    for target, article in articles(PAIRS).items():
+        found = [plain(name).split()[0] for name in re.findall(r"(?s)<dt>(.*?)</dt>", article)]
+        texts = [plain(text) for text in re.findall(r"(?s)<dd>(.*?)</dd>", article)]
+        assert found == ([] if target in ("pair-mei", "pair-gotai") else bands)
+        assert len(texts) == len(found) and all(texts)
+
+
+def test_the_relations_are_marked_as_modern_and_as_no_verdict() -> None:
+    text = plain(PAIRS)
+    for said in (
+        "사는 곳의 거리가 아닙니다",
+        "현대 일본 숙요의 해석이고, 『숙요경』에서는 찾지 못했습니다",
+        "결말을 정하지 않습니다",
+        "시험한 연구도 찾지 못했습니다",
+    ):
+        assert said in text
+    assert not re.search(r"\d+ ?[점%]|순위|최고|최악", text)
 
 
 def test_the_page_opens_as_one_file_without_any_request() -> None:
