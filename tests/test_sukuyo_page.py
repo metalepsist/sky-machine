@@ -42,6 +42,11 @@ def heading(name: str) -> str:
     return f"{ko} / {CLASSES[title]}" if title else ko
 
 
+def test_the_title_is_in_japanese_with_korean_below() -> None:
+    assert "<title>月の宿曜 | 달의 숙요</title>" in PAGE
+    assert re.search(r'<h1 lang="ja">月の宿曜</h1>\s*<p class="soft subtitle">달의 숙요</p>', PAGE)
+
+
 def link_name(name: str) -> str:
     return f"{heading(name).split(' / ')[0].split('(')[0]}({lodge(name)})"
 
