@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sky-machine"
-version = "4.11.0"
+version = "4.12.0"
 description = "Deterministic Western, Vedic, BaZi, Tibetan elemental, Zi Wei Dou Shu, sukuyo, feng shui and Qimen Dunjia calculations (zero dependencies) with optional MCP and REST servers"
 readme = "README.md"
 license = { file = "LICENSE" }
