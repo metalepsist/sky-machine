@@ -88,7 +88,7 @@ def test_the_guide_keeps_its_rules() -> None:
         "**No reading of real people.**",
         "**Nobody from memory.**",
         "leave the people out unless the user asks",
-        "can differ by medium or edition",
+        "**No characters:**",
         "**Character reading:** names only",
     ):
         assert rule in people
