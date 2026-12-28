@@ -14,9 +14,15 @@ LAYERS = ["## 1층. 한문 원문", "## 2층. 한국어 번역", "## 3층. 낙�
 FILES = [name for name in reference_names() if name.startswith("sukuyo-lodge-")]
 GUIDE = read_reference("sukuyo")
 HARSH = "독해|잔인|악한|악독|사나|사납|모질|독하|독한|해치|해로|毒|慘|惡性"
-#: Classes whose old name speaks of harm: the reading says the name first. Add 猛惡 with its first file.
-HARSH_CLASSES = {"毒害": '毒害(독해)이고, 글자 뜻은 "독"과 "해침"이다'}
+#: Classes whose old name speaks of harm: the reading says the name first.
+HARSH_CLASSES = {
+    "毒害": '毒害(독해)이고, 글자 뜻은 "독"과 "해침"이다',
+    "猛惡": '猛惡(맹악)이고, 글자 뜻은 "사나움"과 "악함"이다',
+}
 NO_VERDICT = "그 사람에 대한 판정이 아니다"
+HARSH_LINE = "이 분류에 태어난 사람을 거칠게 적은 문장도 있다"
+#: The four lists put this lodge in different groups, so its file names none. The engine keeps one of them.
+UNSETTLED = "sukuyo-lodge-27-i"
 
 
 def layers(name: str) -> list[str]:
@@ -31,6 +37,16 @@ def quotes(text: str) -> str:
 
 def lodge(name: str) -> str:
     return LODGES[int(name.split("-")[2]) - 1][0]
+
+
+def temperament(name: str) -> str | None:
+    if name == UNSETTLED:
+        return None
+    return next(title for title, _, _, members in TEMPERAMENTS if lodge(name) in members)
+
+
+def test_every_lodge_has_its_file() -> None:
+    assert [lodge(name) for name in FILES] == [han for han, *_ in LODGES]
 
 
 def test_the_guide_names_every_lodge_file_and_no_other() -> None:
@@ -95,24 +111,46 @@ def test_no_two_lodges_share_a_thing_to_try() -> None:
 def test_a_harsh_class_is_said_first_and_never_as_a_verdict(name: str) -> None:
     today = layers(name)[3]
     reading, never = today.split("말하지 않는다:")
-    title = next(title for title, _, _, members in TEMPERAMENTS if lodge(name) in members)
+    title = temperament(name)
     # The paragraph that names the class is the only place in the reading where its words may stand.
     if title in HARSH_CLASSES:
         first, reading = reading.split("\n\n", 2)[1:]
         assert first.startswith("**먼저 밝힌다**: ")
-        assert HARSH_CLASSES[title] in first and NO_VERDICT in first
+        assert HARSH_CLASSES[title] in first and NO_VERDICT in first and HARSH_LINE in first
         assert not re.search("慘毒|惡性|조심|위험", first)
         assert "성격이나 판정으로 말하지 않는다" in never
+    elif title == "輕躁":
+        first, reading = reading.split("\n\n", 2)[1:]
+        assert first.startswith("**둘 다 밝힌다**: ") and "輕躁(경조)" in first
+        assert "가볍고 얕거나, 그렇지 않으면 곧고 평온하다" in first
+        assert "두 갈래 가운데 하나를 골라" in never
+    elif title is None:
+        first, reading = reading.split("\n\n", 2)[1:]
+        assert "책마다 다르게 적혀 있다" in first and not re.search("急速|猛惡|毒害|경조", first + reading)
     else:
-        assert "먼저 밝힌다" not in today
+        assert "밝힌다**" not in today
     said = [cell for row in re.findall(r"(?m)^\| (.+) \|$", reading)[2:] for cell in row.split(" | ")[::2]]
     assert not re.search(HARSH, " ".join(said) + reading.split("- **관계에서**")[1])
     assert never.count("\n- ") >= 1
 
 
 def test_a_good_lodge_in_a_harsh_class_gets_no_invented_reason() -> None:
-    first = layers("sukuyo-lodge-16-shin")[3].split("\n\n")[1]
-    assert "좋은 말뿐이다" in first and "원문은 왜 이 분류에 넣었는지 말하지 않는다" in first
+    for name, fact in (("sukuyo-lodge-16-shin", "좋은 말뿐이다"), ("sukuyo-lodge-09-cho", "거친 말이 없고")):
+        first = layers(name)[3].split("\n\n")[1]
+        assert fact in first and "원문은 왜 이 분류에 넣었는지 말하지 않는다" in first
+
+
+def test_the_lodge_with_differing_lists_is_left_unsettled() -> None:
+    text, _, _, today = layers(UNSETTLED)
+    assert "**1-나. 기질 분류: 정하지 않음.**" in text
+    assert (
+        "| 상권 (화면 19) | 어느 분류에도 이름이 없음 | 急速 |" in text
+        and "| 하권 (화면 41) | 猛惡 | 猛惡 |" in text
+    )
+    # The engine still gives one of the four; the file and the guide both forbid passing it on.
+    assert next(title for title, _, _, members in TEMPERAMENTS if lodge(UNSETTLED) in members) == "急速"
+    assert "엔진이 내놓는 急速(급속)도 마찬가지다" in today.split("말하지 않는다:")[1]
+    assert "| 胃 위 | not settled" in GUIDE and "- **胃: no class.**" in GUIDE
 
 
 def test_the_gap_in_the_manuscript_list_is_shown_not_filled() -> None:
@@ -126,10 +164,8 @@ def test_the_gap_in_the_manuscript_list_is_shown_not_filled() -> None:
 
 def test_a_temperament_has_one_text_in_all_its_files() -> None:
     for title, _, _, members in TEMPERAMENTS:
-        names = [name for name in FILES if lodge(name) in members]
-        if not names:
-            continue
-        assert len(names) == len(members), title
+        names = [name for name in FILES if temperament(name) == title]
+        assert {lodge(name) for name in names} == set(members) - {lodge(UNSETTLED)}
         for part in ("1-나", "1-라"):
             texts = set()
             for name in names:
@@ -151,7 +187,7 @@ def test_both_servers_read_the_listed_files_and_nothing_else(rest_app: Any) -> N
         assert get_astrology_reference(name) == read_reference(name)
         assert client.get(f"/reference/{name}").json() == {"content": read_reference(name)}
     for bad in (
-        "sukuyo-lodge-05-sei",
+        "sukuyo-lodge-05-shin",
         "sukuyo-lodge-02-hitsu.md",
         "sukuyo-lodge-",
         "../references/sukuyo-lodge-02-hitsu",

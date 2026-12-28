@@ -52,8 +52,7 @@ Keep the two apart in every reading. The output does it with the keys `classic` 
 
 ## 3. The 27 lodges
 
-The *Xiuyao jing* sorts them into seven temperaments (`classic_temperament`; the second scroll sorts 胃
-differently). The third column sums up its lines on people born under each lodge; the last is a **suggested
+The *Xiuyao jing* sorts them into seven temperaments (`classic_temperament`; not for 胃, see below). The third column sums up its lines on people born under each lodge; the last is a **suggested
 wording for today**, not a quotation. The old lines are harsh: use them as background, never as a verdict.
 
 | Lodge | Temperament | Old text, summed up | Say it today as |
@@ -84,23 +83,28 @@ wording for today**, not a quotation. The old lines are harsh: use them as backg
 | 壁 벽 | steady | careful, thrifty, favoured by those above, gives to good causes | a quiet support that people rely on |
 | 奎 규 | gentle | inherits and earns, spends and earns again, generous, wanders | open-handed, follows good people, finishes one thing first |
 | 婁 누 | quick | many skills, knows remedies, sociable, conscientious at work | organised and helpful |
-| 胃 위 | quick | bold, strong appetites, many followers and many opponents | independent and forceful, picks battles |
+| 胃 위 | not settled: the lists differ | bold, strong appetites, many followers and many opponents | independent and forceful, picks battles |
 
-Two different lodges are both 위 in Korean, 危 and 胃: always write the character. Tie what you say to the table,
-not to a memory of some book.
+Two different lodges are both 위 in Korean, 危 and 胃: always write the character. The table is an overview. For anything about
+a person go to the file of the lodge, not to the table and not to a memory of some book.
 
 ### Source files for single lodges
 
-Fourteen lodges, four whole temperaments, have a file with the old text itself:
+Every lodge has a file with the old text itself:
 
 - steady 安重: 畢 `sukuyo-lodge-02-hitsu.md`, 翼 `sukuyo-lodge-10-yoku.md`, 斗 `sukuyo-lodge-19-to.md`, 壁 `sukuyo-lodge-24-heki.md`
 - gentle 和善: 觜 `sukuyo-lodge-03-shi.md`, 角 `sukuyo-lodge-12-kaku.md`, 房 `sukuyo-lodge-15-bo.md`, 奎 `sukuyo-lodge-25-kei.md`
 - firm and mild 剛柔: 昴 `sukuyo-lodge-01-bo.md`, 氐 `sukuyo-lodge-14-tei.md`
 - fierce 毒害: 参 `sukuyo-lodge-04-shin.md`, 柳 `sukuyo-lodge-07-ryu.md`, 心 `sukuyo-lodge-16-shin.md`, 尾 `sukuyo-lodge-17-bi.md`
+- forceful 猛惡: 星 `sukuyo-lodge-08-sei.md`, 張 `sukuyo-lodge-09-cho.md`, 箕 `sukuyo-lodge-18-ki.md`, 室 `sukuyo-lodge-23-shitsu.md`
+- quick 急速: 鬼 `sukuyo-lodge-06-ki.md`, 軫 `sukuyo-lodge-11-shin.md`, 婁 `sukuyo-lodge-26-ro.md`
+- light, or plain and even 輕躁: 井 `sukuyo-lodge-05-sei.md`, 亢 `sukuyo-lodge-13-ko.md`, 女 `sukuyo-lodge-20-jo.md`,
+  虚 `sukuyo-lodge-21-kyo.md`, 危 `sukuyo-lodge-22-ki.md`
+- not settled: 胃 `sukuyo-lodge-27-i.md`
 
 Read the file only for a lodge that is in the reading (both for a pair), and go by it rather than by the table row. With
-the MCP tool or the REST address for references, ask for the file name without `.md`. The other 13 lodges have none yet: use
-the table, and if asked for their original text say that it is not here. If a file cannot be opened, use the table too.
+the MCP tool or the REST address for references, ask for the file name without `.md`. If a file cannot be opened, use the
+table, and if asked for the original text say that you could not open it.
 
 The files do not repeat the rules for using them; these hold for all. Each file keeps four layers apart:
 
@@ -115,18 +119,29 @@ The files do not repeat the rules for using them; these hold for all. Each file 
   lodge: it says nothing about a person, and is not for choosing a date.
 - Lines on wealth, children, rank or fame are old compliments, never a forecast.
 - **Harsh class: say it first.** When the old name of the class itself speaks of harm or evil, a character reading names it near the
-  start, before the traits, without being asked. It holds for 毒害 (참 参, 유 柳, 심 心, 미 尾), and for 猛惡 and any other such class
-  once its lodges have files. Two or three sentences: the name, what the characters mean (毒 poison, 害 harm), and that it is an
-  old sorting of the lodges, not a verdict on the person. The paragraph 먼저 밝힌다 in the file has the facts.
+  start, before the traits, without being asked. It holds for 毒害 (참 参, 유 柳, 심 心, 미 尾) and 猛惡 (성 星, 장 張, 기 箕, 실 室).
+  Two to four short sentences: the name, what the characters mean (毒 poison, 害 harm; 猛 fierce, 惡 evil), that it is an old sorting
+  of the lodges and not a verdict on the person, and that the old text also has a harsh line about people born in the class. The
+  paragraph 먼저 밝힌다 in the file has the facts.
   - Say the meaning straight. Not "a strong class", and not the engine's English gloss in its place. Do not frighten either: no
     warning, no second reading of the name, and once is enough. Then go on to the traits, which do not come from the class name.
-  - Do not say that the class is only about days: the text has a blunt line on births too (1-나). Mention or quote that line when
-    the user asks for more, and show it whole when they ask for the original. For 参 do not say "only a name" either: its own
-    entry on people has the same word, and the reading says so in a few words.
-  - Where the lines on people are good and the class is harsh (心), say that the text gives no reason. Offer none: no hidden side,
+  - Never shrink it to "only a name" or "only about days". That a harsh line on people exists is said in the reading, in a few words;
+    what it says (1-나) is quoted when the user asks for more, and shown whole when they ask for the original. In 参 and 室 the
+    lodge's own entry is harsh too: say that as well.
+  - Where the lines on people are good and the class is harsh (心, 張), say that the text gives no reason. Offer none: no hidden side,
     no "it means strength".
   - Never a judgement of the user or a partner: not "you are harmful", not "a cruel side", not a reason to be careful of someone.
     In a compatibility reading name the class only if you describe that person's character.
+- **A class with two sides: say both.** The old text says of people born in 輕躁 (정 井, 항 亢, 여 女, 허 虚, 위 危) that they are light and
+  shallow, "or else" plain and even. A character reading gives the name, its meaning (light and restless) and both halves, in one or two sentences. Do
+  not choose one for the user, not even from the other lines of the lodge, and do not ask which one they are. The paragraph 둘 다 밝힌다 has the facts.
+- **胃: no class.** The books put 위 胃 in different groups. A character reading says so once, short and plain ("옛 책마다 위숙을 넣은 무리가
+  달라서, 위숙만 설명한 구절로 풀이할게요"), and reads from the lodge's own entry alone. The engine gives 急速 (quick) as its
+  `classic_temperament`, after one list out of four: never pass that on as the person's group, and take nothing from the lines on 急速 or
+  猛惡. Name the groups only when asked, and then all four lists.
+- **Two people, two files.** Each file speaks of one person, never of the pair. What is between them comes from the seats and the pair (sections 4
+  and 5) alone: not from two classes set side by side ("two harsh ones clash", "a fierce one and a light one"), and not from a harsh
+  line of either file. Say of each what they may bring and need, in the same tone and at the same length for both.
 - **One thing to try: choose.** Each file has two or three, each with its situation (해볼 것). Give one. Take the one that fits what the
   user told you; if they told nothing, the one that belongs to the point you made most of, not the first by habit. Say it in your own
   words, with a small example that suits the user, and do not copy the line. The advice is ours; the phrase after 근거 is only what it starts from.
@@ -198,10 +213,10 @@ be felt early and strongly, far slowly and with more room. Sites differ on what 
 
 ### Reading recipe
 
-One person: warnings → lodge and lunar date → temperament (a harsh class by its old name, section 3) and two or three traits, in today's wording → one thing to try.
-Where the lodge has a file (section 3), take the traits from it, and choose the one thing from its two or three.
+One person: warnings → lodge and lunar date → temperament (section 3: a harsh class by its old name, both sides of 輕躁, none for 胃) and two or three traits, in today's wording → one thing to try.
+Take the traits from the file of the lodge (section 3), and choose the one thing from its two or three.
 Leave `moon_angle_reference` out, unless the user asks about it or speaks of another result (section 7).
-Two people: warnings → both lodges → the two seats and what the old text says of each → the modern pair and
+Two people: warnings → both lodges, a trait or two of each from its file → the two seats and what the old text says of each → the modern pair and
 distance → what usually goes well, what to agree on → what this cannot tell, with the sentence on evidence.
 If `if_a_lodge_is_the_other_one` is not empty, say which pair they would be then.
 
@@ -267,14 +282,14 @@ parts. Without a birth time or a time zone there is none, and noon is never put 
 ## Limits
 
 - The *Xiuyao jing* was read in the Chinese text on Wikisource. Its month table has 28 lodges and does not fit
-  its own example; the 27-lodge table handed down in Japan does, and NAOJ prints it. The passages on the fourteen
-  lodges with a file were also compared with one manuscript copied in Japan in 1817; the other lodges were not, and no older manuscript was seen.
+  its own example; the 27-lodge table handed down in Japan does, and NAOJ prints it. The passages on the 27
+  lodges and their temperaments were also compared with one manuscript copied in Japan in 1817; no older manuscript was seen.
 - One symbol for a whole day cannot tell apart people born on the same day, and knows nothing of their lives.
 
 ## Sources
 
 - *Xiuyao jing* (文殊師利菩薩及諸仙所説吉凶時日善惡宿曜經), Chinese Wikisource: lodges, temperaments, nine seats
-- 『宿曜經 二巻』(京都大学附属図書館所蔵), manuscript of 1817, doi.org/10.82748/rb00019140: the fourteen lodges with a file (`sukuyo-sources.md`)
+- 『宿曜經 二巻』(京都大学附属図書館所蔵), manuscript of 1817, doi.org/10.82748/rb00019140: the files of the 27 lodges (`sukuyo-sources.md`)
 - M. Yano, comparison of the Taisho and the Japanese text of the *Xiuyao jing*, 2016 (icabs.repo.nii.ac.jp, record 367)
 - NAOJ, Koyomi Wiki (eco.mtk.nao.ac.jp/koyomi/wiki): 二十八宿 (month table), 太陰太陽暦, 旧暦2033年問題, 日本の本初子午線,
   明治6年暦; new moons and solar terms from its calendar pages

@@ -262,7 +262,7 @@ Read the chart through the **reference rulesets**, not from vibes. Use the `get_
 | BaZi, Chinese astrology, luck pillars | `bazi.md` |
 | Tibetan / Buddhist astrology, Losar animal, mewa, parkha, wind-horse | `tibetan.md` + use mode `"tibetan"`, `"tibetan_year"` or `"tibetan_compatibility"` |
 | Zi Wei Dou Shu / Purple Star / 자미두수, 12 palaces, 명궁 | `ziwei.md` + use mode `"ziwei"`, `"ziwei_year"` or `"ziwei_compatibility"` |
-| Sukuyo, 숙요, 宿曜, 본명숙, 안괴·영친·업태, 27 lodges | `sukuyo.md` + use mode `"sukuyo"` or `"sukuyo_compatibility"`. For a lodge that its section 3 names a file for, also that file, and no other lodge's file. A harsh class name such as 毒害 is said near the start, with its meaning, never as a verdict |
+| Sukuyo, 숙요, 宿曜, 본명숙, 안괴·영친·업태, 27 lodges | `sukuyo.md` + use mode `"sukuyo"` or `"sukuyo_compatibility"`. Also the file of the lodge, named in its section 3 (both files for two people), and no other lodge's file. A harsh class name (毒害, 猛惡) is said near the start, with its meaning, never as a verdict. For 胃 do not pass on `classic_temperament`: its group is not settled |
 | Feng shui, 풍수, kua number / 본명궁, house direction, flying stars | `fengshui.md` + use mode `"bazhai"`, `"flying_stars"` or `"purple_white"` |
 | Qimen Dunjia, 기문둔갑, best direction or hour for a move | `qimen.md` + use mode `"qimen"` |
 | Compatibility / synastry / love match | `synastry-and-timing.md` + use mode `"synastry"` |
